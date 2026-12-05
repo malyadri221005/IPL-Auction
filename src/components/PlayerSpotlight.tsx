@@ -5,7 +5,7 @@ import { Player } from '@/shared/types';
 import { formatCurrency } from '@/shared/constants';
 import { CircularTimerRing } from './CircularTimerRing';
 import { PlayerPortrait } from './PlayerPortrait';
-import { Info, Sparkles, Flame, Zap } from 'lucide-react';
+import { Info, Zap } from 'lucide-react';
 import { PlayerDossierModal } from './PlayerDossierModal';
 import { PlayerStatsCarousel } from './PlayerStatsCarousel';
 import { getIplCareerStats } from '@/shared/player-career-data';
@@ -75,7 +75,7 @@ export const PlayerSpotlight: React.FC<PlayerSpotlightProps> = ({
         />
         <div className="absolute top-0 right-0 w-48 h-48 bg-flare/5 rounded-full blur-2xl pointer-events-none" />
 
-        {/* Top Header: Role, Category & Dossier Action */}
+        {/* Top Header: Role, Category & Player Profile Action */}
         <div className="flex flex-wrap items-center justify-between gap-2 z-10 border-b border-night-border/70 pb-2.5">
           <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
             <span
@@ -85,13 +85,12 @@ export const PlayerSpotlight: React.FC<PlayerSpotlightProps> = ({
               <Zap className="w-3 h-3" />
               {player.role}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-flare/15 text-flare border border-flare/30 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-              <Sparkles className="w-3 h-3" />
+            <span className="px-2.5 py-0.5 rounded-full bg-flare/15 text-flare border border-flare/30 text-[10px] font-extrabold uppercase tracking-wider">
               {player.category || (isPkl ? 'PKL Marquee' : 'IPL Marquee')}
             </span>
             {player.jersey_number && (
               <span className="px-2 py-0.5 rounded-full bg-night-raised border border-night-border text-[10px] font-bold text-floodlight-muted">
-                #{player.jersey_number}
+                PLAYER #{player.jersey_number}
               </span>
             )}
           </div>
@@ -102,17 +101,17 @@ export const PlayerSpotlight: React.FC<PlayerSpotlightProps> = ({
               if (onOpenDossier) onOpenDossier(player);
               else setIsDossierOpen(true);
             }}
-            className="px-2.5 py-1 rounded-full bg-night-raised hover:bg-night-border border border-night-border text-[11px] font-bold text-flare flex items-center gap-1 transition-colors"
+            className="px-2.5 py-1 rounded-full bg-night-raised hover:bg-night-border border border-night-border text-[11px] font-bold text-flare flex items-center gap-1 transition-colors shrink-0"
           >
             <Info className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline">Player</span> Dossier
+            <span>PLAYER PROFILE</span>
           </button>
         </div>
 
-        {/* Player Main Details: 4:5 Portrait on Left + Profile & Timer on Right */}
-        <div className="flex flex-row items-center gap-3 sm:gap-6 z-10">
-          {/* Prominent 4:5 Portrait */}
-          <div className="flex-shrink-0 w-28 xs:w-36 sm:w-44 md:w-52 group">
+        {/* Player Main Details: 4:5 Identity Card on Left + Profile & Timer on Right */}
+        <div className="flex flex-row items-center gap-2.5 sm:gap-6 z-10 min-w-0">
+          {/* Prominent 4:5 Player Identity Card */}
+          <div className="flex-shrink-0 w-28 min-[400px]:w-32 sm:w-44 md:w-52 group">
             <PlayerPortrait
               player={player}
               aspectRatio="4/5"
@@ -170,8 +169,8 @@ export const PlayerSpotlight: React.FC<PlayerSpotlightProps> = ({
             </div>
 
             {/* Base Price & Live Timer Row */}
-            <div className="mt-3 pt-2.5 border-t border-night-border/60 flex items-center justify-between gap-2">
-              <div>
+            <div className="mt-3 pt-2.5 border-t border-night-border/60 flex items-center justify-between gap-2 min-w-0">
+              <div className="min-w-0">
                 <div className="text-[10px] sm:text-xs font-semibold text-floodlight-muted uppercase tracking-wider">
                   Base Price
                 </div>

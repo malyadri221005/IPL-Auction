@@ -4,9 +4,7 @@ import React from 'react';
 import { SeasonRecap, AuctionResults } from '@/shared/types';
 import { formatCurrency } from '@/shared/constants';
 import {
-  Sparkles,
   Trophy,
-  Flame,
   ArrowLeftRight,
   TrendingUp,
   DollarSign,
@@ -24,9 +22,8 @@ export const SeasonRecapView: React.FC<SeasonRecapViewProps> = ({ recap, results
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
       <div>
-        <h2 className="font-display text-xl sm:text-2xl font-black text-floodlight flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-flare" />
-          OFFICIAL SEASON RECAP & AUCTION ARCHIVES
+        <h2 className="font-display text-xl sm:text-2xl font-black text-floodlight">
+          OFFICIAL SEASON RECAP &amp; AUCTION ARCHIVES
         </h2>
         <p className="text-xs text-floodlight-muted">
           Macro-economic highlights, marquee bidding records, and market turnover from the 2026 auction room.
@@ -158,7 +155,6 @@ export const SeasonRecapView: React.FC<SeasonRecapViewProps> = ({ recap, results
               <span className="px-2.5 py-0.5 rounded-pill bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase tracking-wider">
                 Heavy Spender
               </span>
-              <Flame className="w-4 h-4 text-blue-400" />
             </div>
             <h3 className="text-xs text-floodlight-muted font-bold uppercase">Highest Gross Expenditure</h3>
             {recap.highest_spending_team ? (

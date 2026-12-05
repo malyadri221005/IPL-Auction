@@ -56,7 +56,7 @@ export const ReactionRail: React.FC<ReactionRailProps> = ({
   return (
     <>
       {/* Floating Emojis Canvas - floats up along the right edge */}
-      <div className="fixed bottom-36 right-3 sm:right-5 z-40 pointer-events-none flex flex-col items-end">
+      <div className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom,0px))] sm:bottom-36 right-3 sm:right-5 z-40 pointer-events-none flex flex-col items-end">
         <AnimatePresence>
           {floatingList.map(item => (
             <motion.div
@@ -82,7 +82,7 @@ export const ReactionRail: React.FC<ReactionRailProps> = ({
 
       {/* Vertical Emoji Toolbar on the Screen Edge */}
       <div
-        className="flex flex-col items-center gap-1.5 bg-[#0A0B0D]/90 backdrop-blur-md p-1.5 rounded-2xl border border-night-border/80 shadow-2xl transition-all"
+        className="flex flex-col items-center gap-1 sm:gap-1.5 bg-[#0A0B0D]/90 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-night-border/80 shadow-2xl transition-all"
         role="toolbar"
         aria-label="Reaction emojis"
       >
@@ -92,7 +92,7 @@ export const ReactionRail: React.FC<ReactionRailProps> = ({
             type="button"
             disabled={isCoolingDown}
             onClick={() => handleEmojiClick(emoji)}
-            className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-night-surface/80 hover:bg-night-raised active:scale-90 transition-all text-lg select-none border border-night-border/40 hover:border-flare/50 hover:shadow-flare disabled:opacity-60"
+            className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-night-surface/80 hover:bg-night-raised active:scale-90 transition-all text-base sm:text-lg select-none border border-night-border/40 hover:border-flare/50 hover:shadow-flare disabled:opacity-60"
             title={`React with ${emoji}`}
             aria-label={`React with ${emoji}`}
           >

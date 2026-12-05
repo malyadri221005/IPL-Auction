@@ -184,7 +184,7 @@ export const GavelOverlay: React.FC<GavelOverlayProps> = ({
               transition={{ delay: 0.5 }}
               className="mt-4 p-2 rounded-pill bg-turf/20 border border-turf text-turf text-xs font-bold"
             >
-              🎉 Player successfully drafted into your franchise squad!
+              Player successfully drafted into your franchise squad!
             </motion.div>
           )}
 

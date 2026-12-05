@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
 import { disconnectSocket } from '@/lib/socket';
-import { LogOut, LogIn, UserPlus, ChevronDown, History, Users } from 'lucide-react';
+import { LogOut, LogIn, UserPlus, ChevronDown, History, Users, Trophy } from 'lucide-react';
 
 interface AuthUser {
   id: string;
@@ -209,6 +209,14 @@ export const UserNav: React.FC = () => {
             >
               <History className="w-3.5 h-3.5 text-flare" />
               <span>Auction History</span>
+            </Link>
+            <Link
+              href="/leaderboard"
+              onClick={() => setIsOpen(false)}
+              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-floodlight hover:bg-night-raised hover:text-flare transition-colors font-medium text-left"
+            >
+              <Trophy className="w-3.5 h-3.5 text-amber-400" />
+              <span>Leaderboard</span>
             </Link>
           </div>
 

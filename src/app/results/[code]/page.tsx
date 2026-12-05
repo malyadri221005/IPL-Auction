@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
+import { PlayerPortrait } from '@/components/PlayerPortrait';
 import { apiFetch } from '@/lib/api';
 import { formatCurrency } from '@/shared/constants';
 import { FullAuctionLeaderboardData } from '@/shared/auction-results-engine';
@@ -25,7 +25,6 @@ import {
   Users,
   Layers,
   Sparkles,
-  Flame,
   CheckCircle2,
   Clock,
   ExternalLink,
@@ -399,18 +398,9 @@ export default function AuctionResultsPage() {
                             key={item.player?.id || idx}
                             className="p-3 rounded-xl bg-night-raised border border-white/5 flex items-center gap-3"
                           >
-                            <div className="w-10 h-10 rounded-lg overflow-hidden bg-night-border shrink-0 relative">
-                              {item.player?.id ? (
-                                  <Image
-                                  src={item.player.image_url || ((item.player as any).image ? `/images/players/${(item.player as any).image}` : `/images/pkl-players/${item.player.id}.webp`)}
-                                  alt={item.player?.name || 'Player'}
-                                  fill
-                                  sizes="40px"
-                                  className="object-cover object-top"
-                                  onError={(e: any) => {
-                                    e.target.style.display = 'none';
-                                  }}
-                                />
+                            <div className="w-10 h-10 shrink-0">
+                              {item.player ? (
+                                <PlayerPortrait player={item.player as any} aspectRatio="square" variant="compact" />
                               ) : null}
                             </div>
                             <div className="min-w-0 flex-1">
@@ -557,8 +547,7 @@ export default function AuctionResultsPage() {
       {/* ============================================================ */}
       <section className="space-y-4">
         <div className="pb-3 border-b border-white/10">
-          <div className="flex items-center gap-2 text-flare text-xs font-black uppercase tracking-widest mb-1">
-            <Flame className="w-4 h-4" />
+          <div className="text-flare text-xs font-black uppercase tracking-widest mb-1">
             <span>Section E</span>
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-black text-floodlight">PLAYER AWARDS & HONORS</h2>
@@ -583,19 +572,12 @@ export default function AuctionResultsPage() {
                 <h3 className="font-display text-lg font-bold text-floodlight">{award.award_name}</h3>
 
                 <div className="mt-4 flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden bg-night-border shrink-0 relative">
-                    {award.player_image ? (
-                      <Image
-                        src={award.player_image}
-                        alt={award.player_name}
-                        fill
-                        sizes="48px"
-                        className="object-cover object-top"
-                        onError={(e: any) => {
-                          e.target.style.display = 'none';
-                        }}
-                      />
-                    ) : null}
+                  <div className="w-12 h-12 shrink-0">
+                    <PlayerPortrait
+                      player={{ id: award.player_id, name: award.player_name, role: award.player_role } as any}
+                      aspectRatio="square"
+                      variant="compact"
+                    />
                   </div>
                   <div className="min-w-0">
                     <div className="font-bold text-sm text-floodlight truncate">{award.player_name}</div>
@@ -780,19 +762,12 @@ export default function AuctionResultsPage() {
                 filteredPurchases.map(p => (
                   <tr key={p.player_id} className="hover:bg-white/[0.02] transition-colors">
                     <td className="py-3 px-4 font-bold text-floodlight flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg overflow-hidden bg-night-border shrink-0 relative">
-                        {p.player_image ? (
-                          <Image
-                            src={p.player_image}
-                            alt={p.player_name}
-                            fill
-                            sizes="32px"
-                            className="object-cover object-top"
-                            onError={(e: any) => {
-                              e.target.style.display = 'none';
-                            }}
-                          />
-                        ) : null}
+                      <div className="w-8 h-8 shrink-0">
+                        <PlayerPortrait
+                          player={{ id: p.player_id, name: p.player_name, role: p.primary_role } as any}
+                          aspectRatio="square"
+                          variant="compact"
+                        />
                       </div>
                       <span className="truncate max-w-[150px]">{p.player_name}</span>
                     </td>

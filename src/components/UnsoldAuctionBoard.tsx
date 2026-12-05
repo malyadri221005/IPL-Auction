@@ -126,7 +126,7 @@ export const UnsoldAuctionBoard: React.FC<UnsoldAuctionBoardProps> = ({
                 )}
 
                 <div className="w-10 h-12 rounded-lg overflow-hidden flex-shrink-0">
-                  <PlayerPortrait player={player} aspectRatio="4/5" showBadge={false} />
+                  <PlayerPortrait player={player} aspectRatio="4/5" variant="compact" />
                 </div>
 
                 <div className="flex-1 min-w-0">

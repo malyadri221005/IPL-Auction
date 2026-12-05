@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Gavel, Sparkles, Shield, Heart } from 'lucide-react';
+import { Shield } from 'lucide-react';
+import { SportsAuctionLogo } from '@/components/SportsAuctionLogo';
 
 export const FooterSection: React.FC = () => {
   return (
@@ -15,15 +16,13 @@ export const FooterSection: React.FC = () => {
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl border border-flare/50 bg-gradient-to-br from-[#DCC477] to-[#9D7A2C] flex items-center justify-center text-[#17130A] shadow-flare group-hover:-rotate-6 transition-transform">
-                <Gavel className="w-5 h-5" strokeWidth={2.4} />
-              </div>
+              <SportsAuctionLogo size="md" className="group-hover:scale-105 transition-transform" />
               <div>
                 <div className="font-display text-2xl font-black tracking-wider text-floodlight leading-none">
                   SPORTS AUCTION
                 </div>
-                <div className="flex items-center gap-1.5 mt-1 text-[9px] font-bold tracking-[.25em] text-flare uppercase">
-                  <Sparkles className="w-3 h-3" /> The bidding arena
+                <div className="mt-1 text-[9px] font-bold tracking-[.25em] text-flare uppercase">
+                  The Bidding Arena
                 </div>
               </div>
             </Link>

@@ -46,8 +46,9 @@ export const LiveChat: React.FC<LiveChatProps> = ({
       {!isOpen && (
         <button
           onClick={onToggle}
-          className="fixed bottom-24 left-4 z-40 bg-flare hover:bg-flare-hover text-white p-3 rounded-full shadow-flare flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+          className="fixed bottom-[calc(7.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-32 left-3 sm:left-4 z-40 bg-flare hover:bg-flare-hover text-white p-2.5 sm:p-3 rounded-full shadow-flare flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
           title="Open Room Chat"
+          aria-label="Open Room Chat"
         >
           <MessageSquare className="w-5 h-5" />
           {messages.length > 0 && (

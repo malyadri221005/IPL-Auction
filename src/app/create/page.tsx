@@ -3,7 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
-import { Shield, ArrowRight, AlertCircle, User, Trophy, Zap, Sparkles } from 'lucide-react';
+import { Shield, ArrowRight, AlertCircle, User, Trophy, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { SportType } from '@/shared/types';
 import { OFFICIAL_IPL_FRANCHISES } from '@/shared/constants';
@@ -107,7 +107,6 @@ function CreateRoomContent() {
       >
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-[.22em] text-flare mb-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
             <span>Multiplayer Lobby</span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-black text-floodlight tracking-tight">

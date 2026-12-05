@@ -288,7 +288,7 @@ export const TeamDashboardView: React.FC<TeamDashboardViewProps> = ({
                     className="p-3 rounded-card bg-night-raised border border-night-border hover:border-flare/40 transition-all flex items-center gap-3.5"
                   >
                     <div className="w-16 h-20 flex-shrink-0 rounded-xl overflow-hidden shadow-md">
-                      <PlayerPortrait player={s.player} aspectRatio="4/5" size="responsive" showBadge={false} />
+                      <PlayerPortrait player={s.player} aspectRatio="4/5" variant="compact" />
                     </div>
 
                     <div className="flex-1 min-w-0 flex flex-col justify-between h-full">
@@ -327,7 +327,7 @@ export const TeamDashboardView: React.FC<TeamDashboardViewProps> = ({
                             onClick={() => onOpenDossier(s.player)}
                             className="text-[10px] text-flare hover:underline font-bold flex items-center gap-0.5"
                           >
-                            <Info className="w-3 h-3" /> Dossier
+                            <Info className="w-3 h-3" /> Player Profile
                           </button>
                         )}
                       </div>

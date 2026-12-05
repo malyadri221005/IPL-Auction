@@ -1010,8 +1010,8 @@ export default function RoomPage() {
               <span>Exit</span>
             </button>
 
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-night-raised border border-night-border">
-              <span className="text-[10px] uppercase font-bold text-floodlight-muted tracking-wider">Room:</span>
+            <div className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg bg-night-raised border border-night-border shrink-0">
+              <span className="hidden min-[380px]:inline text-[10px] uppercase font-bold text-floodlight-muted tracking-wider">Room:</span>
               <span className="font-display font-black text-xs sm:text-sm text-flare tracking-wider">{roomCode}</span>
               <button
                 onClick={handleCopyCode}
@@ -1050,12 +1050,12 @@ export default function RoomPage() {
           {/* Center: Team Identity & Purse (Managers) or Spectator indicator */}
           <div className="flex items-center gap-2 min-w-0">
             {currentUser && !isSpectator && (
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-night border border-night-border">
+              <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-lg bg-night border border-night-border min-w-0">
                 <span
-                  className="w-3 h-3 rounded-full flex-shrink-0"
+                  className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full flex-shrink-0"
                   style={{ backgroundColor: currentUser.team_color || '#DCC477' }}
                 />
-                <span className="font-bold text-xs text-floodlight truncate max-w-[100px] sm:max-w-[160px]">
+                <span className="font-bold text-[11px] sm:text-xs text-floodlight truncate max-w-[75px] min-[390px]:max-w-[105px] sm:max-w-[160px]">
                   {currentUser.team_name || 'Setting Team...'}
                 </span>
                 <span className="text-flare font-mono font-black text-xs hidden sm:inline">
@@ -1739,8 +1739,11 @@ export default function RoomPage() {
         auctionState.phase !== 'round_break' &&
         auctionState.phase !== 'completed' && (
           <div
-            className={`flex-1 flex flex-col justify-between max-w-7xl mx-auto w-full px-3 sm:px-6 pt-2 space-y-3 ${settings?.sport_type === 'PKL' ? 'pb-28 sm:pb-32' : 'pb-2'
-              }`}
+            className={`flex-1 flex flex-col justify-between max-w-7xl mx-auto w-full px-3 sm:px-6 pt-2 space-y-3 ${
+              !isSpectator
+                ? 'pb-[calc(8.5rem+env(safe-area-inset-bottom,0px))] sm:pb-36'
+                : 'pb-6'
+            }`}
           >
             {/* Spectator Alert */}
             {isSpectator && (
@@ -1791,7 +1794,7 @@ export default function RoomPage() {
             {/* Announcing Phase Spotlight Banner */}
             {auctionState.phase === 'announcing' && !auctionState.is_paused && (
               <div className="bg-gradient-to-r from-flare/20 via-flare/30 to-flare/20 border border-flare rounded-xl px-4 py-2.5 text-center text-flare font-bold text-xs flex items-center justify-center gap-2 animate-pulse shadow-flare">
-                <Sparkles className="w-4 h-4 text-flare animate-spin" />
+                <span className="w-2 h-2 rounded-full bg-flare shrink-0" />
                 <span>SPOTLIGHT ANNOUNCEMENT IN PROGRESS — BIDDING WILL START AUTOMATICALLY</span>
               </div>
             )}
@@ -1871,7 +1874,7 @@ export default function RoomPage() {
               )}
 
             {/* Floating Emoji Reactions Vertical Rail */}
-            <div className="fixed right-2 sm:right-4 bottom-28 sm:bottom-32 z-40">
+            <div className="fixed right-2 sm:right-4 bottom-[calc(7.25rem+env(safe-area-inset-bottom,0px))] sm:bottom-32 z-40">
               <ReactionRail reactions={reactions} onSendReaction={handleSendReaction} />
             </div>
 

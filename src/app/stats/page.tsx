@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { PlayerPortrait } from '@/components/PlayerPortrait';
 import {
   Search,
   Filter,
@@ -19,7 +19,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Shield,
-  Sparkles,
   MapPin,
   DollarSign,
   Calendar,
@@ -28,7 +27,6 @@ import {
   Info,
   Medal,
   Activity,
-  Flame,
   Star
 } from 'lucide-react';
 import { ALL_PLAYERS } from '@/shared/player-data';
@@ -405,7 +403,6 @@ export default function PlayerDiscoveryPage() {
           {/* Header titles */}
           <div className="text-center max-w-3xl mx-auto mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs font-bold tracking-widest uppercase mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
               <span>Official Player Database Registry</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase font-display bg-gradient-to-r from-white via-zinc-200 to-amber-200 bg-clip-text text-transparent">
@@ -898,24 +895,8 @@ export default function PlayerDiscoveryPage() {
 
                   {/* Player Image & Name */}
                   <div className="flex items-center gap-3.5 mb-3">
-                    <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-[#16181F] border border-white/10 shrink-0">
-                      {player.image_url ? (
-                        <Image
-                          src={player.image_url}
-                          alt={player.name}
-                          fill
-                          sizes="64px"
-                          unoptimized={player.image_url.startsWith('data:')}
-                          className="object-cover object-top transition-transform duration-300 group-hover:scale-110"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%231E212B" width="100" height="100"/><text fill="%23FFFFFF" x="50" y="55" font-size="28" font-family="sans-serif" font-weight="900" text-anchor="middle">${encodeURIComponent(player.initials || '??')}</text></svg>`;
-                          }}
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center font-bold text-white text-lg bg-zinc-800">
-                          {player.initials || '??'}
-                        </div>
-                      )}
+                    <div className="w-16 h-16 shrink-0">
+                      <PlayerPortrait player={player} aspectRatio="square" variant="compact" />
                     </div>
 
                     <div className="min-w-0 flex-1">
@@ -1061,21 +1042,8 @@ export default function PlayerDiscoveryPage() {
 
             {/* Modal Player Header */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pb-5 border-b border-white/10">
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-[#181A20] border-2 border-amber-400/40 shadow-xl shrink-0">
-                {selectedPlayer.image_url ? (
-                  <Image
-                    src={selectedPlayer.image_url}
-                    alt={selectedPlayer.name}
-                    fill
-                    sizes="112px"
-                    unoptimized={selectedPlayer.image_url.startsWith('data:')}
-                    className="object-cover object-top"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center font-bold text-white text-2xl">
-                    {selectedPlayer.initials}
-                  </div>
-                )}
+              <div className="w-28 sm:w-32 shrink-0">
+                <PlayerPortrait player={selectedPlayer} aspectRatio="4/5" variant="card" />
               </div>
 
               <div className="text-center sm:text-left flex-1 min-w-0">
@@ -1204,8 +1172,7 @@ export default function PlayerDiscoveryPage() {
                       <div className="space-y-4">
                         {/* Batting Metrics Grid */}
                         <div>
-                          <div className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2 flex items-center gap-1.5">
-                            <Flame className="w-3.5 h-3.5" />
+                          <div className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
                             <span>IPL Career Batting</span>
                           </div>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">

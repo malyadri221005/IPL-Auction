@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Radio, Wallet, Users, BarChart3, Trophy, Sparkles } from 'lucide-react';
+import { Radio, Wallet, Users, BarChart3, Trophy } from 'lucide-react';
 
 interface FeatureItem {
   id: string;
@@ -62,7 +62,6 @@ export const PlatformFeaturesSection: React.FC = () => {
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-flare/30 bg-flare/10 text-flare text-[10px] sm:text-xs font-bold uppercase tracking-[.22em] mb-2">
-          <Sparkles className="w-3.5 h-3.5" />
           <span>Advanced Engine</span>
         </div>
         <h3 className="font-display text-xl sm:text-3xl font-black text-floodlight uppercase tracking-tight">

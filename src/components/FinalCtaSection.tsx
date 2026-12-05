@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, Trophy, Zap, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, Trophy, Zap, Shield } from 'lucide-react';
 
 interface FinalCtaSectionProps {
   onCreateRoom: (sport?: 'IPL' | 'PKL') => void;
@@ -21,7 +21,6 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onCreateRoom, 
           
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[.22em] text-flare mb-3.5">
-              <Sparkles className="w-4 h-4 text-amber-400" />
               <span>THE GAVEL IS WAITING</span>
             </div>
 

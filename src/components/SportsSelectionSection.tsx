@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowRight, Trophy, Zap, Radio, Sparkles } from 'lucide-react';
+import { ArrowRight, Trophy, Zap, Radio } from 'lucide-react';
 import { OFFICIAL_IPL_FRANCHISES } from '@/shared/constants';
 import { PKL_FRANCHISES } from '@/shared/pkl-player-data';
 
@@ -23,7 +23,6 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-flare/30 bg-flare/10 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-[.2em] text-flare mb-1.5">
-          <Sparkles className="w-3.5 h-3.5" />
           <span>Multi-Sport Platform</span>
         </div>
         <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-floodlight">

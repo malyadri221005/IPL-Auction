@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Player } from '@/shared/types';
 import { formatCurrency } from '@/shared/constants';
-import { X, Flame, Activity, User } from 'lucide-react';
+import { X, Activity } from 'lucide-react';
 import { PlayerPortrait } from './PlayerPortrait';
 import { PlayerStatsCarousel } from './PlayerStatsCarousel';
 import { getIplCareerStats } from '@/shared/player-career-data';
@@ -43,7 +43,7 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({ player, 
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="w-16 sm:w-20 flex-shrink-0">
-              <PlayerPortrait player={player} aspectRatio="4/5" showBadge={false} />
+              <PlayerPortrait player={player} aspectRatio="4/5" variant="compact" />
             </div>
             <div className="truncate">
               <div className="flex items-center gap-2 flex-wrap">
@@ -56,13 +56,18 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({ player, 
                 <span className="text-[11px] font-bold text-flare uppercase tracking-wider">
                   {player.category || (isPkl ? 'PKL Talent' : 'IPL Talent')}
                 </span>
+                {player.jersey_number && (
+                  <span className="px-1.5 py-0.5 rounded bg-night-raised border border-night-border text-[10px] font-bold text-floodlight-muted">
+                    PLAYER #{player.jersey_number}
+                  </span>
+                )}
               </div>
               <h2 className="font-display text-xl sm:text-2xl font-black text-floodlight truncate mt-1">
                 {player.name}
               </h2>
-              {player.photo_source && (
-                <div className="text-[10px] text-floodlight-subtle truncate mt-0.5">
-                  {player.photo_source}
+              {player.team && (
+                <div className="text-[11px] text-floodlight-muted truncate mt-0.5">
+                  {player.team}
                 </div>
               )}
             </div>
@@ -71,6 +76,7 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({ player, 
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close Player Profile"
             className="p-1.5 rounded-full bg-night-raised hover:bg-night-border text-floodlight-muted hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
@@ -180,7 +186,7 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({ player, 
             onClick={onClose}
             className="px-5 py-2 rounded-full bg-flare hover:bg-flare-hover text-night-bg font-black text-xs shadow-md transition-colors"
           >
-            Close Dossier
+            Close Profile
           </button>
         </div>
       </div>

@@ -67,7 +67,7 @@ export const TeamsDrawer: React.FC<TeamsDrawerProps> = ({
                 onClick={() => toggleExpand(p.id)}
                 className="p-2.5 flex items-center justify-between cursor-pointer hover:bg-night-raised select-none"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
                   <div
                     className="w-6 h-6 rounded-md flex items-center justify-center font-display font-black text-[10px] text-white shadow-sm flex-shrink-0"
                     style={{ backgroundColor: teamColor }}
@@ -126,8 +126,8 @@ export const TeamsDrawer: React.FC<TeamsDrawerProps> = ({
                           className="flex items-center justify-between py-1 px-2 rounded bg-night/80 border border-night-border text-xs"
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <div className="w-6 h-7 rounded overflow-hidden flex-shrink-0">
-                              <PlayerPortrait player={item.player} aspectRatio="4/5" size="responsive" showBadge={false} />
+                            <div className="w-7 h-8 rounded-lg overflow-hidden flex-shrink-0">
+                              <PlayerPortrait player={item.player} aspectRatio="4/5" variant="compact" />
                             </div>
                             <span className="font-bold text-floodlight truncate">
                               {item.player.name}

@@ -244,7 +244,7 @@ describe('Dual-Sport Architecture & PKL Integration Verification Suite', () => {
     expect(getPklRoleCategory('AR')).toBe('All-Rounder');
   }, 15000);
 
-  it('9. Verifies PKL bidding dock stabilizes as fixed-bottom while IPL retains sticky layout', async () => {
+  it('9. Verifies both IPL and PKL bidding docks stabilize as fixed-bottom with safe-area padding', async () => {
     const fs = await import('fs');
     const path = await import('path');
 
@@ -257,14 +257,11 @@ describe('Dual-Sport Architecture & PKL Integration Verification Suite', () => {
       'utf-8'
     );
 
-    // PKL Bidding dock must use fixed-bottom with safe-area padding
+    // Bidding dock must use fixed-bottom with safe-area padding for both IPL and PKL
     expect(dockFile).toContain('fixed bottom-0 left-0 right-0 z-40');
-    expect(dockFile).toContain('pb-[max(0.5rem,env(safe-area-inset-bottom))]');
+    expect(dockFile).toContain('env(safe-area-inset-bottom');
 
-    // IPL Bidding dock must retain sticky bottom layout
-    expect(dockFile).toContain('sticky bottom-0 left-0 right-0 z-30');
-
-    // Room page must provide ample bottom padding for PKL to prevent dock overlap
-    expect(roomPageFile).toContain("settings?.sport_type === 'PKL' ? 'pb-28 sm:pb-32' : 'pb-2'");
+    // Room page must provide ample bottom padding for active managers to prevent fixed dock overlap
+    expect(roomPageFile).toContain('pb-[calc(8.5rem+env(safe-area-inset-bottom,0px))]');
   });
 });

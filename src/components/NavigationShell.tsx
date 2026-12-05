@@ -4,20 +4,14 @@ import React, { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Gavel,
-  Sparkles,
   Trophy,
-  Menu,
-  X,
   BarChart2,
   History as HistoryIcon,
   Home,
   Users,
   User,
-  PlusCircle,
-  LogIn,
-  UserPlus
 } from 'lucide-react';
+import { SportsAuctionLogo } from '@/components/SportsAuctionLogo';
 import { SoundToggle } from '@/components/SoundToggle';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { UserNav } from '@/components/UserNav';
@@ -28,7 +22,6 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
   const pathname = usePathname() || '';
   const router = useRouter();
   const isRoomPage = pathname.startsWith('/room/');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
@@ -70,17 +63,14 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
             
             {/* Brand Logo & Title */}
-            <Link href="/" className="flex items-center gap-2 group shrink-0" onClick={() => setMobileMenuOpen(false)}>
-              <div className="w-8 h-8 rounded-lg sm:rounded-xl border border-amber-400/40 bg-gradient-to-br from-[#DCC477] via-[#B89643] to-[#8C43E6] flex items-center justify-center text-[#17130A] shadow-flare group-hover:-rotate-6 transition-transform shrink-0">
-                <Gavel className="w-4 h-4 text-white" strokeWidth={2.4} />
-              </div>
+            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+              <SportsAuctionLogo size="sm" className="group-hover:scale-105 transition-transform" />
               <div className="flex flex-col min-w-0">
                 <span className="font-display text-sm min-[360px]:text-base sm:text-xl font-black tracking-wider text-floodlight leading-none whitespace-nowrap">
                   SPORTS AUCTION
                 </span>
-                <span className="hidden min-[380px]:flex items-center gap-1 mt-0.5 text-[7px] sm:text-[8.5px] font-bold tracking-[.18em] text-flare uppercase whitespace-nowrap">
-                  <Sparkles className="w-2 h-2 text-amber-400" />
-                  <span>The Bidding Arena</span>
+                <span className="hidden min-[380px]:block mt-0.5 text-[7px] sm:text-[8.5px] font-bold tracking-[.18em] text-flare uppercase whitespace-nowrap">
+                  The Bidding Arena
                 </span>
               </div>
             </Link>
@@ -148,127 +138,8 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
                 <ThemeToggle />
               </div>
               <UserNav />
-
-              {/* Mobile Hamburger Toggle Button */}
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle mobile menu"
-                aria-expanded={mobileMenuOpen}
-                className="lg:hidden w-8 h-8 rounded-xl border border-white/10 bg-[#151618] hover:border-flare/40 flex items-center justify-center text-floodlight-muted hover:text-flare transition-colors ml-0.5"
-              >
-                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-              </button>
             </div>
           </div>
-
-          {/* Mobile Collapsible Navigation Menu */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden pt-3 pb-2 border-t border-white/10 mt-2.5 animate-in fade-in slide-in-from-top-2 duration-150">
-              {/* Guest Quick Actions: Log In & Register */}
-              {!isAuthenticated && (
-                <div className="flex items-center gap-2 px-1 mb-2.5 pb-2.5 border-b border-white/10">
-                  <Link
-                    href="/login"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex-1 py-2 rounded-xl bg-night-raised border border-night-border text-center text-xs font-bold text-white flex items-center justify-center gap-1.5"
-                  >
-                    <LogIn className="w-3.5 h-3.5 text-flare" />
-                    <span>Log In</span>
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex-1 py-2 rounded-xl bg-flare text-center text-xs font-extrabold text-[#17130A] flex items-center justify-center gap-1.5 shadow-flare"
-                  >
-                    <UserPlus className="w-3.5 h-3.5" />
-                    <span>Register</span>
-                  </Link>
-                </div>
-              )}
-
-              <nav className="flex flex-col gap-1 text-xs font-semibold text-floodlight px-1">
-                <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-xl hover:bg-white/5 hover:text-flare transition-colors flex items-center justify-between"
-                >
-                  <span className="flex items-center gap-2">
-                    <Home className="w-4 h-4 text-amber-400" />
-                    <span>Home Arena</span>
-                  </span>
-                  <span className="text-[9px] uppercase font-bold text-flare">Active</span>
-                </Link>
-
-                <Link
-                  href="/create"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-xl bg-flare/10 border border-flare/20 text-flare font-bold transition-colors flex items-center gap-2"
-                >
-                  <PlusCircle className="w-4 h-4" />
-                  <span>Create Room</span>
-                </Link>
-
-                <Link
-                  href="/join"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-xl hover:bg-white/5 hover:text-flare transition-colors flex items-center gap-2"
-                >
-                  <LogIn className="w-4 h-4" />
-                  <span>Join with Code</span>
-                </Link>
-
-                <Link
-                  href="/my-rooms"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2 rounded-xl transition-colors flex items-center gap-2 ${
-                    pathname === '/my-rooms'
-                      ? 'bg-amber-400/15 text-amber-300 font-bold'
-                      : 'hover:bg-white/5 hover:text-flare'
-                  }`}
-                >
-                  <Users className="w-4 h-4" />
-                  <span>My Rooms</span>
-                </Link>
-
-                <Link
-                  href="/history"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2 rounded-xl transition-colors flex items-center gap-2 ${
-                    pathname === '/history'
-                      ? 'bg-amber-400/15 text-amber-300 font-bold'
-                      : 'hover:bg-white/5 hover:text-flare'
-                  }`}
-                >
-                  <HistoryIcon className="w-4 h-4" />
-                  <span>History & Results</span>
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsLeaderboardOpen(true);
-                  }}
-                  className="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 hover:text-flare transition-colors flex items-center gap-2"
-                >
-                  <Trophy className="w-4 h-4 text-purple-400" />
-                  <span>Leaderboard</span>
-                </button>
-
-                <Link
-                  href="/stats"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2 rounded-xl hover:bg-white/5 hover:text-flare transition-colors flex items-center gap-2 ${
-                    pathname === '/stats' ? 'text-amber-400 font-semibold bg-white/5' : ''
-                  }`}
-                >
-                  <BarChart2 className="w-4 h-4 text-amber-400" />
-                  <span>Player Discovery & Stats</span>
-                </Link>
-              </nav>
-            </div>
-          )}
         </header>
       )}
 

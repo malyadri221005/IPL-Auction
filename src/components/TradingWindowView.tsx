@@ -445,7 +445,7 @@ export const TradingWindowView: React.FC<TradingWindowViewProps> = ({
                               }}
                               className="mt-2 text-[10px] text-flare hover:underline font-bold flex items-center gap-0.5"
                             >
-                              <Info className="w-3 h-3" /> View 2026 Dossier
+                              <Info className="w-3 h-3" /> Player Profile
                             </button>
                           )}
                         </div>

@@ -6,7 +6,6 @@ import { Player, IplCareerStats, IplSeasonStats, PlayerPerformanceStats } from '
 import { getIplCareerStats, getIplSeasonStats } from '../shared/player-career-data';
 import { getPklPlayerStats } from '../shared/pkl-player-data';
 import { PklRawStats } from '../shared/pkl-scoring';
-import { Flame, Calendar } from 'lucide-react';
 
 export type StatView = 'career' | 'season_2026';
 
@@ -134,11 +133,11 @@ export const PlayerStatsCarousel: React.FC<PlayerStatsCarouselProps> = ({
       {/* Top Header: Title, Official Tag, & Clickable View Indicators */}
       <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-night-border/50">
         <div className="flex items-center gap-1.5 min-w-0">
-          {isCareer ? (
-            <Flame className="w-3.5 h-3.5 text-flare flex-shrink-0" />
-          ) : (
-            <Calendar className="w-3.5 h-3.5 text-turf flex-shrink-0" />
-          )}
+          <span
+            className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+              isCareer ? 'bg-flare' : 'bg-turf'
+            }`}
+          />
           <span className="text-[10px] font-black uppercase tracking-wider text-floodlight truncate">
             {isPkl
               ? isCareer

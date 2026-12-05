@@ -379,7 +379,7 @@ export const PlayingXIBuilder: React.FC<PlayingXIBuilderProps> = ({
                         </div>
 
                         <div className="w-9 h-11 rounded-md overflow-hidden flex-shrink-0">
-                          <PlayerPortrait player={player} aspectRatio="4/5" size="responsive" showBadge={false} />
+                          <PlayerPortrait player={player} aspectRatio="4/5" variant="compact" />
                         </div>
 
                         <div>
@@ -513,7 +513,7 @@ export const PlayingXIBuilder: React.FC<PlayingXIBuilderProps> = ({
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-9 h-11 rounded-md overflow-hidden flex-shrink-0">
-                          <PlayerPortrait player={s.player} aspectRatio="4/5" size="responsive" showBadge={false} />
+                          <PlayerPortrait player={s.player} aspectRatio="4/5" variant="compact" />
                         </div>
 
                         <div>
@@ -541,7 +541,7 @@ export const PlayingXIBuilder: React.FC<PlayingXIBuilderProps> = ({
                           <button
                             onClick={() => onOpenDossier(s.player)}
                             className="p-1 text-floodlight-muted hover:text-white"
-                            title="Inspect Player Dossier"
+                            title="View Player Profile"
                           >
                             <Info className="w-3.5 h-3.5" />
                           </button>

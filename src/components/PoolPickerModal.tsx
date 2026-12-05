@@ -1,11 +1,21 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Player, SportType } from '@/shared/types';
+import { SportType } from '@/shared/types';
 import { ALL_PLAYERS } from '@/shared/player-data';
 import { ALL_PKL_PLAYERS, PKL_FRANCHISES } from '@/shared/pkl-player-data';
 import { formatCurrency } from '@/shared/constants';
-import { Search, X, Check, ArrowUpDown, Filter, RotateCcw } from 'lucide-react';
+import {
+  PoolSortOption,
+  buildInitialPoolSelection,
+  selectAllDatabasePlayers,
+  deselectAllPoolPlayers,
+  selectFilteredPoolPlayers,
+  deselectFilteredPoolPlayers,
+  togglePoolPlayer,
+  filterAndSortPoolPlayers,
+} from '@/shared/pool-selection';
+import { Search, X, Check, ArrowUpDown, Filter, RotateCcw, CheckSquare, Square } from 'lucide-react';
 
 interface PoolPickerModalProps {
   selectedIds: string[];
@@ -13,8 +23,6 @@ interface PoolPickerModalProps {
   onClose: () => void;
   sportType?: SportType;
 }
-
-type SortOption = 'name' | 'team' | 'role' | 'nationality' | 'price';
 
 const IPL_FRANCHISES = [
   { name: 'Chennai Super Kings', code: 'Chennai', short: 'CSK' },
@@ -41,16 +49,16 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
     ? PKL_FRANCHISES.map(f => ({ name: f.name, code: f.short_code, short: f.short_code }))
     : IPL_FRANCHISES;
 
-  const [currentSelection, setCurrentSelection] = useState<Set<string>>(
-    new Set(selectedIds.length > 0 ? selectedIds : basePool.map(p => p.id))
+  const [currentSelection, setCurrentSelection] = useState<Set<string>>(() =>
+    buildInitialPoolSelection(selectedIds, basePool)
   );
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState<string>('ALL');
   const [nationalityFilter, setNationalityFilter] = useState<string>('ALL');
   const [teamFilter, setTeamFilter] = useState<string>('ALL');
-  const [sortBy, setSortBy] = useState<SortOption>('name');
+  const [tierFilter, setTierFilter] = useState<string>('ALL');
+  const [sortBy, setSortBy] = useState<PoolSortOption>('name');
 
-  // Role color helper
   const getRoleBadgeStyle = (role: string) => {
     const r = (role || '').toUpperCase();
     if (isPkl) {
@@ -66,99 +74,56 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
     return 'bg-gray-500/20 text-gray-300 border-gray-500/30';
   };
 
-  // Filtered and sorted player list
-  const filteredPlayers = useMemo(() => {
-    const term = searchTerm.toLowerCase().trim();
+  const filteredPlayers = useMemo(
+    () =>
+      filterAndSortPoolPlayers(basePool, {
+        searchTerm,
+        roleFilter,
+        nationalityFilter,
+        teamFilter,
+        tierFilter,
+        sortBy,
+        isPkl,
+      }),
+    [basePool, isPkl, searchTerm, roleFilter, nationalityFilter, teamFilter, tierFilter, sortBy]
+  );
 
-    const filtered = basePool.filter(p => {
-      // 1. Search Query
-      if (term) {
-        const matchesName = p.name.toLowerCase().includes(term);
-        const matchesTeam = p.team ? p.team.toLowerCase().includes(term) : false;
-        const matchesCode = p.team_code ? p.team_code.toLowerCase().includes(term) : false;
-        const matchesNat = p.country.toLowerCase().includes(term) || (p.nationality ? p.nationality.toLowerCase().includes(term) : false);
+  const hasActiveFilters = Boolean(
+    searchTerm.trim() ||
+      roleFilter !== 'ALL' ||
+      nationalityFilter !== 'ALL' ||
+      teamFilter !== 'ALL' ||
+      tierFilter !== 'ALL'
+  );
 
-        if (!matchesName && !matchesTeam && !matchesCode && !matchesNat) {
-          return false;
-        }
-      }
-
-      // 2. Role Filter
-      if (roleFilter !== 'ALL') {
-        const pRoleNorm = (p.role || '').toLowerCase().replace(/[^a-z]/g, '');
-        const targetNorm = roleFilter.toLowerCase().replace(/[^a-z]/g, '');
-        if (!pRoleNorm.includes(targetNorm) && !targetNorm.includes(pRoleNorm)) {
-          if (targetNorm.startsWith('bat') && p.role !== 'BAT') return false;
-          if (targetNorm.startsWith('bowl') && p.role !== 'BOWL') return false;
-          if (targetNorm.startsWith('all') && p.role !== 'AR') return false;
-          if (targetNorm.startsWith('wick') && p.role !== 'WK') return false;
-          if (targetNorm.startsWith('raid') && p.role !== 'RAID') return false;
-          if (targetNorm.startsWith('def') && p.role !== 'DEF') return false;
-        }
-      }
-
-      // 3. Nationality Filter
-      if (nationalityFilter === 'INDIAN' && p.country !== 'India') return false;
-      if (nationalityFilter === 'OVERSEAS' && p.country === 'India') return false;
-
-      // 4. Franchise Filter
-      if (teamFilter !== 'ALL') {
-        const matchesTeam = p.team?.toLowerCase() === teamFilter.toLowerCase();
-        const matchesCode = p.team_code?.toLowerCase() === teamFilter.toLowerCase();
-        if (!matchesTeam && !matchesCode) return false;
-      }
-
-      return true;
-    });
-
-    // Sorting
-    return filtered.sort((a, b) => {
-      switch (sortBy) {
-        case 'name':
-          return a.name.localeCompare(b.name);
-        case 'team':
-          return (a.team || '').localeCompare(b.team || '') || a.name.localeCompare(b.name);
-        case 'role': {
-          const roleOrder: Record<string, number> = isPkl
-            ? { Raider: 1, RAID: 1, Defender: 2, DEF: 2, 'All-Rounder': 3, AR: 3 }
-            : {
-                Batter: 1, BAT: 1,
-                Wicketkeeper: 2, 'Wicket Keeper': 2, WK: 2,
-                'All-Rounder': 3, 'All Rounder': 3, AR: 3,
-                Bowler: 4, BOWL: 4,
-              };
-          const orderA = roleOrder[a.role] || 9;
-          const orderB = roleOrder[b.role] || 9;
-          if (orderA !== orderB) return orderA - orderB;
-          return a.name.localeCompare(b.name);
-        }
-        case 'nationality': {
-          if (a.country === 'India' && b.country !== 'India') return -1;
-          if (a.country !== 'India' && b.country === 'India') return 1;
-          return a.country.localeCompare(b.country) || a.name.localeCompare(b.name);
-        }
-        case 'price':
-          return b.base_price - a.base_price || a.name.localeCompare(b.name);
-        default:
-          return 0;
-      }
-    });
-  }, [basePool, isPkl, searchTerm, roleFilter, nationalityFilter, teamFilter, sortBy]);
+  const selectedFilteredCount = useMemo(
+    () => filteredPlayers.filter(p => currentSelection.has(p.id)).length,
+    [filteredPlayers, currentSelection]
+  );
 
   const togglePlayer = (id: string) => {
-    setCurrentSelection(prev => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    setCurrentSelection(prev => togglePoolPlayer(prev, id));
   };
 
-  const applyPreset = (preset: 'ALL' | 'INDIAN' | 'OVERSEAS' | 'STARS' | 'UNCAPPED' | 'TIER_B') => {
+  const handleSelectAllDatabase = () => {
+    setCurrentSelection(selectAllDatabasePlayers(basePool));
+  };
+
+  const handleDeselectAllDatabase = () => {
+    setCurrentSelection(deselectAllPoolPlayers());
+  };
+
+  const handleSelectFiltered = () => {
+    setCurrentSelection(prev => selectFilteredPoolPlayers(prev, filteredPlayers));
+  };
+
+  const handleDeselectFiltered = () => {
+    setCurrentSelection(prev => deselectFilteredPoolPlayers(prev, filteredPlayers));
+  };
+
+  const applyPreset = (preset: 'INDIAN' | 'OVERSEAS' | 'STARS' | 'UNCAPPED' | 'TIER_B') => {
     let ids: string[] = [];
-    if (preset === 'ALL') {
-      ids = basePool.map(p => p.id);
-    } else if (preset === 'INDIAN') {
+    if (preset === 'INDIAN') {
       ids = basePool.filter(p => p.country === 'India').map(p => p.id);
     } else if (preset === 'OVERSEAS') {
       ids = basePool.filter(p => p.country !== 'India').map(p => p.id);
@@ -172,98 +137,160 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
     setCurrentSelection(new Set(ids));
   };
 
-  const selectVisible = () => {
-    setCurrentSelection(prev => {
-      const next = new Set(prev);
-      for (const p of filteredPlayers) {
-        next.add(p.id);
-      }
-      return next;
-    });
-  };
-
-  const deselectVisible = () => {
-    setCurrentSelection(prev => {
-      const next = new Set(prev);
-      for (const p of filteredPlayers) {
-        next.delete(p.id);
-      }
-      return next;
-    });
-  };
-
   const resetFilters = () => {
     setSearchTerm('');
     setRoleFilter('ALL');
     setNationalityFilter('ALL');
     setTeamFilter('ALL');
+    setTierFilter('ALL');
     setSortBy('name');
   };
 
   const handleSave = () => {
-    onSave(Array.from(currentSelection));
+    if (currentSelection.size === 0) return;
+    const validIds = new Set(basePool.map(p => p.id));
+    const cleanSelected = Array.from(currentSelection).filter(id => validIds.has(id));
+    onSave(cleanSelected);
     onClose();
   };
 
+  const tierOptions = isPkl
+    ? [
+        { label: 'All Tiers', value: 'ALL' },
+        { label: 'Tier A', value: 'A' },
+        { label: 'Tier B', value: 'B' },
+        { label: 'Tier C', value: 'C' },
+        { label: 'Tier D', value: 'D' },
+      ]
+    : [
+        { label: 'All Tiers', value: 'ALL' },
+        { label: 'Tier A', value: 'A' },
+        { label: 'Tier B', value: 'B' },
+        { label: 'Tier C', value: 'C' },
+      ];
+
+  const allDatabaseSelected = currentSelection.size === basePool.length;
+  const noneSelected = currentSelection.size === 0;
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/80 backdrop-blur-md">
-      <div className="relative w-full max-w-5xl bg-night rounded-card border border-night-border shadow-2xl flex flex-col h-[92vh]">
+      <div className="relative w-full max-w-5xl bg-night rounded-card border border-night-border shadow-2xl flex flex-col h-[92vh] overflow-hidden">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-night-border flex items-center justify-between bg-night-raised">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold text-floodlight">
+        <div className="p-3.5 sm:p-5 border-b border-night-border flex items-start sm:items-center justify-between gap-3 bg-night-raised">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base sm:text-xl font-bold text-floodlight">
                 {isPkl ? 'Select PKL Player Pool' : 'Select Auction Player Pool'}
               </h2>
-              <span className="px-2 py-0.5 rounded-full bg-flare/10 text-flare text-xs font-bold border border-flare/20">
-                {basePool.length} Centralized Database
+              <span className="px-2 py-0.5 rounded-full bg-flare/10 text-flare text-[11px] font-bold border border-flare/20 whitespace-nowrap">
+                Total Players: {basePool.length}
               </span>
             </div>
-            <p className="text-xs text-floodlight-muted mt-0.5">
-              <span className="font-bold text-floodlight">{currentSelection.size}</span> of {basePool.length} players selected for auction pool
+            <p className="text-xs text-floodlight-muted mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span>
+                Selected Players: <strong className="text-flare font-black tabular-nums">{currentSelection.size}</strong> / {basePool.length}
+              </span>
+              {hasActiveFilters && (
+                <span className="text-floodlight-subtle">
+                  · Matching Filters: <strong className="text-floodlight">{filteredPlayers.length}</strong> ({selectedFilteredCount} selected)
+                </span>
+              )}
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-floodlight-muted hover:text-white hover:bg-night"
+            className="p-1.5 rounded-full text-floodlight-muted hover:text-white hover:bg-night shrink-0"
             title="Close"
+            aria-label="Close player selection"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
+        {/* Bulk Selection Bar — Clear Distinction Between Full Database & Filtered View */}
+        <div className="px-3 sm:px-4 py-2.5 border-b border-night-border bg-[#121318] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-floodlight-subtle">
+              Full Database:
+            </span>
+            <button
+              type="button"
+              onClick={handleSelectAllDatabase}
+              disabled={allDatabaseSelected}
+              className="px-3 py-1.5 rounded-lg font-bold bg-flare/15 hover:bg-flare/25 border border-flare/40 text-flare disabled:opacity-45 disabled:cursor-not-allowed flex items-center gap-1.5 transition-colors"
+            >
+              <CheckSquare className="w-3.5 h-3.5" />
+              <span>Select All ({basePool.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDeselectAllDatabase}
+              disabled={noneSelected}
+              className="px-3 py-1.5 rounded-lg font-bold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 disabled:opacity-45 disabled:cursor-not-allowed flex items-center gap-1.5 transition-colors"
+            >
+              <Square className="w-3.5 h-3.5" />
+              <span>Deselect All</span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-floodlight-subtle">
+              Filtered View ({filteredPlayers.length}):
+            </span>
+            <button
+              type="button"
+              onClick={handleSelectFiltered}
+              disabled={filteredPlayers.length === 0}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-night border border-night-border hover:border-flare/50 text-floodlight-muted hover:text-white disabled:opacity-40 transition-colors"
+            >
+              + Select Filtered ({filteredPlayers.length})
+            </button>
+            <button
+              type="button"
+              onClick={handleDeselectFiltered}
+              disabled={filteredPlayers.length === 0 || selectedFilteredCount === 0}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-night border border-night-border hover:border-red-400/50 text-floodlight-muted hover:text-white disabled:opacity-40 transition-colors"
+            >
+              - Deselect Filtered ({selectedFilteredCount})
+            </button>
+          </div>
+        </div>
+
         {/* Filter Controls & Presets */}
-        <div className="p-3 sm:p-4 border-b border-night-border bg-night-raised/50 space-y-3">
+        <div className="p-3 sm:p-4 border-b border-night-border bg-night-raised/50 space-y-2.5">
           {/* Search bar & Sorting */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-floodlight-subtle" />
               <input
                 type="text"
-                placeholder={isPkl ? "Search player name, kabaddi team, or country..." : "Search player name, franchise, or nationality..."}
+                placeholder={isPkl ? 'Search player name, kabaddi team, or country...' : 'Search player name, franchise, or nationality...'}
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className="w-full bg-night pl-9 pr-8 py-2 text-xs sm:text-sm rounded-pill text-floodlight border border-night-border focus:border-flare focus:outline-none placeholder:text-floodlight-subtle"
               />
               {searchTerm && (
                 <button
+                  type="button"
                   onClick={() => setSearchTerm('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-floodlight-subtle hover:text-white"
+                  aria-label="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            {/* Sorting Dropdown */}
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 bg-night border border-night-border rounded-pill px-3 py-1.5 text-xs text-floodlight">
-                <ArrowUpDown className="w-3.5 h-3.5 text-flare" />
+            {/* Sorting Dropdown & Reset */}
+            <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 bg-night border border-night-border rounded-pill px-3 py-1.5 text-xs text-floodlight flex-1 sm:flex-initial">
+                <ArrowUpDown className="w-3.5 h-3.5 text-flare shrink-0" />
                 <span className="text-[11px] text-floodlight-subtle font-semibold">Sort:</span>
                 <select
                   value={sortBy}
-                  onChange={e => setSortBy(e.target.value as SortOption)}
-                  className="bg-transparent text-floodlight font-semibold outline-none cursor-pointer text-xs"
+                  onChange={e => setSortBy(e.target.value as PoolSortOption)}
+                  className="bg-transparent text-floodlight font-semibold outline-none cursor-pointer text-xs min-w-0"
                 >
                   <option value="name" className="bg-night text-white">Alphabetical (A-Z)</option>
                   <option value="team" className="bg-night text-white">By Franchise</option>
@@ -273,11 +300,11 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
                 </select>
               </div>
 
-              {/* Reset filters button */}
-              {(searchTerm || roleFilter !== 'ALL' || nationalityFilter !== 'ALL' || teamFilter !== 'ALL' || sortBy !== 'name') && (
+              {(hasActiveFilters || sortBy !== 'name') && (
                 <button
+                  type="button"
                   onClick={resetFilters}
-                  className="px-2.5 py-1.5 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight-muted hover:text-white flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight-muted hover:text-white flex items-center gap-1 shrink-0"
                   title="Reset all filters"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -287,73 +314,54 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
             </div>
           </div>
 
-          {/* Presets Bar */}
-          <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1 sm:pb-0 text-xs">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-floodlight-subtle mr-1 hidden sm:inline">PRESETS:</span>
+          {/* Quick Selection Presets */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs">
+            <span className="text-[11px] font-bold text-floodlight-subtle mr-1 shrink-0">PRESETS:</span>
+            <button
+              type="button"
+              onClick={() => applyPreset('INDIAN')}
+              className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
+            >
+              Indian Only
+            </button>
+            <button
+              type="button"
+              onClick={() => applyPreset('OVERSEAS')}
+              className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
+            >
+              Overseas Only
+            </button>
+            <button
+              type="button"
+              onClick={() => applyPreset('STARS')}
+              className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
+            >
+              {isPkl ? 'Category A' : 'Stars (Tier A)'}
+            </button>
+            {isPkl ? (
               <button
-                onClick={() => applyPreset('ALL')}
+                type="button"
+                onClick={() => applyPreset('TIER_B')}
                 className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
               >
-                All ({basePool.length})
+                Category B
               </button>
+            ) : (
               <button
-                onClick={() => applyPreset('INDIAN')}
+                type="button"
+                onClick={() => applyPreset('UNCAPPED')}
                 className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
               >
-                Indian Only
+                Uncapped Only
               </button>
-              <button
-                onClick={() => applyPreset('OVERSEAS')}
-                className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
-              >
-                Overseas Only
-              </button>
-              <button
-                onClick={() => applyPreset('STARS')}
-                className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
-              >
-                {isPkl ? 'Category A' : 'Stars (Tier A)'}
-              </button>
-              {isPkl ? (
-                <button
-                  onClick={() => applyPreset('TIER_B')}
-                  className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
-                >
-                  Category B
-                </button>
-              ) : (
-                <button
-                  onClick={() => applyPreset('UNCAPPED')}
-                  className="px-2.5 py-1 rounded-pill text-xs font-semibold bg-night border border-night-border hover:border-flare text-floodlight whitespace-nowrap"
-                >
-                  Uncapped Only
-                </button>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1.5 flex-shrink-0">
-              <button
-                onClick={selectVisible}
-                className="px-2 py-0.5 rounded text-[11px] font-semibold text-floodlight-muted hover:text-white hover:bg-night"
-              >
-                + Select Visible
-              </button>
-              <span className="text-night-border">|</span>
-              <button
-                onClick={deselectVisible}
-                className="px-2 py-0.5 rounded text-[11px] font-semibold text-floodlight-muted hover:text-white hover:bg-night"
-              >
-                - Deselect Visible
-              </button>
-            </div>
+            )}
           </div>
 
-          {/* Filter Chips: Role, Nationality, Franchise */}
+          {/* Filter Chips: Role, Nationality, Tier, Franchise */}
           <div className="space-y-2 pt-1 border-t border-night-border/40 text-xs">
-            {/* Role Filter */}
+            {/* Role & Nationality Filters */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-floodlight-subtle text-[11px] font-bold w-16 flex-shrink-0">ROLE:</span>
+              <span className="text-floodlight-subtle text-[11px] font-bold w-14 flex-shrink-0">ROLE:</span>
               {(isPkl
                 ? [
                     { label: 'All Roles', value: 'ALL' },
@@ -370,6 +378,7 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
                   ]
               ).map(r => (
                 <button
+                  type="button"
                   key={r.value}
                   onClick={() => setRoleFilter(r.value)}
                   className={`px-2.5 py-0.5 rounded-pill font-bold transition-all ${
@@ -382,13 +391,14 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
                 </button>
               ))}
 
-              <span className="text-floodlight-subtle text-[11px] font-bold ml-2 mr-1">NATIONALITY:</span>
+              <span className="text-floodlight-subtle text-[11px] font-bold sm:ml-2 mr-1">NATIONALITY:</span>
               {[
                 { label: 'All', value: 'ALL' },
                 { label: 'Indian', value: 'INDIAN' },
                 { label: 'Overseas', value: 'OVERSEAS' },
               ].map(c => (
                 <button
+                  type="button"
                   key={c.value}
                   onClick={() => setNationalityFilter(c.value)}
                   className={`px-2.5 py-0.5 rounded-pill font-bold transition-all ${
@@ -402,10 +412,30 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
               ))}
             </div>
 
+            {/* Tier Filter */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-floodlight-subtle text-[11px] font-bold w-14 flex-shrink-0">TIER:</span>
+              {tierOptions.map(t => (
+                <button
+                  type="button"
+                  key={t.value}
+                  onClick={() => setTierFilter(t.value)}
+                  className={`px-2.5 py-0.5 rounded-pill font-bold transition-all ${
+                    tierFilter === t.value
+                      ? 'bg-flare text-white shadow-flare'
+                      : 'bg-night text-floodlight-muted border border-night-border hover:text-floodlight'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
             {/* Franchise Filter Chips */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              <span className="text-floodlight-subtle text-[11px] font-bold w-16 flex-shrink-0">FRANCHISE:</span>
+              <span className="text-floodlight-subtle text-[11px] font-bold w-14 flex-shrink-0">TEAM:</span>
               <button
+                type="button"
                 onClick={() => setTeamFilter('ALL')}
                 className={`px-2 py-0.5 rounded-pill text-[11px] font-bold whitespace-nowrap transition-all ${
                   teamFilter === 'ALL'
@@ -417,6 +447,7 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
               </button>
               {franchises.map(f => (
                 <button
+                  type="button"
                   key={f.code}
                   onClick={() => setTeamFilter(f.code)}
                   className={`px-2 py-0.5 rounded-pill text-[11px] font-bold whitespace-nowrap transition-all ${
@@ -434,13 +465,14 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
         </div>
 
         {/* Players Grid / List */}
-        <div className="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 content-start">
           {filteredPlayers.length === 0 ? (
             <div className="col-span-full flex flex-col items-center justify-center p-12 text-center text-floodlight-muted">
               <Filter className="w-10 h-10 mb-2 stroke-1 text-floodlight-subtle" />
               <div className="font-bold text-sm text-floodlight">No players match the current filters</div>
               <p className="text-xs text-floodlight-subtle mt-1">Try relaxing your search terms or filters</p>
               <button
+                type="button"
                 onClick={resetFilters}
                 className="mt-3 px-3 py-1 bg-night border border-night-border rounded-pill text-xs font-semibold hover:border-flare text-flare"
               >
@@ -457,7 +489,7 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
                   className={`p-2.5 rounded-card border cursor-pointer select-none flex items-center justify-between transition-all ${
                     isSelected
                       ? 'bg-night-raised border-flare/70 shadow-sm'
-                      : 'bg-night/50 border-night-border/60 opacity-60 hover:opacity-100'
+                      : 'bg-night/50 border-night-border/60 opacity-65 hover:opacity-100'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -477,8 +509,8 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
                           {p.name}
                         </span>
                         {p.jersey_number && (
-                          <span className="text-[10px] font-bold text-floodlight-subtle px-1 rounded bg-night border border-night-border flex-shrink-0">
-                            #{p.jersey_number}
+                          <span className="text-[10px] font-bold text-floodlight-subtle px-1.5 py-0.2 rounded bg-night border border-night-border flex-shrink-0">
+                            PLAYER #{p.jersey_number}
                           </span>
                         )}
                       </div>
@@ -514,21 +546,28 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 sm:p-4 border-t border-night-border bg-night-raised flex items-center justify-between">
+        <div className="p-3 sm:p-4 border-t border-night-border bg-night-raised flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="text-xs text-floodlight-muted">
-            Showing <span className="font-bold text-floodlight">{filteredPlayers.length}</span> of {basePool.length} players |{' '}
-            <span className="font-bold text-flare">{currentSelection.size}</span> selected in pool
+            Showing <span className="font-bold text-floodlight">{filteredPlayers.length}</span> of{' '}
+            <span className="font-bold text-floodlight">{basePool.length}</span> total players |{' '}
+            <span className="font-bold text-flare">{currentSelection.size}</span> selected
+            {currentSelection.size === 0 && (
+              <span className="text-red-400 font-semibold ml-2">Select at least 1 player</span>
+            )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2">
             <button
+              type="button"
               onClick={onClose}
               className="px-4 py-2 rounded-pill text-xs font-bold text-floodlight-muted hover:text-white border border-night-border"
             >
               Cancel
             </button>
             <button
+              type="button"
               onClick={handleSave}
-              className="px-6 py-2 rounded-pill text-xs font-bold bg-flare hover:bg-flare-hover text-white shadow-flare"
+              disabled={currentSelection.size === 0}
+              className="px-5 sm:px-6 py-2 rounded-pill text-xs font-bold bg-flare hover:bg-flare-hover disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-flare"
             >
               Confirm Pool ({currentSelection.size})
             </button>
