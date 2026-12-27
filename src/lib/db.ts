@@ -171,6 +171,21 @@ interface InMemoryCommentaryLog {
   created_at: Date;
 }
 
+interface InMemoryRound2Selection {
+  id: string;
+  room_code: string;
+  participant_id: string;
+  franchise_id: string;
+  franchise_name: string;
+  franchise_code: string;
+  selected_player_ids: string[];
+  selected_count: number;
+  is_confirmed: boolean;
+  confirmed_at: Date | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
 const memUsers = new Map<string, InMemoryUser>();
 const memSessions = new Map<string, InMemorySession>();
 const memRooms = new Map<string, InMemoryRoom>();
@@ -179,6 +194,7 @@ const memSnapshots: InMemorySnapshot[] = [];
 const memBidEvents: InMemoryBidEvent[] = [];
 const memParticipants = new Map<string, InMemoryRoomParticipant>();
 const memCommentary: InMemoryCommentaryLog[] = [];
+const memRound2Selections = new Map<string, InMemoryRound2Selection>();
 
 export const db = {
   user: {
@@ -831,6 +847,143 @@ export const db = {
       }
       const count = memCommentary.length;
       memCommentary.length = 0;
+      return { count };
+    },
+  },
+
+  round2FranchiseSelection: {
+    async upsert(args: {
+      where: { room_code_franchise_id: { room_code: string; franchise_id: string } };
+      create: {
+        room_code: string;
+        participant_id: string;
+        franchise_id: string;
+        franchise_name: string;
+        franchise_code: string;
+        selected_player_ids: string[];
+        selected_count: number;
+        is_confirmed: boolean;
+        confirmed_at?: Date | null;
+      };
+      update: {
+        participant_id?: string;
+        franchise_name?: string;
+        franchise_code?: string;
+        selected_player_ids?: string[];
+        selected_count?: number;
+        is_confirmed?: boolean;
+        confirmed_at?: Date | null;
+      };
+    }) {
+      const mysqlOk = await getDbAccess();
+      const code = args.where.room_code_franchise_id.room_code.toUpperCase();
+      const franchiseId = args.where.room_code_franchise_id.franchise_id.toLowerCase();
+      if (mysqlOk) {
+        try {
+          return await (prisma as any).round2FranchiseSelection.upsert({
+            where: {
+              room_code_franchise_id: {
+                room_code: code,
+                franchise_id: franchiseId,
+              },
+            },
+            create: {
+              ...args.create,
+              room_code: code,
+              franchise_id: franchiseId,
+            },
+            update: args.update,
+          });
+        } catch (err: any) {
+          if (err?.code === 'P2002') {
+            return await (prisma as any).round2FranchiseSelection.update({
+              where: {
+                room_code_franchise_id: {
+                  room_code: code,
+                  franchise_id: franchiseId,
+                },
+              },
+              data: args.update,
+            });
+          }
+          if (process.env.NODE_ENV !== 'test') {
+            throw err;
+          }
+        }
+      }
+
+      const key = `${code}_${franchiseId}`;
+      const existing = memRound2Selections.get(key);
+      if (existing) {
+        if (args.update.participant_id !== undefined) existing.participant_id = args.update.participant_id;
+        if (args.update.franchise_name !== undefined) existing.franchise_name = args.update.franchise_name;
+        if (args.update.franchise_code !== undefined) existing.franchise_code = args.update.franchise_code;
+        if (args.update.selected_player_ids !== undefined) {
+          existing.selected_player_ids = [...args.update.selected_player_ids];
+        }
+        if (args.update.selected_count !== undefined) existing.selected_count = args.update.selected_count;
+        if (args.update.is_confirmed !== undefined) existing.is_confirmed = args.update.is_confirmed;
+        if (args.update.confirmed_at !== undefined) existing.confirmed_at = args.update.confirmed_at;
+        existing.updated_at = new Date();
+        memRound2Selections.set(key, existing);
+        return existing;
+      }
+
+      const created: InMemoryRound2Selection = {
+        id: `r2sel_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+        room_code: code,
+        participant_id: args.create.participant_id,
+        franchise_id: franchiseId,
+        franchise_name: args.create.franchise_name,
+        franchise_code: args.create.franchise_code,
+        selected_player_ids: [...(args.create.selected_player_ids || [])],
+        selected_count: args.create.selected_count ?? 0,
+        is_confirmed: Boolean(args.create.is_confirmed),
+        confirmed_at: args.create.confirmed_at ?? null,
+        created_at: new Date(),
+        updated_at: new Date(),
+      };
+      memRound2Selections.set(key, created);
+      return created;
+    },
+
+    async findMany(args?: { where?: { room_code?: string } }) {
+      const mysqlOk = await getDbAccess();
+      const code = args?.where?.room_code?.toUpperCase();
+      if (mysqlOk) {
+        try {
+          return await (prisma as any).round2FranchiseSelection.findMany({
+            ...(args || {}),
+            ...(code ? { where: { ...args?.where, room_code: code } } : {}),
+          });
+        } catch (err) {
+          if (process.env.NODE_ENV !== 'test') throw err;
+        }
+      }
+      const rows = Array.from(memRound2Selections.values());
+      return code ? rows.filter(r => r.room_code === code) : rows;
+    },
+
+    async deleteMany(args?: { where?: { room_code?: string } }) {
+      const mysqlOk = await getDbAccess();
+      const code = args?.where?.room_code?.toUpperCase();
+      if (mysqlOk) {
+        try {
+          return await (prisma as any).round2FranchiseSelection.deleteMany({
+            ...(args || {}),
+            ...(code ? { where: { ...args?.where, room_code: code } } : {}),
+          });
+        } catch (err) {
+          if (process.env.NODE_ENV !== 'test') throw err;
+        }
+      }
+      let count = 0;
+      for (const [key, row] of memRound2Selections.entries()) {
+        if (!code || row.room_code === code) {
+          memRound2Selections.delete(key);
+          count++;
+        }
+      }
       return { count };
     },
   },

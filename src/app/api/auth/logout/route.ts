@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { destroySession, AUTH_COOKIE_NAME, getCookieOptions } from '@/lib/auth';
+import {
+  destroySession,
+  AUTH_COOKIE_NAME,
+  getCookieOptions,
+  shouldUseSecureCookies,
+} from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,7 +23,7 @@ export async function POST(req: NextRequest) {
     const response = NextResponse.json({ success: true });
 
     // Clear cookie using environment-aware options
-    const cookieOpts = getCookieOptions();
+    const cookieOpts = getCookieOptions(shouldUseSecureCookies(req));
     response.cookies.set(AUTH_COOKIE_NAME, '', {
       ...cookieOpts,
       maxAge: 0,

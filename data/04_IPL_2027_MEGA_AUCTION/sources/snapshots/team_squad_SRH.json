@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/sunrisers-hyderabad/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Shimron Hetmyer",
+      "jerseyNumber": "189",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/c7f6b263-8041-461f-8b3a-82c070d68510/shimron-hetmyer"
+    },
+    {
+      "index": 2,
+      "name": "Shivang Kumar",
+      "jerseyNumber": "67",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e32fa5f6-612c-49ed-9257-61279f3effa8/shivang-kumar"
+    },
+    {
+      "index": 3,
+      "name": "Rachin Ravindra",
+      "jerseyNumber": "17",
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/68ae36e2-00d4-4d93-be51-1ccdcc056138/rachin-ravindra"
+    },
+    {
+      "index": 4,
+      "name": "Abhishek Sharma",
+      "jerseyNumber": "4",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e6ffeb30-2dc4-4659-bb7f-ebe214f49c3e/abhishek-sharma"
+    },
+    {
+      "index": 5,
+      "name": "Ravi Singh",
+      "jerseyNumber": "88",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/48904fc9-0f07-4acd-8988-e83d6070dc97/ravi-singh"
+    },
+    {
+      "index": 6,
+      "name": "Ravichandran Smaran",
+      "jerseyNumber": "10",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1bbc0f40-6802-4af3-bb36-034015a2aa2f/ravichandran-smaran"
+    },
+    {
+      "index": 7,
+      "name": "Aniket Verma",
+      "jerseyNumber": "108",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/338e9813-b834-4b5d-9c43-b552d03b76d6/aniket-verma"
+    },
+    {
+      "index": 8,
+      "name": "Khaleel Ahmed",
+      "jerseyNumber": "71",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ab6e7d3c-2ef9-4f52-ac08-426500e51556/khaleel-ahmed"
+    },
+    {
+      "index": 9,
+      "name": "Pat Cummins",
+      "jerseyNumber": "30",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/159a6337-5b3b-4246-9443-e96965339d21/pat-cummins"
+    },
+    {
+      "index": 10,
+      "name": "Eshan Malinga",
+      "jerseyNumber": "97",
+      "isOverseas": true,
+      "flagBgPosition": "1.8868% 56.0284%",
+      "profilePath": "/players/2415d7cb-5c6e-4764-9d3c-067905e42782/eshan-malinga"
+    },
+    {
+      "index": 11,
+      "name": "Harsh Dubey",
+      "jerseyNumber": "7",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/2eee04ee-2029-42e9-af2a-3c0c7155eb8a/harsh-dubey"
+    },
+    {
+      "index": 12,
+      "name": "Nathan Ellis",
+      "jerseyNumber": "72",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/2a4ea20f-3aaf-4714-9d90-79fdff333f70/nathan-ellis"
+    },
+    {
+      "index": 13,
+      "name": "Krains Fuletra",
+      "jerseyNumber": "37",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/c3fed83c-a99c-49a4-afee-69c47b8afe10/krains-fuletra"
+    },
+    {
+      "index": 14,
+      "name": "Praful Hinge",
+      "jerseyNumber": "18",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/535c4611-9054-4eab-86d0-f7fb31ea88ed/praful-hinge"
+    },
+    {
+      "index": 15,
+      "name": "Thangarasu Natarajan",
+      "jerseyNumber": "44",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/522a8cae-88a4-4ba1-8f83-d386da8ba5dc/thangarasu-natarajan"
+    },
+    {
+      "index": 16,
+      "name": "Sakib Hussain",
+      "jerseyNumber": "57",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/fdad16f9-f2ae-438b-afbe-0157a206c2c9/sakib-hussain"
+    },
+    {
+      "index": 17,
+      "name": "Abhilash Shetty",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1e064f84-2c39-4342-ac95-4fd74ccf3e9d/abhilash-shetty"
+    },
+    {
+      "index": 18,
+      "name": "Bailapudi Yeswanth",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/07665383-e709-4ee2-8b85-574cfd58333e/bailapudi-yeswanth"
+    },
+    {
+      "index": 19,
+      "name": "Brydon Carse",
+      "jerseyNumber": "92",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/9ee73a43-28c9-4fa2-8bc7-062b0babce50/brydon-carse"
+    },
+    {
+      "index": 20,
+      "name": "Nitish Kumar Reddy",
+      "jerseyNumber": "88",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/db109714-ae28-4f6e-a3a7-2fc4f713e673/nitish-kumar-reddy"
+    },
+    {
+      "index": 21,
+      "name": "Salil Arora",
+      "jerseyNumber": "12",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ad11199e-4338-4465-9e80-695739df1bd9/salil-arora"
+    },
+    {
+      "index": 22,
+      "name": "Shai Hope",
+      "jerseyNumber": "4",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/e072bc48-cc5a-40e2-8add-cf08c2a1d026/shai-hope"
+    },
+    {
+      "index": 23,
+      "name": "Ishan Kishan",
+      "jerseyNumber": "23",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/5f081518-ee31-4108-b762-87e555effb73/ishan-kishan"
+    },
+    {
+      "index": 24,
+      "name": "Heinrich Klaasen",
+      "jerseyNumber": "45",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/577b61a8-db3b-4f5b-91a6-a2cd9f50d95b/heinrich-klaasen"
+    },
+    {
+      "index": 25,
+      "name": "Abishek Porel",
+      "jerseyNumber": "24",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1f26a054-3c7f-4fa1-82c0-3057221e1686/abishek-porel"
+    }
+  ]
+}

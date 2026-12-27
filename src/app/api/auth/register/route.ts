@@ -5,6 +5,7 @@ import {
   createSession,
   AUTH_COOKIE_NAME,
   getCookieOptions,
+  shouldUseSecureCookies,
   checkAuthRateLimit,
   resetAuthRateLimit,
 } from '@/lib/auth';
@@ -95,7 +96,7 @@ export async function POST(req: NextRequest) {
       { status: 201 }
     );
 
-    const cookieOpts = getCookieOptions();
+    const cookieOpts = getCookieOptions(shouldUseSecureCookies(req));
     response.cookies.set(AUTH_COOKIE_NAME, sessionToken, cookieOpts);
 
     return response;

@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/gujarat-titans/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Tom Banton",
+      "jerseyNumber": "38",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/9a38f9bd-cde9-4a0c-8517-1bcea2fbbf85/tom-banton"
+    },
+    {
+      "index": 2,
+      "name": "Shubman Gill",
+      "jerseyNumber": "7",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/687b3266-5916-46b1-87f1-47547efe2399/shubman-gill"
+    },
+    {
+      "index": 3,
+      "name": "Glenn Phillips",
+      "jerseyNumber": "6",
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/004f9901-2617-4c4e-9631-1920b062ffdf/glenn-phillips"
+    },
+    {
+      "index": 4,
+      "name": "Kounain Quraishi",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ae48baf5-5de8-4150-b3a9-7111e4462571/kounain-quraishi"
+    },
+    {
+      "index": 5,
+      "name": "Yash Rathod",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/66800b90-dcce-47f5-8410-fe1f2df6441e/yash-rathod"
+    },
+    {
+      "index": 6,
+      "name": "Sai Sudharsan",
+      "jerseyNumber": "23",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/2490cf68-4516-4584-a902-2e6ac93205b6/sai-sudharsan"
+    },
+    {
+      "index": 7,
+      "name": "Suryansh Shedge",
+      "jerseyNumber": "5",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1d256f2b-20f5-467f-a413-16be0f76f61b/suryansh-shedge"
+    },
+    {
+      "index": 8,
+      "name": "Nishant Sindhu",
+      "jerseyNumber": "27",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/483bfe9a-e492-45b2-a374-0b1224e57f0f/nishant-sindhu"
+    },
+    {
+      "index": 9,
+      "name": "Rahul Tewatia",
+      "jerseyNumber": "46",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/9c8052c8-90e4-47a2-84fe-24987680f25d/rahul-tewatia"
+    },
+    {
+      "index": 10,
+      "name": "Arshad Khan",
+      "jerseyNumber": "20",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/8a2833b0-63de-40e2-b6b9-d155205e232f/arshad-khan"
+    },
+    {
+      "index": 11,
+      "name": "Prasidh Krishna",
+      "jerseyNumber": "43",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/9231b458-2a37-46e5-8f0a-0afee38fc97b/prasidh-krishna"
+    },
+    {
+      "index": 12,
+      "name": "Anrich Nortje",
+      "jerseyNumber": "20",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/a66b938f-2cd6-481f-8bef-a3377b02585a/anrich-nortje"
+    },
+    {
+      "index": 13,
+      "name": "Harshal Patel",
+      "jerseyNumber": "16",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/64be54ad-4625-4219-9cd2-83bbee85696d/harshal-patel"
+    },
+    {
+      "index": 14,
+      "name": "Kagiso Rabada",
+      "jerseyNumber": "25",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/f21cfaa5-df44-40f5-aa73-49b66bd8e934/kagiso-rabada"
+    },
+    {
+      "index": 15,
+      "name": "Rashid Khan",
+      "jerseyNumber": "19",
+      "isOverseas": true,
+      "flagBgPosition": "14.717% 1.773%",
+      "profilePath": "/players/a724ac97-f4c9-4964-9846-c71d606fea0e/rashid-khan"
+    },
+    {
+      "index": 16,
+      "name": "Sai Kishore",
+      "jerseyNumber": "60",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/72ecc618-a84d-4367-8495-2c2e61dc0a34/sai-kishore"
+    },
+    {
+      "index": 17,
+      "name": "Ashok Sharma",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b1a13f57-99f3-4881-8839-54ef3464151b/ashok-sharma"
+    },
+    {
+      "index": 18,
+      "name": "Mohammed Siraj",
+      "jerseyNumber": "73",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/f33bb0a9-e600-40c3-b71e-a246fb01134a/mohammed-siraj"
+    },
+    {
+      "index": 19,
+      "name": "Manav Suthar",
+      "jerseyNumber": "30",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/6a13cdfc-c157-4ce2-9364-e2e408e41ceb/manav-suthar"
+    },
+    {
+      "index": 20,
+      "name": "Jason Holder",
+      "jerseyNumber": "18",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/5b6136f8-f26e-459c-b36a-469b0925a61a/jason-holder"
+    },
+    {
+      "index": 21,
+      "name": "Washington Sundar",
+      "jerseyNumber": "5",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/08f1c873-bfd0-438f-8b78-02286f5e96b1/washington-sundar"
+    },
+    {
+      "index": 22,
+      "name": "Jayant Yadav",
+      "jerseyNumber": "16",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e2c6e6e9-78b9-480b-a4b5-2de088b74e34/jayant-yadav"
+    },
+    {
+      "index": 23,
+      "name": "Jos Buttler",
+      "jerseyNumber": "63",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/735e4f7d-bff2-4a23-8207-2786040e0a4f/jos-buttler"
+    },
+    {
+      "index": 24,
+      "name": "Kumar Kushagra",
+      "jerseyNumber": "3",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/43bbd0a9-8e3d-427d-8b32-348117b59d4c/kumar-kushagra"
+    },
+    {
+      "index": 25,
+      "name": "Anuj Rawat",
+      "jerseyNumber": "1",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4395eddf-c4f4-4c26-aa24-1be56d300316/anuj-rawat"
+    }
+  ]
+}

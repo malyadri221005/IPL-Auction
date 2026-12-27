@@ -476,7 +476,7 @@ describe('IPL Auction 2027 — Dual Player Statistics System', () => {
   describe('10. Statistics API Endpoint Integration (/api/players/[id]/stats)', () => {
     it('returns 200 with complete dual stats for verified player (p-194 Donovan Ferreira)', async () => {
       const req = new NextRequest('http://localhost:3000/api/players/p-194/stats');
-      const res = await getPlayerStatsRoute(req, { params: { id: 'p-194' } });
+      const res = await getPlayerStatsRoute(req, { params: Promise.resolve({ id: 'p-194' }) });
 
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -492,7 +492,7 @@ describe('IPL Auction 2027 — Dual Player Statistics System', () => {
 
     it('returns 200 when querying by alias "MS Dhoni"', async () => {
       const req = new NextRequest('http://localhost:3000/api/players/MS%20Dhoni/stats');
-      const res = await getPlayerStatsRoute(req, { params: { id: 'MS Dhoni' } });
+      const res = await getPlayerStatsRoute(req, { params: Promise.resolve({ id: 'MS Dhoni' }) });
 
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -505,7 +505,7 @@ describe('IPL Auction 2027 — Dual Player Statistics System', () => {
 
     it('returns 200 with GENUINE_IPL_DEBUTANT for uncapped player (p-007 Macneil Noronha)', async () => {
       const req = new NextRequest('http://localhost:3000/api/players/p-007/stats');
-      const res = await getPlayerStatsRoute(req, { params: { id: 'p-007' } });
+      const res = await getPlayerStatsRoute(req, { params: Promise.resolve({ id: 'p-007' }) });
 
       expect(res.status).toBe(200);
       const json = await res.json();
@@ -518,7 +518,7 @@ describe('IPL Auction 2027 — Dual Player Statistics System', () => {
 
     it('returns 404 for unknown player ID', async () => {
       const req = new NextRequest('http://localhost:3000/api/players/unknown-id/stats');
-      const res = await getPlayerStatsRoute(req, { params: { id: 'unknown-id' } });
+      const res = await getPlayerStatsRoute(req, { params: Promise.resolve({ id: 'unknown-id' }) });
 
       expect(res.status).toBe(404);
       const json = await res.json();
@@ -658,7 +658,7 @@ describe('IPL Auction 2027 — Dual Player Statistics System', () => {
 
     it('verifies API endpoint /api/players/[id]/stats returns multi-source provenance metadata', async () => {
       const req = new NextRequest('http://localhost:3000/api/players/p-194/stats');
-      const res = await getPlayerStatsRoute(req, { params: { id: 'p-194' } });
+      const res = await getPlayerStatsRoute(req, { params: Promise.resolve({ id: 'p-194' }) });
 
       expect(res.status).toBe(200);
       const json = await res.json();

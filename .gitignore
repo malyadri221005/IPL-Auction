@@ -32,3 +32,8 @@ docs/archive/verification_screenshots/
 public/images/pkl-players/
 public/images/pkl-players-backup/
 
+# Local backups, generated scraper Prisma client, and intermediate jersey texture cache
+_backups/
+scripts/mega-auction-2027/generated-client/
+public/images/jerseys/ipl-2027/_fabric_maps.npz
+

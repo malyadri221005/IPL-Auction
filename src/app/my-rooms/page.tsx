@@ -193,7 +193,10 @@ export default function MyRoomsPage() {
     if (statusGroup === 'terminated' || phase === 'terminated') return 'Terminated';
     if (statusGroup === 'completed') return 'Completed';
     if (statusGroup === 'waiting') return 'Waiting in Lobby';
+    if (stage === 'round2_selection') return 'Round 2 Selection';
+    if (stage === 'unsold_auction') return 'Round 2 Auction';
     if (stage === 'trading_window') return 'Trading Window';
+    if (stage === 'squad_evaluation') return 'Final Evaluation';
     if (stage === 'playing_xi_selection') return 'Playing XI Selection';
     if (stage === 'retention_stage') return 'Retention Stage';
     if (stage === 'rtm_stage') return 'RTM Window';

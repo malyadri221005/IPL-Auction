@@ -3,8 +3,12 @@ import { Server as SocketIOServer } from 'socket.io';
 import { RoomManager, AUCTION_TERMINATED_ERROR, ALL_MANAGERS_EXITED_REASON, ALL_MANAGERS_EXITED_MESSAGE } from './room';
 import { initDatabase, initDatabaseWithRetry, validateProductionEnv, getPersistedResults } from './db';
 import { applyCorsHeaders, isAllowedOrigin, getAllowedOrigins } from './cors';
-import { ClientToServerEvents, ServerToClientEvents, Reaction, ChatMessage } from '../src/shared/types';
-import { MAX_ROOM_PARTICIPANTS } from '../src/shared/constants';
+import { AuctionFormat, ClientToServerEvents, ServerToClientEvents, Reaction, ChatMessage } from '../src/shared/types';
+import { MAX_MINI_AUCTION_MANAGERS, MAX_ROOM_PARTICIPANTS } from '../src/shared/constants';
+import {
+  getMiniAuctionLobbyCapacity,
+  resolveRoomAuctionFormat,
+} from '../src/shared/ipl-2027-mini-backend';
 import {
   validateSessionToken,
   AUTH_COOKIE_NAME,
@@ -21,6 +25,8 @@ import { db, prisma, checkMySqlConnection } from '../src/lib/db';
 import { getPlayerById } from '../src/shared/player-data';
 import { getPklPlayerById, getPklPlayerStats } from '../src/shared/pkl-player-data';
 import { getIplCareerStats, getIplSeasonStats, resolvePlayerId } from '../src/shared/player-career-data';
+import { getMini2027PlayerById } from '../src/shared/ipl-2027-mini-backend';
+import { loadIpl2027PlayerStatsDynamic } from '../src/lib/ipl-2027-stats-loader';
 import { parseCookie } from 'cookie';
 import dotenv from 'dotenv';
 
@@ -51,19 +57,39 @@ const server = http.createServer(async (req, res) => {
     return '';
   };
 
-  // Helper to parse JSON body
+  // Helper to parse JSON body (bounded at 1 MB)
+  const MAX_JSON_BODY_BYTES = 1024 * 1024;
   const parseJsonBody = (): Promise<any> => {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       let body = '';
-      req.on('data', chunk => (body += chunk));
+      let bytes = 0;
+      let settled = false;
+      req.on('data', (chunk: Buffer | string) => {
+        if (settled) return;
+        bytes += typeof chunk === 'string' ? Buffer.byteLength(chunk) : chunk.length;
+        if (bytes > MAX_JSON_BODY_BYTES) {
+          settled = true;
+          req.destroy();
+          reject(new Error('PAYLOAD_TOO_LARGE'));
+          return;
+        }
+        body += chunk;
+      });
       req.on('end', () => {
+        if (settled) return;
+        settled = true;
         try {
           resolve(JSON.parse(body || '{}'));
         } catch {
           resolve({});
         }
       });
-      req.on('error', () => resolve({}));
+      req.on('error', () => {
+        if (!settled) {
+          settled = true;
+          resolve({});
+        }
+      });
     });
   };
 
@@ -96,6 +122,14 @@ const server = http.createServer(async (req, res) => {
   // Register
   if (url.pathname === '/api/auth/register' && req.method === 'POST') {
     try {
+      const ip = (req.headers['x-forwarded-for'] as string) || req.socket.remoteAddress || '127.0.0.1';
+      const rl = checkAuthRateLimit(`register_${ip}`, 10, 60000);
+      if (!rl.allowed) {
+        res.writeHead(429, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Too many registration attempts. Please try again later.' }));
+        return;
+      }
+
       const body = await parseJsonBody();
       const { name, email, password } = body;
 
@@ -107,6 +141,18 @@ const server = http.createServer(async (req, res) => {
 
       const cleanEmail = email.trim().toLowerCase();
       const cleanName = name.trim();
+
+      if (cleanName.length < 2) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Name must be at least 2 characters.' }));
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Please provide a valid email address.' }));
+        return;
+      }
 
       if (cleanPassword(password).length < 6) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
@@ -139,6 +185,11 @@ const server = http.createServer(async (req, res) => {
       }));
       return;
     } catch (err: any) {
+      if (err?.message === 'PAYLOAD_TOO_LARGE') {
+        res.writeHead(413, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Request payload too large.' }));
+        return;
+      }
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: err.message || 'Registration failed' }));
       return;
@@ -270,10 +321,20 @@ const server = http.createServer(async (req, res) => {
 
       const hostId = authenticatedUser ? authenticatedUser.id : parsed.host_session_id;
       const hostName = authenticatedUser ? authenticatedUser.name : (parsed.host_display_name || 'Host');
-      const sportType = parsed.sport_type === 'PKL' ? 'PKL' : 'IPL';
+      const sportType = parsed.sport_type === 'PKL' || parsed.auction_format === 'PKL' ? 'PKL' : 'IPL';
+      const auctionFormat: AuctionFormat =
+        sportType === 'PKL'
+          ? 'PKL'
+          : parsed.auction_format === 'IPL_2027_MINI'
+            ? 'IPL_2027_MINI'
+            : 'IPL_MEGA';
       const roomName = typeof parsed.room_name === 'string' && parsed.room_name.trim().length > 0
         ? parsed.room_name.trim().slice(0, 50)
-        : (sportType === 'PKL' ? 'PKL Auction Room' : 'IPL Auction Room');
+        : sportType === 'PKL'
+          ? 'PKL Auction Room'
+          : auctionFormat === 'IPL_2027_MINI'
+            ? 'IPL 2027 Mini Auction'
+            : 'IPL Auction Room';
 
       // Generate unique 6-character room code (uppercase letters/numbers without confusing chars 0/O, 1/I)
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -326,7 +387,9 @@ const server = http.createServer(async (req, res) => {
         roomName,
         hostId,
         hostName,
-        sportType
+        sportType,
+        auctionFormat,
+        parsed.mini_auction_config
       );
 
       // Save initial snapshot & host participant record so My Rooms reflects room immediately
@@ -347,13 +410,108 @@ const server = http.createServer(async (req, res) => {
       }
 
       res.writeHead(201, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ room_code: code, room_name: room.name }));
+      res.end(JSON.stringify({
+        room_code: code,
+        room_name: room.name,
+        auction_format: room.settings.auction_format,
+      }));
       return;
     } catch (err: any) {
       res.writeHead(400, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: err.message }));
       return;
     }
+  }
+
+  // Authoritative HTTP join check for Mini Auction 10-manager capacity & room access
+  const joinMatch = url.pathname.match(/^\/api\/rooms\/([A-Za-z0-9]+)\/join$/);
+  if (joinMatch && req.method === 'POST') {
+    const code = joinMatch[1].toUpperCase();
+    const token = extractToken();
+    const sessionData = token ? await validateSessionToken(token) : null;
+    const parsed = await parseJsonBody().catch(() => ({}));
+    const allowBotAuth =
+      process.env.NODE_ENV === 'test' ||
+      (process.env.NODE_ENV !== 'production' && process.env.ALLOW_BOT_SIMULATION === 'true');
+    const isBot = allowBotAuth && typeof parsed.session_id === 'string' && parsed.session_id.startsWith('bot-');
+
+    if (!sessionData?.user && !isBot) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Authentication required to join an auction room.' }));
+      return;
+    }
+
+    const userId = sessionData?.user ? sessionData.user.id : parsed.session_id;
+    const isSpectator = Boolean(parsed.is_spectator);
+    let room = roomManager.getRoom(code);
+    if (!room) {
+      try {
+        const dbRoom: any = await db.room.findUnique({ where: { room_code: code } });
+        if (dbRoom) {
+          room = (await roomManager.restoreRoomFromSnapshot(code)) || undefined;
+        }
+      } catch {}
+    }
+
+    if (!room) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Room not found' }));
+      return;
+    }
+
+    if (roomManager.isRoomTerminated(room)) {
+      res.writeHead(409, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ code: AUCTION_TERMINATED_ERROR, error: 'This auction has been terminated.' }));
+      return;
+    }
+
+    const isMini = room.settings.auction_format === 'IPL_2027_MINI';
+    const existing = room.participants.get(userId);
+    const isExistingNonExited =
+      Boolean(existing) &&
+      !existing!.has_exited &&
+      existing!.participation_status !== 'EXITED' &&
+      existing!.participation_status !== 'DISQUALIFIED';
+
+    if (isMini && !isSpectator && !isExistingNonExited) {
+      const capacity = getMiniAuctionLobbyCapacity(room.participants.values());
+      if (capacity.manager_count >= MAX_MINI_AUCTION_MANAGERS) {
+        res.writeHead(409, { 'Content-Type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            allowed: false,
+            code: 'ROOM_FULL',
+            error: `IPL 2027 Mini Auction room is full (${MAX_MINI_AUCTION_MANAGERS}/${MAX_MINI_AUCTION_MANAGERS} managers). All 10 official franchises are occupied.`,
+            ...capacity,
+          })
+        );
+        return;
+      }
+    }
+
+    if (!isExistingNonExited && room.participants.size >= MAX_ROOM_PARTICIPANTS) {
+      res.writeHead(409, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          allowed: false,
+          code: 'ROOM_FULL',
+          error: `Room has reached its maximum participant limit (${MAX_ROOM_PARTICIPANTS}).`,
+        })
+      );
+      return;
+    }
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(
+      JSON.stringify({
+        allowed: true,
+        reconnecting: isExistingNonExited,
+        room_code: room.room_code,
+        auction_format: room.settings.auction_format || 'IPL_MEGA',
+        ...(isMini ? getMiniAuctionLobbyCapacity(room.participants.values()) : {}),
+      })
+    );
+    return;
   }
 
   // Check room status endpoint
@@ -363,6 +521,11 @@ const server = http.createServer(async (req, res) => {
     const room = roomManager.getRoom(code);
 
     if (room) {
+      const format =
+        room.settings.auction_format ||
+        (room.settings.sport_type === 'PKL' ? 'PKL' : 'IPL_MEGA');
+      const isMini = format === 'IPL_2027_MINI';
+      const miniCapacity = isMini ? getMiniAuctionLobbyCapacity(room.participants.values()) : null;
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
@@ -372,7 +535,12 @@ const server = http.createServer(async (req, res) => {
           status: room.status || 'live',
           phase: room.auction_state.phase,
           sport_type: room.settings.sport_type || 'IPL',
+          auction_format: format,
           participants_count: room.participants.size,
+          manager_count: miniCapacity ? miniCapacity.manager_count : room.participants.size,
+          max_managers: isMini ? MAX_MINI_AUCTION_MANAGERS : MAX_ROOM_PARTICIPANTS,
+          available_franchises_count: miniCapacity ? miniCapacity.available_franchises_count : undefined,
+          is_full: miniCapacity ? miniCapacity.is_full : room.participants.size >= MAX_ROOM_PARTICIPANTS,
           termination_reason: room.termination_reason ?? null,
           terminated_at: room.terminated_at ?? null,
           terminated_by_system: Boolean(room.terminated_by_system),
@@ -384,6 +552,19 @@ const server = http.createServer(async (req, res) => {
     try {
       const dbRoom: any = await db.room.findUnique({ where: { room_code: code } });
       if (dbRoom) {
+        const latestSnap: any = await db.roomSnapshot
+          .findFirst({ where: { room_code: code }, orderBy: { created_at: 'desc' } })
+          .catch(() => null);
+        const snapState = (latestSnap?.state_data as any) || null;
+        const resolvedFormat = resolveRoomAuctionFormat({
+          roomSportType: dbRoom.sport_type,
+          settingsSportType: snapState?.settings?.sport_type,
+          settingsAuctionFormat: snapState?.settings?.auction_format,
+          roomCode: dbRoom.room_code,
+        });
+        const isMini = resolvedFormat === 'IPL_2027_MINI';
+        const snapParticipants = Array.isArray(snapState?.participants) ? snapState.participants : [];
+        const miniCapacity = isMini ? getMiniAuctionLobbyCapacity(snapParticipants) : null;
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(
           JSON.stringify({
@@ -393,7 +574,12 @@ const server = http.createServer(async (req, res) => {
             status: dbRoom.status,
             phase: dbRoom.status === 'terminated' ? 'terminated' : dbRoom.status === 'completed' ? 'completed' : 'lobby',
             sport_type: dbRoom.sport_type || 'IPL',
-            participants_count: 1,
+            auction_format: resolvedFormat,
+            participants_count: snapParticipants.length || 1,
+            manager_count: miniCapacity ? miniCapacity.manager_count : (snapParticipants.length || 1),
+            max_managers: isMini ? MAX_MINI_AUCTION_MANAGERS : MAX_ROOM_PARTICIPANTS,
+            available_franchises_count: miniCapacity ? miniCapacity.available_franchises_count : undefined,
+            is_full: miniCapacity ? miniCapacity.is_full : false,
             termination_reason: dbRoom.termination_reason ?? null,
             terminated_at: dbRoom.terminated_at ? new Date(dbRoom.terminated_at).getTime() : null,
             terminated_by_system: Boolean(dbRoom.terminated_by_system),
@@ -439,8 +625,47 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    const loaded2027 = await loadIpl2027PlayerStatsDynamic(rawId);
+    const ipl2027Record = loaded2027?.record;
+    const miniPlayer = ipl2027Record ? getMini2027PlayerById(ipl2027Record.mini_id) : undefined;
     const resolvedId = resolvePlayerId(rawId) || rawId;
     const player = getPlayerById(resolvedId);
+    const preferIpl2027 =
+      rawId.startsWith('mini2027-') || /^A\d{3}$/i.test(rawId) || !player;
+
+    if (preferIpl2027 && ipl2027Record) {
+      const career = getIplCareerStats(ipl2027Record.name);
+      const season = getIplSeasonStats(ipl2027Record.name);
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'public, max-age=300, s-maxage=300',
+      });
+      res.end(
+        JSON.stringify({
+          player_id: ipl2027Record.mini_id,
+          auction_id: ipl2027Record.auction_id,
+          canonical_name: ipl2027Record.name,
+          role: miniPlayer?.role || ipl2027Record.role,
+          nationality: ipl2027Record.country,
+          state_association: ipl2027Record.state_association ?? null,
+          status: ipl2027Record.data_status,
+          verification_confidence: ipl2027Record.verification_confidence ?? null,
+          is_strict_verified: Boolean(ipl2027Record.is_strict_verified),
+          strict_verified_competitions: ipl2027Record.strict_verified_competitions ?? [],
+          high_confidence_competitions: ipl2027Record.high_confidence_competitions ?? [],
+          partial_reasons: ipl2027Record.partial_reasons ?? [],
+          dataset_version: 'IPL_2027_VERIFIED_DATASET_V2_2',
+          stats_source: loaded2027?.source || 'registry_v2_2',
+          overall_2026: ipl2027Record.overall_2026,
+          last_tournament: ipl2027Record.last_tournament,
+          by_competition: ipl2027Record.by_competition,
+          competitions: ipl2027Record.competitions,
+          career: career.has_ipl_career ? career : null,
+          season_2026: season.has_season_stats ? season : null,
+        })
+      );
+      return;
+    }
 
     if (!player) {
       const pklPlayer = getPklPlayerById(rawId);
@@ -645,10 +870,24 @@ io.on('connection', socket => {
       return;
     }
 
-    socket.join(boundRoomCode);
+    const wasAlreadyInSocketRoom = socket.rooms.has(boundRoomCode);
     const joinedRoom = roomManager.joinRoom(boundRoomCode, userId, userName, socket.id, data.is_spectator || false);
     if (!joinedRoom) {
-      socket.emit('error_message', { message: `Room not found or maximum limit reached (${MAX_ROOM_PARTICIPANTS}).` });
+      const existingRoom = roomManager.getRoom(boundRoomCode);
+      if (existingRoom?.settings.auction_format === 'IPL_2027_MINI') {
+        socket.emit('error_message', {
+          code: 'ROOM_FULL',
+          message: `IPL 2027 Mini Auction room is full (${MAX_MINI_AUCTION_MANAGERS}/${MAX_MINI_AUCTION_MANAGERS} managers). All 10 official franchises are occupied.`,
+        });
+      } else {
+        socket.emit('error_message', { message: `Room not found or maximum limit reached (${MAX_ROOM_PARTICIPANTS}).` });
+      }
+      return;
+    }
+
+    if (!wasAlreadyInSocketRoom) {
+      socket.join(boundRoomCode);
+      socket.emit('state_sync', roomManager.getStateSyncPayload(joinedRoom));
     }
   });
 
@@ -694,7 +933,12 @@ io.on('connection', socket => {
 
     const success = roomManager.pickFranchise(data.room_code, userId, data.franchise);
     if (!success) {
-      socket.emit('error_message', { message: 'Franchise or color already taken by another participant.' });
+      socket.emit('error_message', {
+        message:
+          room.settings.auction_format === 'IPL_2027_MINI'
+            ? 'Franchise unavailable, invalid, or already selected by another manager.'
+            : 'Franchise or color already taken by another participant.',
+      });
     }
   });
 
@@ -747,6 +991,34 @@ io.on('connection', socket => {
     if (!room || !room.participants.has(userId)) return;
 
     roomManager.passPlayer(data.room_code, userId);
+  });
+
+  // Elite Bid Challenge Events (IPL Mega Auction ONLY)
+  socket.on('elite_offer_submit', data => {
+    if (!data?.room_code) return;
+    if (rejectIfTerminated(data.room_code)) return;
+    const room = roomManager.getRoom(data.room_code);
+    if (!room || !room.participants.has(userId)) return;
+
+    roomManager.submitEliteOffer(data.room_code, userId, Number(data.amount));
+  });
+
+  socket.on('elite_pass_submit', data => {
+    if (!data?.room_code) return;
+    if (rejectIfTerminated(data.room_code)) return;
+    const room = roomManager.getRoom(data.room_code);
+    if (!room || !room.participants.has(userId)) return;
+
+    roomManager.submitElitePass(data.room_code, userId);
+  });
+
+  socket.on('elite_challenge_sync', data => {
+    if (!data?.room_code) return;
+    if (rejectIfTerminated(data.room_code)) return;
+    const room = roomManager.getRoom(data.room_code);
+    if (!room || !room.participants.has(userId)) return;
+
+    roomManager.sendEliteChallengeSyncToParticipant(data.room_code, userId);
   });
 
   socket.on('host_pause', data => {
@@ -846,7 +1118,10 @@ io.on('connection', socket => {
     const ok = roomManager.transitionStage(data.room_code, userId, data.stage, data.duration_seconds);
     if (!ok && data.stage === 'trading_window') {
       socket.emit('error_message', {
-        message: 'Trade Round unlocks only once after Round 1 and Round 2 are both completed.',
+        message:
+          room.settings.auction_format === 'IPL_2027_MINI'
+            ? 'Trade Window is disabled for IPL 2027 Mini Auction.'
+            : 'Trade Round unlocks only once after Round 1 and Round 2 are both completed.',
       });
     }
   });
@@ -861,7 +1136,7 @@ io.on('connection', socket => {
     roomManager.setSpectatorMode(data.room_code, userId, data.is_spectator);
   });
 
-  // Unsold Pool Configuration
+  // Unsold Pool Configuration (Mega / PKL)
   socket.on('unsold_pool_configure', data => {
     if (!data?.room_code) return;
     if (rejectIfTerminated(data.room_code)) return;
@@ -871,8 +1146,60 @@ io.on('connection', socket => {
     const ok = roomManager.configureUnsoldPool(data.room_code, userId, data.player_ids, data.order_type);
     if (!ok) {
       socket.emit('error_message', {
-        message: 'Cannot configure Round 2 unsold pool while Round 1 is still active or after Round 2 completion.',
+        message:
+          room.settings.auction_format === 'IPL_2027_MINI'
+            ? 'IPL 2027 Mini Auction requires all participating franchises to confirm Round 2 selections before starting.'
+            : 'Cannot configure Round 2 unsold pool while Round 1 is still active or after Round 2 completion.',
       });
+    }
+  });
+
+  // Round 2 Franchise Player Selection & Host Confirmation (IPL 2027 Mini)
+  socket.on('round2_selection_update', data => {
+    if (!data?.room_code) return;
+    if (rejectIfTerminated(data.room_code)) return;
+    const room = roomManager.getRoom(data.room_code);
+    if (!room || !room.participants.has(userId)) return;
+
+    const res = roomManager.updateRound2Selection(data.room_code, userId, data.player_ids);
+    if (!res.success) {
+      socket.emit('error_message', { message: res.error || 'Failed to update Round 2 player selection.' });
+    }
+  });
+
+  socket.on('round2_selection_confirm', async data => {
+    if (!data?.room_code) return;
+    if (rejectIfTerminated(data.room_code)) return;
+    const room = roomManager.getRoom(data.room_code);
+    if (!room || !room.participants.has(userId)) return;
+
+    const res = await roomManager.confirmRound2Selection(data.room_code, userId, data.player_ids);
+    if (!res.success) {
+      socket.emit('error_message', { message: res.error || 'Failed to confirm Round 2 selection.' });
+    }
+  });
+
+  socket.on('round2_start_accelerated', data => {
+    if (!data?.room_code) return;
+    if (rejectIfTerminated(data.room_code)) return;
+    const room = roomManager.getRoom(data.room_code);
+    if (!room || room.host_session_id !== userId) return;
+
+    const res = roomManager.startRound2AcceleratedAuction(data.room_code, userId, data.order_type);
+    if (!res.success) {
+      socket.emit('error_message', { message: res.error || 'Cannot start Round 2 Accelerated Auction.' });
+    }
+  });
+
+  socket.on('round2_skip_to_evaluation', data => {
+    if (!data?.room_code) return;
+    if (rejectIfTerminated(data.room_code)) return;
+    const room = roomManager.getRoom(data.room_code);
+    if (!room || room.host_session_id !== userId) return;
+
+    const res = roomManager.proceedFromZeroSelectionToEvaluation(data.room_code, userId);
+    if (!res.success) {
+      socket.emit('error_message', { message: res.error || 'Cannot proceed to Final Evaluation.' });
     }
   });
 
@@ -1015,6 +1342,8 @@ io.on('connection', socket => {
     if (process.env.NODE_ENV === 'development') {
       console.warn(`[DEV-MONITOR][SOCKET] Disconnected user=${userId} room=${boundRoomCode || 'none'} reason=${reason}`);
     }
+    chatRateLimit.delete(userId);
+    reactionRateLimit.delete(userId);
     roomManager.handleDisconnect(socket.id);
   });
 });

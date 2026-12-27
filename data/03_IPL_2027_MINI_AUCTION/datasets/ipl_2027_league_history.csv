@@ -1,0 +1,409 @@
+﻿auction_id,auction_name,competition,team,matches,source_type
+A081,Mahli Beardman,Big Bash League,Perth Scorchers,8.0,cricsheet
+A076,Nikhil Chaudhary,Big Bash League,Hobart Hurricanes,7.0,cricsheet
+A082,Riley Meredith,Big Bash League,Hobart Hurricanes,7.0,cricsheet
+A003,Jake Fraser-McGurk,Big Bash League,Melbourne Renegades,7.0,cricsheet
+A187,Billy Stanlake,Big Bash League,Hobart Hurricanes,3.0,cricsheet
+A131,Mohammad Nabi,Bangladesh Premier League,Noakhali Express,5.0,cricsheet
+A019,Shai Hope,Caribbean Premier League,Guyana Amazon Warriors,12.0,cricsheet
+A006,Shimron Hetmyer,Caribbean Premier League,Guyana Amazon Warriors,12.0,cricsheet
+A083,Shamar Joseph,Caribbean Premier League,Guyana Amazon Warriors,11.0,cricsheet
+A014,Shamar Springer,Caribbean Premier League,Antigua and Barbuda Falcons,10.0,cricsheet
+A074,Keemo Paul,Caribbean Premier League,Jamaica Kingsmen,13.0,cricsheet
+A217,Jayden Seales,Caribbean Premier League,Antigua and Barbuda Falcons,10.0,cricsheet
+A133,Roston Chase,Caribbean Premier League,St Lucia Kings,10.0,cricsheet
+A130,Matthew Forde,Caribbean Premier League,St Lucia Kings,10.0,cricsheet
+A030,Maheesh Theekshana,Caribbean Premier League,St Lucia Kings,10.0,cricsheet
+A031,Mujeeb Ur Rahman,Caribbean Premier League,Barbados Tridents,7.0,cricsheet
+A131,Mohammad Nabi,Caribbean Premier League,Guyana Amazon Warriors,7.0,cricsheet
+A076,Nikhil Chaudhary,Caribbean Premier League,St Kitts and Nevis Patriots,2.0,cricsheet
+A026,Trent Boult,The Hundred,MI London,8.0,cricsheet
+A076,Nikhil Chaudhary,The Hundred,Southern Brave,7.0,cricsheet
+A013,Rachin Ravindra,The Hundred,Welsh Fire,8.0,cricsheet
+A085,Sonny Baker,The Hundred,Manchester Super Giants,9.0,cricsheet
+A073,James Coles,The Hundred,London Spirit,8.0,cricsheet
+A134,Adam Milne,The Hundred,London Spirit,8.0,cricsheet
+A075,Michael Bracewell,The Hundred,Manchester Super Giants,4.0,cricsheet
+A131,Mohammad Nabi,ILT20,Dubai Capitals; Sharjah Warriorz,9.0,cricsheet
+A029,Arab Gul,ILT20,Abu Dhabi Knight Riders; MI Emirates,3.0,cricsheet
+A137,Fazalhaq Farooqi,ILT20,MI Emirates,10.0,cricsheet
+A006,Shimron Hetmyer,ILT20,Desert Vipers,8.0,cricsheet
+A031,Mujeeb Ur Rahman,ILT20,Desert Vipers,8.0,cricsheet
+A135,Blessing Muzarabani,ILT20,Gulf Giants,2.0,cricsheet
+A134,Adam Milne,ILT20,Sharjah Warriorz,7.0,cricsheet
+A188,Dushmantha Chameera,ILT20,Dubai Capitals,6.0,cricsheet
+A083,Shamar Joseph,ILT20,Gulf Giants,1.0,cricsheet
+A267,Amshi de Silva,ILT20,Abu Dhabi Knight Riders,4.0,cricsheet
+A024,Jaydev Unadkat,IPL 2026,Sunrisers Hyderabad,4.0,cricsheet
+A135,Blessing Muzarabani,IPL 2026,Kolkata Knight Riders,2.0,cricsheet
+A069,Mayank Markande,IPL 2026,Mumbai Indians,3.0,cricsheet
+A026,Trent Boult,IPL 2026,Mumbai Indians,5.0,cricsheet
+A006,Shimron Hetmyer,IPL 2026,Rajasthan Royals,8.0,cricsheet
+A037,Shahrukh Khan,IPL 2026,Gujarat Titans,9.0,cricsheet
+A044,Nehal Wadhera,IPL 2026,Punjab Kings,8.0,cricsheet
+A021,Anrich Nortje,IPL 2026,Lucknow Super Giants,1.0,cricsheet
+A005,Pathum Nissanka,IPL 2026,Delhi Capitals,10.0,cricsheet
+A034,Nitish Rana,IPL 2026,Delhi Capitals,9.0,cricsheet
+A045,Prashant Veer,IPL 2026,Chennai Super Kings,6.0,cricsheet
+A023,Deepak Chahar,IPL 2026,Mumbai Indians,8.0,cricsheet
+A027,Tushar Deshpande,IPL 2026,Rajasthan Royals,7.0,cricsheet
+A022,Avesh Khan,IPL 2026,Lucknow Super Giants,7.0,cricsheet
+A032,Himmat Singh,IPL 2026,Lucknow Super Giants,6.0,cricsheet
+A249,Mayank Rawat,IPL 2026,Mumbai Indians,1.0,cricsheet
+A004,Karun Nair,IPL 2026,Delhi Capitals,2.0,cricsheet
+A194,Danish Malewar,IPL 2026,Mumbai Indians,2.0,cricsheet
+A041,Krish Bhagat,IPL 2026,Mumbai Indians,3.0,cricsheet
+A136,Dilshan Madushanka,IPL 2026,Sunrisers Hyderabad,1.0,cricsheet
+A051,Ravi Singh,IPL 2026,Rajasthan Royals,1.0,cricsheet
+A036,Sahil Parakh,IPL 2026,Delhi Capitals,4.0,cricsheet
+A048,Abishek Porel,IPL 2026,Delhi Capitals,4.0,cricsheet
+A188,Dushmantha Chameera,IPL 2026,Delhi Capitals,1.0,cricsheet
+A110,Robin Minz,IPL 2026,Mumbai Indians,2.0,cricsheet
+A086,Spencer Johnson,IPL 2026,Chennai Super Kings,3.0,cricsheet
+A025,Matheesha Pathirana,IPL 2026,Kolkata Knight Riders,1.0,cricsheet
+A134,Adam Milne,IPL 2026,Rajasthan Royals,1.0,cricsheet
+A054,Tejasvi Dahiya,IPL 2026,Kolkata Knight Riders,2.0,cricsheet
+A136,Dilshan Madushanka,Lanka Premier League,Jaffna Kings,9.0,cricsheet
+A183,Dunith Wellalage,Lanka Premier League,Jaffna Kings,10.0,cricsheet
+A188,Dushmantha Chameera,Lanka Premier League,Dambulla Sixers,8.0,cricsheet
+A030,Maheesh Theekshana,Lanka Premier League,Dambulla Sixers,7.0,cricsheet
+A031,Mujeeb Ur Rahman,Lanka Premier League,Colombo Kaps,10.0,cricsheet
+A137,Fazalhaq Farooqi,Lanka Premier League,Dambulla Sixers,3.0,cricsheet
+A082,Riley Meredith,Pakistan Super League,Hyderabad Kingsmen,3.0,cricsheet
+A002,Daryl Mitchell,Pakistan Super League,Rawalpindiz,9.0,cricsheet
+A075,Michael Bracewell,Pakistan Super League,Peshawar Zalmi,11.0,cricsheet
+A030,Maheesh Theekshana,Pakistan Super League,Hyderabad Kingsmen,3.0,cricsheet
+A001,Bevon Jacobs,Pakistan Super League,Quetta Gladiators,6.0,cricsheet
+A183,Dunith Wellalage,Pakistan Super League,Lahore Qalandars,1.0,cricsheet
+A010,Dian Forrester,Pakistan Super League,Rawalpindiz,6.0,cricsheet
+A010,Dian Forrester,SA20,Joburg Super Kings,8.0,cricsheet
+A011,Duan Jansen,SA20,Joburg Super Kings,3.0,cricsheet
+A184,Eathan Bosch,SA20,Durban's Super Giants,3.0,cricsheet
+A189,Kwena Maphaka,SA20,Durban's Super Giants,4.0,cricsheet
+A031,Mujeeb Ur Rahman,SA20,Paarl Royals,5.0,cricsheet
+A132,Nqobani Mokoena,SA20,Paarl Royals,8.0,cricsheet
+A139,Ottneil Baartman,SA20,Paarl Royals,7.0,cricsheet
+A185,Jason Smith,SA20,MI Cape Town,7.0,cricsheet
+A026,Trent Boult,SA20,MI Cape Town,7.0,cricsheet
+A016,Connor Esterhuizen,SA20,Pretoria Capitals,8.0,cricsheet
+A019,Shai Hope,SA20,Pretoria Capitals,8.0,cricsheet
+A021,Anrich Nortje,SA20,Sunrisers Eastern Cape,8.0,cricsheet
+A134,Adam Milne,SA20,Sunrisers Eastern Cape,5.0,cricsheet
+A133,Roston Chase,SA20,Pretoria Capitals,5.0,cricsheet
+A138,Gerald Coetzee,SA20,Durban's Super Giants,3.0,cricsheet
+A073,James Coles,SA20,Sunrisers Eastern Cape,6.0,cricsheet
+A246,Atit Sheth,Syed Mushtaq Ali Trophy,Baroda,10.0,cricsheet
+A062,Raj Limbani,Syed Mushtaq Ali Trophy,Baroda,11.0,cricsheet
+A117,Safvan Patel,Syed Mushtaq Ali Trophy,Baroda,8.0,cricsheet
+A201,Arjun Azad,Syed Mushtaq Ali Trophy,Chandigarh,7.0,cricsheet
+A004,Karun Nair,Syed Mushtaq Ali Trophy,Karnataka,6.0,cricsheet
+A089,Abhinav Manohar,Syed Mushtaq Ali Trophy,Karnataka,3.0,cricsheet
+A250,Praveen Dubey,Syed Mushtaq Ali Trophy,Karnataka,6.0,cricsheet
+A043,Manvanth Kumar,Syed Mushtaq Ali Trophy,Karnataka,7.0,cricsheet
+A056,Abhilash Shetty,Syed Mushtaq Ali Trophy,Karnataka,5.0,cricsheet
+A048,Abishek Porel,Syed Mushtaq Ali Trophy,Bengal,7.0,cricsheet
+A097,Karan Lal,Syed Mushtaq Ali Trophy,Bengal,7.0,cricsheet
+A172,Sayan Ghosh,Syed Mushtaq Ali Trophy,Bengal,7.0,cricsheet
+A094,Shikhar Mohan,Syed Mushtaq Ali Trophy,Jharkhand,7.0,cricsheet
+A110,Robin Minz,Syed Mushtaq Ali Trophy,Jharkhand,2.0,cricsheet
+A262,Rajandeep Singh,Syed Mushtaq Ali Trophy,Jharkhand,6.0,cricsheet
+A099,Md Kounain Quraishi,Syed Mushtaq Ali Trophy,Jharkhand,7.0,cricsheet
+A113,Harsh Raj,Syed Mushtaq Ali Trophy,Jharkhand,5.0,cricsheet
+A259,Divyansh Joshi,Syed Mushtaq Ali Trophy,Uttar Pradesh,6.0,cricsheet
+A105,Aryan Juyal,Syed Mushtaq Ali Trophy,Uttar Pradesh,7.0,cricsheet
+A045,Prashant Veer,Syed Mushtaq Ali Trophy,Uttar Pradesh,7.0,cricsheet
+A033,Mahipal Lomror,Syed Mushtaq Ali Trophy,Rajasthan,10.0,cricsheet
+A109,Kunal Singh Rathore,Syed Mushtaq Ali Trophy,Rajasthan,10.0,cricsheet
+A023,Deepak Chahar,Syed Mushtaq Ali Trophy,Rajasthan,9.0,cricsheet
+A057,Mohammed Izhar,Syed Mushtaq Ali Trophy,Bihar,2.0,cricsheet
+A107,Harvik Desai,Syed Mushtaq Ali Trophy,Saurashtra,7.0,cricsheet
+A106,Harvansh Pangalia,Syed Mushtaq Ali Trophy,Saurashtra,7.0,cricsheet
+A263,Sammar Gajjar,Syed Mushtaq Ali Trophy,Saurashtra,7.0,cricsheet
+A111,Ruchit Ahir,Syed Mushtaq Ali Trophy,Saurashtra,7.0,cricsheet
+A112,Chetan Sakariya,Syed Mushtaq Ali Trophy,Saurashtra,7.0,cricsheet
+A024,Jaydev Unadkat,Syed Mushtaq Ali Trophy,Saurashtra,7.0,cricsheet
+A165,Tushar Raheja,Syed Mushtaq Ali Trophy,Tamil Nadu,6.0,cricsheet
+A092,Balasubramaniam Sachin,Syed Mushtaq Ali Trophy,Tamil Nadu,7.0,cricsheet
+A037,Shahrukh Khan,Syed Mushtaq Ali Trophy,Tamil Nadu,6.0,cricsheet
+A261,R Rajkumar,Syed Mushtaq Ali Trophy,Tamil Nadu,7.0,cricsheet
+A206,Sunny Sandhu,Syed Mushtaq Ali Trophy,Tamil Nadu,4.0,cricsheet
+A051,Ravi Singh,Syed Mushtaq Ali Trophy,Railways,7.0,cricsheet
+A144,Ankit Kumar,Syed Mushtaq Ali Trophy,Haryana,7.0,cricsheet
+A095,Vihaan Malhotra,Syed Mushtaq Ali Trophy,Punjab,7.0,cricsheet
+A145,Anmolpreet Singh,Syed Mushtaq Ali Trophy,Punjab,9.0,cricsheet
+A102,Sanvir Singh,Syed Mushtaq Ali Trophy,Punjab,5.0,cricsheet
+A038,Uday Saharan,Syed Mushtaq Ali Trophy,Punjab,10.0,cricsheet
+A046,Sukhdeep Singh Bajwa,Syed Mushtaq Ali Trophy,Punjab,10.0,cricsheet
+A171,Sahil Bhaskar,Syed Mushtaq Ali Trophy,Punjab,2.0,cricsheet
+A039,Yash Dhull,Syed Mushtaq Ali Trophy,Delhi,10.0,cricsheet
+A054,Tejasvi Dahiya,Syed Mushtaq Ali Trophy,Delhi,10.0,cricsheet
+A032,Himmat Singh,Syed Mushtaq Ali Trophy,Delhi,10.0,cricsheet
+A114,Ishant Sharma,Syed Mushtaq Ali Trophy,Delhi,6.0,cricsheet
+A242,Shubham Khajuria,Syed Mushtaq Ali Trophy,Jammu & Kashmir,7.0,cricsheet
+A210,Atif Mushtaq,Syed Mushtaq Ali Trophy,Jammu & Kashmir,3.0,cricsheet
+A103,Yudhvir Singh,Syed Mushtaq Ali Trophy,Jammu & Kashmir,4.0,cricsheet
+A258,Sunil Kumar,Syed Mushtaq Ali Trophy,Jammu & Kashmir,7.0,cricsheet
+A087,Umran Malik,Syed Mushtaq Ali Trophy,Jammu & Kashmir,1.0,cricsheet
+A204,Pugazhendi Akash,Syed Mushtaq Ali Trophy,Puducherry,7.0,cricsheet
+A245,Aman Khan,Syed Mushtaq Ali Trophy,Puducherry,7.0,cricsheet
+A064,Badal Rawat,Syed Mushtaq Ali Trophy,Puducherry,7.0,cricsheet
+A036,Sahil Parakh,Syed Mushtaq Ali Trophy,Maharashtra,7.0,cricsheet
+A018,Rahul Tripathi,Syed Mushtaq Ali Trophy,Maharashtra,2.0,cricsheet
+A042,M Hemanth Reddy,Syed Mushtaq Ali Trophy,Andhra,11.0,cricsheet
+A090,Ashwin Hebbar,Syed Mushtaq Ali Trophy,Andhra,11.0,cricsheet
+A052,SDNV Prasad,Syed Mushtaq Ali Trophy,Andhra,11.0,cricsheet
+A035,Pukhraj Mann,Syed Mushtaq Ali Trophy,Himachal Pradesh,7.0,cricsheet
+A044,Nehal Wadhera,Syed Mushtaq Ali Trophy,Himachal Pradesh,7.0,cricsheet
+A273,Rohit Kumar,Syed Mushtaq Ali Trophy,Himachal Pradesh,7.0,cricsheet
+A236,Jitender Rana,Syed Mushtaq Ali Trophy,Himachal Pradesh,4.0,cricsheet
+A202,Aryaman Singh,Syed Mushtaq Ali Trophy,Himachal Pradesh,7.0,cricsheet
+A050,Mohammed Azharuddeen,Syed Mushtaq Ali Trophy,Keralam,8.0,cricsheet
+A198,Salman Nizar,Syed Mushtaq Ali Trophy,Keralam,10.0,cricsheet
+A122,Karthik B Nair,Syed Mushtaq Ali Trophy,Keralam,10.0,cricsheet
+A167,KM Asif,Syed Mushtaq Ali Trophy,Keralam,10.0,cricsheet
+A071,Shivam Shukla,Syed Mushtaq Ali Trophy,Madhya Pradesh,7.0,cricsheet
+A022,Avesh Khan,Syed Mushtaq Ali Trophy,Madhya Pradesh,7.0,cricsheet
+A156,Tripuresh Singh,Syed Mushtaq Ali Trophy,Madhya Pradesh,6.0,cricsheet
+A068,Kumar Kartikeya,Syed Mushtaq Ali Trophy,Madhya Pradesh,7.0,cricsheet
+A213,Rakshan Readdi,Syed Mushtaq Ali Trophy,Hyderabad (India),6.0,cricsheet
+A163,Hardik Tamore,Syed Mushtaq Ali Trophy,Mumbai,7.0,cricsheet
+A226,Atharva Ankolekar,Syed Mushtaq Ali Trophy,Mumbai,8.0,cricsheet
+A027,Tushar Deshpande,Syed Mushtaq Ali Trophy,Mumbai,9.0,cricsheet
+A232,Sairaj Patil,Syed Mushtaq Ali Trophy,Mumbai,8.0,cricsheet
+A203,Maxwell Swaminathan,Syed Mushtaq Ali Trophy,Mumbai,7.0,cricsheet
+A192,Aarya Desai,Syed Mushtaq Ali Trophy,Gujarat,5.0,cricsheet
+A040,Khilan Patel,Syed Mushtaq Ali Trophy,Gujarat,4.0,cricsheet
+A237,Lalit Yadav,Syed Mushtaq Ali Trophy,Goa,6.0,cricsheet
+A091,Atharva Taide,Syed Mushtaq Ali Trophy,Vidarbha,8.0,cricsheet
+A194,Danish Malewar,Syed Mushtaq Ali Trophy,Vidarbha,8.0,cricsheet
+A207,Yash Kadam,Syed Mushtaq Ali Trophy,Vidarbha,8.0,cricsheet
+A157,Varun Bisht,Syed Mushtaq Ali Trophy,Vidarbha,8.0,cricsheet
+A100,Nachiket Bhute,Syed Mushtaq Ali Trophy,Vidarbha,8.0,cricsheet
+A252,Yuvraj Chaudhary,Syed Mushtaq Ali Trophy,Uttarakhand,5.0,cricsheet
+A108,Kunal Chandela,Syed Mushtaq Ali Trophy,Uttarakhand,6.0,cricsheet
+A047,Vikalp Tiwari,Syed Mushtaq Ali Trophy,Chhattisgarh,6.0,cricsheet
+A142,Ajay Mandal,Syed Mushtaq Ali Trophy,Chhattisgarh,6.0,cricsheet
+A034,Nitish Rana,Syed Mushtaq Ali Trophy,Delhi,8.0,cricsheet
+A118,Simarjeet Singh,Syed Mushtaq Ali Trophy,Delhi,5.0,cricsheet
+A150,Arjun Rajput,Syed Mushtaq Ali Trophy,Punjab,1.0,cricsheet
+A196,Rohan Kunnummal,Syed Mushtaq Ali Trophy,Keralam,8.0,cricsheet
+A049,Bipin Saurabh,Syed Mushtaq Ali Trophy,Bihar,5.0,cricsheet
+A140,Umesh Yadav,Syed Mushtaq Ali Trophy,Punjab,7.0,cricsheet
+A041,Krish Bhagat,Syed Mushtaq Ali Trophy,Punjab,7.0,cricsheet
+A067,Kartik Chadha,Syed Mushtaq Ali Trophy,Punjab,3.0,cricsheet
+A119,Vivek Shelar,Syed Mushtaq Ali Trophy,Maharashtra,5.0,cricsheet
+A193,Adarsh Singh,Syed Mushtaq Ali Trophy,Uttar Pradesh,4.0,cricsheet
+A061,Pratyush Kumar,Syed Mushtaq Ali Trophy,Jharkhand,3.0,cricsheet
+A249,Mayank Rawat,Syed Mushtaq Ali Trophy,Delhi,2.0,cricsheet
+A084,Shivam Mavi,Syed Mushtaq Ali Trophy,Uttar Pradesh,2.0,cricsheet
+A154,Mohit Ulva,Syed Mushtaq Ali Trophy,Saurashtra,2.0,cricsheet
+A205,Ritik Tada,Syed Mushtaq Ali Trophy,Madhya Pradesh,2.0,cricsheet
+A214,Vidwath Kaverappa,Syed Mushtaq Ali Trophy,Karnataka,2.0,cricsheet
+A221,Anirudh Singh,Syed Mushtaq Ali Trophy,Rajasthan,1.0,cricsheet
+A096,Emanjot Singh Chahal,Syed Mushtaq Ali Trophy,Punjab,4.0,cricsheet
+A120,Amit Kumar,Syed Mushtaq Ali Trophy,Jharkhand,1.0,cricsheet
+A153,Kartik Yadav,Syed Mushtaq Ali Trophy,Uttar Pradesh,1.0,cricsheet
+A121,Jhathavedh Subramanyan,Syed Mushtaq Ali Trophy,Tamil Nadu,1.0,cricsheet
+A098,Mangesh Yadav,Syed Mushtaq Ali Trophy,Madhya Pradesh,1.0,cricsheet
+A225,Rahul Raj Namala,Syed Mushtaq Ali Trophy,Uttarakhand,1.0,cricsheet
+A143,Aman Mokhade,Syed Mushtaq Ali Trophy,Vidarbha,2.0,cricsheet
+A274,Yash Rathod,Syed Mushtaq Ali Trophy,Vidarbha,1.0,cricsheet
+A191,Matthew Fisher,Super Smash,Northern Districts,5.0,cricsheet
+A001,Bevon Jacobs,Super Smash,Auckland,5.0,cricsheet
+A013,Rachin Ravindra,Super Smash,Wellington,3.0,cricsheet
+A216,Blair Tickner,Super Smash,Central Districts,3.0,cricsheet
+A005,Pathum Nissanka,T20 Internationals,Sri Lanka,18.0,cricsheet
+A136,Dilshan Madushanka,T20 Internationals,Sri Lanka,7.0,cricsheet
+A085,Sonny Baker,T20 Internationals,England,3.0,cricsheet
+A019,Shai Hope,T20 Internationals,West Indies,17.0,cricsheet
+A006,Shimron Hetmyer,T20 Internationals,West Indies,18.0,cricsheet
+A133,Roston Chase,T20 Internationals,West Indies,16.0,cricsheet
+A130,Matthew Forde,T20 Internationals,West Indies,13.0,cricsheet
+A014,Shamar Springer,T20 Internationals,West Indies,6.0,cricsheet
+A083,Shamar Joseph,T20 Internationals,West Indies,16.0,cricsheet
+A007,Sineth Jayawardena,T20 Internationals,Sri Lanka,4.0,cricsheet
+A074,Keemo Paul,T20 Internationals,West Indies,3.0,cricsheet
+A183,Dunith Wellalage,T20 Internationals,Sri Lanka,13.0,cricsheet
+A030,Maheesh Theekshana,T20 Internationals,Sri Lanka,17.0,cricsheet
+A188,Dushmantha Chameera,T20 Internationals,Sri Lanka,14.0,cricsheet
+A002,Daryl Mitchell,T20 Internationals,New Zealand,17.0,cricsheet
+A001,Bevon Jacobs,T20 Internationals,New Zealand,12.0,cricsheet
+A075,Michael Bracewell,T20 Internationals,New Zealand,5.0,cricsheet
+A012,Nathan Smith,T20 Internationals,New Zealand,6.0,cricsheet
+A134,Adam Milne,T20 Internationals,New Zealand,4.0,cricsheet
+A191,Matthew Fisher,T20 Internationals,New Zealand,3.0,cricsheet
+A216,Blair Tickner,T20 Internationals,New Zealand,1.0,cricsheet
+A217,Jayden Seales,T20 Internationals,West Indies,2.0,cricsheet
+A185,Jason Smith,T20 Internationals,South Africa,9.0,cricsheet
+A189,Kwena Maphaka,T20 Internationals,South Africa,9.0,cricsheet
+A021,Anrich Nortje,T20 Internationals,South Africa,3.0,cricsheet
+A013,Rachin Ravindra,T20 Internationals,New Zealand,12.0,cricsheet
+A186,Zak Foulkes,T20 Internationals,New Zealand,5.0,cricsheet
+A016,Connor Esterhuizen,T20 Internationals,South Africa,10.0,cricsheet
+A010,Dian Forrester,T20 Internationals,South Africa,5.0,cricsheet
+A138,Gerald Coetzee,T20 Internationals,South Africa,5.0,cricsheet
+A132,Nqobani Mokoena,T20 Internationals,South Africa,6.0,cricsheet
+A139,Ottneil Baartman,T20 Internationals,South Africa,4.0,cricsheet
+A025,Matheesha Pathirana,T20 Internationals,Sri Lanka,7.0,cricsheet
+A135,Blessing Muzarabani,T20 Internationals,Zimbabwe,16.0,cricsheet
+A081,Mahli Beardman,T20 Internationals,Australia,1.0,cricsheet
+A273,Rohit Kumar,T20 Internationals,Romania,4.0,cricsheet
+A011,Duan Jansen,T20 Internationals,South Africa,4.0,cricsheet
+A184,Eathan Bosch,T20 Internationals,South Africa,4.0,cricsheet
+A003,Jake Fraser-McGurk,T20 Internationals,Australia,4.0,cricsheet
+A076,Nikhil Chaudhary,T20 Internationals,Australia,8.0,cricsheet
+A082,Riley Meredith,T20 Internationals,Australia,5.0,cricsheet
+A073,James Coles,T20 Internationals,England,4.0,cricsheet
+A086,Spencer Johnson,T20 Internationals,Australia,5.0,cricsheet
+A187,Billy Stanlake,T20 Internationals,Australia,1.0,cricsheet
+A090,Ashwin Hebbar,Andhra Premier League 2026,Vijayawada Sunshiners,9.0,state_league
+A065,Bailapudi Yeswanth,Andhra Premier League 2026,Bhimavaram Bulls,10.0,state_league
+A042,M Hemanth Reddy,Andhra Premier League 2026,Bhimavaram Bulls,10.0,state_league
+A272,Mopada Ravikiran,Andhra Premier League 2026,Bhimavaram Bulls,10.0,state_league
+A063,Satyanarayana Raju,Andhra Premier League 2026,Bhimavaram Bulls,10.0,state_league
+A246,Atit Sheth,Baroda Premier League 2026,Ami Super Avengers,3.0,state_league
+A062,Raj Limbani,Baroda Premier League 2026,Pruthvi Panthers,1.0,state_league
+A117,Safvan Patel,Baroda Premier League 2026,Alembic Warriors,11.0,state_league
+A048,Abishek Porel,Bengal Pro T20 League 2026,Kolkata Royal Tigers,6.0,state_league
+A097,Karan Lal,Bengal Pro T20 League 2026,Servotech Siliguri Strikers,8.0,state_league
+A273,Rohit Kumar,Bengal Pro T20 League 2026,Novus Purulia Royals,8.0,state_league
+A197,Sachin Yadav,Bengal Pro T20 League 2026,Servotech Siliguri Strikers,4.0,state_league
+A172,Sayan Ghosh,Bengal Pro T20 League 2026,Kolkata Royal Tigers,6.0,state_league
+A257,Sayed Irfan Aftab,Bengal Pro T20 League 2026,Rashmi Medinipur Wizards,4.0,state_league
+A088,Aaryavir Sehwag,Delhi Premier League 2026,West Delhi Lions,2.0,state_league
+A275,Ankit Dabas,Delhi Premier League 2026,South Delhi Superstarz,10.0,state_league
+A144,Ankit Kumar,Delhi Premier League 2026,East Delhi Riders; West Delhi Lions,,state_league
+A222,Anmol Sharma,Delhi Premier League 2026,South Delhi Superstarz,11.0,state_league
+A208,Anshuman Hooda,Delhi Premier League 2026,South Delhi Superstarz,10.0,state_league
+A228,Dev Lakra,Delhi Premier League 2026,Purani Delhi-6,11.0,state_league
+A234,Divansh Rawat,Delhi Premier League 2026,South Delhi Superstarz,10.0,state_league
+A270,Harsh Tyagi,Delhi Premier League 2026,Outer Delhi Warriors,10.0,state_league
+A032,Himmat Singh,Delhi Premier League 2026,New Delhi Tigers,10.0,state_league
+A248,Hrithik Shokeen,Delhi Premier League 2026,New Delhi Tigers,10.0,state_league
+A278,Jonty Sidhu,Delhi Premier League 2026,Central Delhi Kings,11.0,state_league
+A153,Kartik Yadav,Delhi Premier League 2026,South Delhi Superstarz,2.0,state_league
+A168,Kuldip Yadav,Delhi Premier League 2026,Central Delhi Kings,5.0,state_league
+A237,Lalit Yadav,Delhi Premier League 2026,Purani Delhi-6,11.0,state_league
+A249,Mayank Rawat,Delhi Premier League 2026,East Delhi Riders,9.0,state_league
+A058,Money Grewal,Delhi Premier League 2026,Central Delhi Kings,13.0,state_league
+A059,Naman Tiwari,Delhi Premier League 2026,New Delhi Tigers,2.0,state_league
+A034,Nitish Rana,Delhi Premier League 2026,West Delhi Lions,7.0,state_league
+A280,Rohan Rana,Delhi Premier League 2026,Purani Delhi-6,2.0,state_league
+A053,Siddharth Joon,Delhi Premier League 2026,Central Delhi Kings,13.0,state_league
+A118,Simarjeet Singh,Delhi Premier League 2026,East Delhi Riders,9.0,state_league
+A054,Tejasvi Dahiya,Delhi Premier League 2026,South Delhi Superstarz,11.0,state_league
+A199,Yajas Sharma,Delhi Premier League 2026,Outer Delhi Warriors,10.0,state_league
+A244,Yash Bhatia,Delhi Premier League 2026,North Delhi Strikers,9.0,state_league
+A266,Yash Dabas,Delhi Premier League 2026,North Delhi Strikers,8.0,state_league
+A039,Yash Dhull,Delhi Premier League 2026,Central Delhi Kings,9.0,state_league
+A113,Harsh Raj,Jharkhand T20 League 2026,KSK,8.0,state_league
+A061,Pratyush Kumar,Jharkhand T20 League 2026,SS,8.0,state_league
+A262,Rajandeep Singh,Jharkhand T20 League 2026,RT,8.0,state_league
+A110,Robin Minz,Jharkhand T20 League 2026,KSK,9.0,state_league
+A094,Shikhar Mohan,Jharkhand T20 League 2026,RT,9.0,state_league
+A229,Eden Apple Tom,Kerala Cricket League 2026,Kochi Blue Tigers,3.0,state_league
+A122,Karthik B Nair,Kerala Cricket League 2026,Kochi Blue Tigers,10.0,state_league
+A167,KM Asif,Kerala Cricket League 2026,Kochi Blue Tigers,6.0,state_league
+A050,Mohammed Azharuddeen,Kerala Cricket League 2026,Alleppey Ripples,11.0,state_league
+A196,Rohan Kunnummal,Kerala Cricket League 2026,Calicut Globstars,12.0,state_league
+A198,Salman Nizar,Kerala Cricket League 2026,Calicut Globstars,12.0,state_league
+A126,Vignesh Puthur,Kerala Cricket League 2026,Calicut Globstars,8.0,state_league
+A158,Abhishek Pathak,Madhya Pradesh T20 League 2026,Bundelkhand Bulls,9.0,state_league
+A200,Aman Bhadoriya,Madhya Pradesh T20 League 2026,Chamble Ghariyals,10.0,state_league
+A268,Aryan Pandey,Madhya Pradesh T20 League 2026,Ujjain Falcons,9.0,state_league
+A022,Avesh Khan,Madhya Pradesh T20 League 2026,Chamble Ghariyals,7.0,state_league
+A080,Kuldeep Sen,Madhya Pradesh T20 League 2026,Bundelkhand Bulls,5.0,state_league
+A068,Kumar Kartikeya,Madhya Pradesh T20 League 2026,Royal Nimar Eagles,10.0,state_league
+A098,Mangesh Yadav,Madhya Pradesh T20 League 2026,Gwalior Cheetahs,6.0,state_league
+A239,Parush Mandal,Madhya Pradesh T20 League 2026,Royal Nimar Eagles,10.0,state_league
+A205,Ritik Tada,Madhya Pradesh T20 League 2026,Jabalpur Lions,10.0,state_league
+A071,Shivam Shukla,Madhya Pradesh T20 League 2026,Indore Pink Panthers,9.0,state_league
+A156,Tripuresh Singh,Madhya Pradesh T20 League 2026,Chamble Ghariyals,10.0,state_league
+A056,Abhilash Shetty,Maharaja Trophy KSCA T20 2026,Shivamogga Yodhas,11.0,state_league
+A089,Abhinav Manohar,Maharaja Trophy KSCA T20 2026,Hubli Tigers,10.0,state_league
+A209,Arbind Rai,Maharaja Trophy KSCA T20 2026,Mysore Warriors,9.0,state_league
+A004,Karun Nair,Maharaja Trophy KSCA T20 2026,Mangaluru Dragons,12.0,state_league
+A043,Manvanth Kumar,Maharaja Trophy KSCA T20 2026,Hubli Tigers,10.0,state_league
+A250,Praveen Dubey,Maharaja Trophy KSCA T20 2026,Bengaluru Blasters,12.0,state_league
+A264,Shubhang Hegde,Maharaja Trophy KSCA T20 2026,Bengaluru Blasters,12.0,state_league
+A214,Vidwath Kaverappa,Maharaja Trophy KSCA T20 2026,Bengaluru Blasters,11.0,state_league
+A226,Atharva Ankolekar,Mumbai T20 League 2026,Eagle Thane Strikers,5.0,state_league
+A151,Ayush Vartak,Mumbai T20 League 2026,North Mumbai Panthers,6.0,state_league
+A163,Hardik Tamore,Mumbai T20 League 2026,North Mumbai Panthers,6.0,state_league
+A255,Harsh Tanna,Mumbai T20 League 2026,North Mumbai Panthers,2.0,state_league
+A256,Irfan Umair,Mumbai T20 League 2026,MSC Maratha Royals,7.0,state_league
+A146,Jay Jain,Mumbai T20 League 2026,Bandra Blasters,5.0,state_league
+A203,Maxwell Swaminathan,Mumbai T20 League 2026,MSC Maratha Royals,7.0,state_league
+A060,Onkar Tarmale,Mumbai T20 League 2026,Eagle Thane Strikers,5.0,state_league
+A232,Sairaj Patil,Mumbai T20 League 2026,Eagle Thane Strikers,5.0,state_league
+A243,Sumeir Zaveri,Mumbai T20 League 2026,Eagle Thane Strikers,5.0,state_league
+A251,Tanush Kotian,Mumbai T20 League 2026,North Mumbai Panthers,6.0,state_league
+A282,Sumit Sharma,Odisha Pro T20 League 2026,Puri Titans,5.0,state_league
+A245,Aman Khan,Pondicherry Premier League 2026,Karaikal Kniights,10.0,state_league
+A276,Irfan ul-Haq,Pondicherry Premier League 2026,Yanam Royals,12.0,state_league
+A177,Jishan Adil,Pondicherry Premier League 2026,Villianur Mohit Kings,3.0,state_league
+A279,Pavan Shankar,Pondicherry Premier League 2026,Karaikal Kniights,10.0,state_league
+A204,Pugazhendi Akash,Pondicherry Premier League 2026,Villianur Mohit Kings,12.0,state_league
+A070,Satvik Deswal,Pondicherry Premier League 2026,Ossudu Accord Warriors,9.0,state_league
+A009,Deepak Hooda,Rajasthan Premier League 2026,JKC,5.0,state_league
+A033,Mahipal Lomror,Rajasthan Premier League 2026,SSS,5.0,state_league
+A145,Anmolpreet Singh,Sher-E-Punjab T20 2026,Mohali Kings,9.0,state_league
+A150,Arjun Rajput,Sher-E-Punjab T20 2026,Ludhiana Lions,7.0,state_league
+A096,Emanjot Singh Chahal,Sher-E-Punjab T20 2026,Jalandhar Warriors,9.0,state_league
+A175,Jassinder Singh,Sher-E-Punjab T20 2026,Ludhiana Lions,8.0,state_league
+A067,Kartik Chadha,Sher-E-Punjab T20 2026,Ludhiana Lions,10.0,state_league
+A041,Krish Bhagat,Sher-E-Punjab T20 2026,Ludhiana Lions,8.0,state_league
+A231,Madhav Singh Pathania,Sher-E-Punjab T20 2026,Ludhiana Lions,10.0,state_league
+A069,Mayank Markande,Sher-E-Punjab T20 2026,Amritsar Soormas,10.0,state_league
+A169,Navpreet Singh,Sher-E-Punjab T20 2026,Fazilka Falcons,6.0,state_league
+A149,Rahul Kumar,Sher-E-Punjab T20 2026,Amritsar Soormas,10.0,state_league
+A171,Sahil Bhaskar,Sher-E-Punjab T20 2026,Ludhiana Lions,10.0,state_league
+A102,Sanvir Singh,Sher-E-Punjab T20 2026,Fazilka Falcons,8.0,state_league
+A046,Sukhdeep Singh Bajwa,Sher-E-Punjab T20 2026,Jalandhar Warriors,9.0,state_league
+A282,Sumit Sharma,Sher-E-Punjab T20 2026,Bathinda Royals,8.0,state_league
+A181,Tejpreet Singh,Sher-E-Punjab T20 2026,Mohali Kings,9.0,state_league
+A038,Uday Saharan,Sher-E-Punjab T20 2026,Bathinda Royals,6.0,state_league
+A095,Vihaan Malhotra,Sher-E-Punjab T20 2026,Fazilka Falcons,8.0,state_league
+A093,Kodimela Himateja,TG20 League 2026,,8.0,state_league
+A269,Ashwanth Valthapa,Tamil Nadu Premier League 2026,Chepauk Super Gillies,6.0,state_league
+A161,Athish SR,Tamil Nadu Premier League 2026,Nellai Royal Kings,6.0,state_league
+A092,Balasubramaniam Sachin,Tamil Nadu Premier League 2026,VIDA Kovai Kings,6.0,state_league
+A152,Deepesh Devendran,Tamil Nadu Premier League 2026,Siechem Madurai Panthers,6.0,state_league
+A121,Jhathavedh Subramanyan,Tamil Nadu Premier League 2026,VIDA Kovai Kings,6.0,state_league
+A170,Pranav Ragavendra,Tamil Nadu Premier League 2026,IDream Tiruppur Tamizhans,1.0,state_league
+A261,R Rajkumar,Tamil Nadu Premier League 2026,Trichy Grand Cholas,6.0,state_league
+A125,Rohan Bhutra,Tamil Nadu Premier League 2026,Siechem Madurai Panthers,4.0,state_league
+A155,R S Ambrish,Tamil Nadu Premier League 2026,VIDA Kovai Kings,6.0,state_league
+A037,Shahrukh Khan,Tamil Nadu Premier League 2026,VIDA Kovai Kings,6.0,state_league
+A206,Sunny Sandhu,Tamil Nadu Premier League 2026,Salem Spartans,3.0,state_league
+A233,Swapnil Singh,Tamil Nadu Premier League 2026,Chepauk Super Gillies,6.0,state_league
+A165,Tushar Raheja,Tamil Nadu Premier League 2026,IDream Tiruppur Tamizhans,6.0,state_league
+A193,Adarsh Singh,UP T20 League 2026,,9.0,state_league
+A105,Aryan Juyal,UP T20 League 2026,,8.0,state_league
+A259,Divyansh Joshi,UP T20 League 2026,,12.0,state_league
+A260,Kartik Siddhu,UP T20 League 2026,,12.0,state_league
+A153,Kartik Yadav,UP T20 League 2026,,11.0,state_league
+A059,Naman Tiwari,UP T20 League 2026,,11.0,state_league
+A045,Prashant Veer,UP T20 League 2026,,12.0,state_league
+A051,Ravi Singh,UP T20 League 2026,,12.0,state_league
+A116,Rishabh Rajput,UP T20 League 2026,,4.0,state_league
+A164,Rituraj Sharma,UP T20 League 2026,,12.0,state_league
+A258,Sunil Kumar,UP T20 League 2026,,6.0,state_league
+A215,Vijay Kumar,UP T20 League 2026,,8.0,state_league
+A127,Vishal Nishad,UP T20 League 2026,,6.0,state_league
+A277,Jitender Pal,Uttarakhand Premier League 2026,Rishikesh River Kings,3.0,state_league
+A108,Kunal Chandela,Uttarakhand Premier League 2026,Dehradun Warriors,7.0,state_league
+A225,Rahul Raj Namala,Uttarakhand Premier League 2026,Nainital Tigers,6.0,state_league
+A197,Sachin Yadav,Uttarakhand Premier League 2026,Haridwar Elmas,6.0,state_league
+A252,Yuvraj Chaudhary,Uttarakhand Premier League 2026,Haridwar Elmas,7.0,state_league
+A143,Aman Mokhade,Vidarbha Pro T20 League 2026,Nagpur Heroz,6.0,state_league
+A091,Atharva Taide,Vidarbha Pro T20 League 2026,Bharat Rangers,9.0,state_league
+A194,Danish Malewar,Vidarbha Pro T20 League 2026,Bharat Rangers,9.0,state_league
+A066,Gurdeep Singh Sodhi,Vidarbha Pro T20 League 2026,India Warriors,6.0,state_league
+A237,Lalit Yadav,Vidarbha Pro T20 League 2026,Pagariya Strikers,5.0,state_league
+A100,Nachiket Bhute,Vidarbha Pro T20 League 2026,Bharat Rangers,9.0,state_league
+A233,Swapnil Singh,Vidarbha Pro T20 League 2026,Pagariya Strikers,4.0,state_league
+A140,Umesh Yadav,Vidarbha Pro T20 League 2026,Nagpur Heroz,8.0,state_league
+A157,Varun Bisht,Vidarbha Pro T20 League 2026,Bharat Rangers,9.0,state_league
+A207,Yash Kadam,Vidarbha Pro T20 League 2026,Pagariya Strikers,10.0,state_league
+A274,Yash Rathod,Vidarbha Pro T20 League 2026,Orange Tigers,9.0,state_league

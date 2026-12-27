@@ -1,5 +1,5 @@
 import rawPlayersData from '../../players-database.json';
-import playerImagesData from './player-images.json';
+import { get2026MegaImageEntry } from './image-inventory';
 import {
   Player,
   PlayerCategory,
@@ -7,18 +7,13 @@ import {
   PlayerRole,
   PlayerStats2026,
   PlayerTier,
-  PlayerImageEntry,
-  ImageVerificationStatus,
+  ImageInventoryEntry,
 } from './types';
 import { getIplCareerStats, getIplSeasonStats, getPlayerAchievements } from './player-career-data';
 
 export const RAW_PLAYER_DATABASE: PlayerDatabaseRecord[] = rawPlayersData as PlayerDatabaseRecord[];
 
-export const PLAYER_IMAGES: Record<string, PlayerImageEntry> = playerImagesData as unknown as Record<string, PlayerImageEntry>;
-
-export function getPlayerImageEntry(playerId: string): PlayerImageEntry | undefined {
-  return PLAYER_IMAGES[playerId];
-}
+export { IPL_2026_MEGA_IMAGE_INVENTORY } from './image-inventory';
 
 const TEAM_PALETTE: Record<string, string> = {
   Chennai: '#F9CD05',
@@ -264,14 +259,18 @@ function adaptDatabaseRecord(raw: PlayerDatabaseRecord): Player {
     player_points: points,
   };
 
-  const imageMeta = PLAYER_IMAGES[raw.id];
-  const isVerified = imageMeta?.verificationStatus === 'verified' && Boolean(imageMeta.imagePath);
-  const authenticPhoto = isVerified ? imageMeta.imagePath : null;
-  const has_photo = Boolean(authenticPhoto);
-  const image_url = authenticPhoto || generatePlayerAvatarSvg(initials, raw.jersey_number, teamColor, raw.player_name);
-  const photo_source = has_photo
-    ? (imageMeta?.sourceName || 'Official IPL T20 Media Assets')
-    : 'Procedural IPL Fallback (Official Photo Pending)';
+  const imageMeta: ImageInventoryEntry | undefined = get2026MegaImageEntry(raw.id);
+  const isRealPhoto = imageMeta?.imageType === 'REAL' && Boolean(imageMeta.imageFilename);
+  const isGeneratedJersey = imageMeta?.imageType === 'GENERATED_JERSEY' && Boolean(imageMeta.imageFilename);
+  const resolvedPhotoPath = (isRealPhoto || isGeneratedJersey) ? imageMeta!.imageFilename : null;
+  const has_photo = isRealPhoto;
+  const image_type = imageMeta?.imageType ?? 'MISSING';
+  const image_url = resolvedPhotoPath || generatePlayerAvatarSvg(initials, raw.jersey_number, teamColor, raw.player_name);
+  const photo_source = isRealPhoto
+    ? `${imageMeta?.originalSource || 'Verified Open-License Photo'} (${imageMeta?.licenseType || 'Open License'})`
+    : isGeneratedJersey
+    ? 'Auction Strikers Official Jersey Portrait (AI-generated representation)'
+    : 'Procedural Fallback (Image Pending)';
 
   return {
     id: raw.id,
@@ -295,6 +294,7 @@ function adaptDatabaseRecord(raw: PlayerDatabaseRecord): Player {
     category,
     image_url,
     has_photo,
+    image_type,
     photo_source,
     stats_2026: stats2026,
     ipl_career_stats: careerStats,

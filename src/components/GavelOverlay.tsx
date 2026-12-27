@@ -7,6 +7,8 @@ import { Participant, Player } from '@/shared/types';
 import { formatCurrency } from '@/shared/constants';
 import { soundManager } from '@/lib/sound';
 import { Gavel, X, ArrowRight } from 'lucide-react';
+import { FranchiseLogo } from '@/components/FranchiseLogo';
+import { PlayerPortrait } from '@/components/PlayerPortrait';
 
 interface GavelOverlayProps {
   phase: 'sold' | 'unsold';
@@ -86,24 +88,24 @@ export const GavelOverlay: React.FC<GavelOverlayProps> = ({
       >
         {/* Animated Gavel Icon */}
         <motion.div
-          initial={{ y: -80, rotate: -40, opacity: 0 }}
+          initial={{ y: -60, rotate: -30, opacity: 0 }}
           animate={{ y: 0, rotate: 0, opacity: 1 }}
-          transition={{ duration: 0.35, ease: 'backOut' }}
+          transition={{ duration: 0.3, ease: 'backOut' }}
           className="absolute top-1/4 flex flex-col items-center pointer-events-none"
         >
-          <div className="p-4 rounded-full bg-night-raised border border-night-border text-floodlight shadow-scoreboard">
-            <Gavel className="w-12 h-12 text-flare animate-pulse" />
+          <div className="p-3.5 rounded-full bg-night-raised border border-night-border text-floodlight shadow-scoreboard">
+            <Gavel className="w-10 h-10 text-flare" />
           </div>
         </motion.div>
 
         {/* Modal Card */}
         <motion.div
-          initial={{ scale: 0.85, opacity: 0 }}
+          initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.3 }}
+          transition={{ delay: 0.15, duration: 0.25 }}
           className="relative max-w-md w-full bg-night rounded-card border border-night-border p-6 text-center shadow-2xl overflow-hidden"
           style={{
-            boxShadow: phase === 'sold' ? `0 0 40px ${winnerColor}40` : undefined,
+            borderColor: phase === 'sold' ? `${winnerColor}80` : undefined,
           }}
         >
           {/* Quick Dismiss Button */}
@@ -126,7 +128,6 @@ export const GavelOverlay: React.FC<GavelOverlayProps> = ({
                 borderColor: winnerColor,
                 color: winnerColor,
                 backgroundColor: `${winnerColor}15`,
-                textShadow: `0 0 20px ${winnerColor}80`,
               }}
             >
               SOLD
@@ -143,7 +144,10 @@ export const GavelOverlay: React.FC<GavelOverlayProps> = ({
           )}
 
           {/* Player Details */}
-          <div className="mt-4">
+          <div className="mt-4 flex flex-col items-center">
+            <div className="w-24 sm:w-28 mb-3">
+              <PlayerPortrait player={player} aspectRatio="4/5" priority={true} />
+            </div>
             <h3 className="text-xl sm:text-2xl font-bold text-floodlight">
               {player.name}
             </h3>
@@ -156,12 +160,16 @@ export const GavelOverlay: React.FC<GavelOverlayProps> = ({
           {phase === 'sold' && winner && (winner.team_name || winner.franchise) && (
             <div className="mt-5 p-3 rounded-card bg-night-raised border border-night-border flex items-center justify-between">
               <div className="flex items-center gap-3 text-left">
-                <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-lg text-white"
-                  style={{ backgroundColor: winnerColor }}
-                >
-                  {winnerCode}
-                </div>
+                {winner.franchise?.id && !winner.franchise.id.startsWith('custom_') ? (
+                  <FranchiseLogo shortCode={winnerCode} size={40} color={winnerColor} />
+                ) : (
+                  <div
+                    className="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-lg text-white"
+                    style={{ backgroundColor: winnerColor }}
+                  >
+                    {winnerCode}
+                  </div>
+                )}
                 <div>
                   <div className="font-bold text-sm text-floodlight">
                     {winnerName}

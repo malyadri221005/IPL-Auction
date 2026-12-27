@@ -4,17 +4,10 @@ import pklImagesData from './pkl-player-images.json';
 import { FranchiseIdentity, Player, PlayerRole, PlayerTier, PlayerCategory, PlayerImageEntry } from './types';
 import { calculatePklPlayerPoints, PklRawStats } from './pkl-scoring';
 
-export const PKL_DISCLAIMER =
-  'Unofficial fan game. Virtual money only. Not affiliated with, endorsed by, or sponsored by Mashal Sports or Pro Kabaddi League.';
-
 export const PKL_PLAYER_IMAGES: Record<string, PlayerImageEntry> = pklImagesData as unknown as Record<
   string,
   PlayerImageEntry
 >;
-
-export function getPklPlayerImageEntry(playerId: string): PlayerImageEntry | undefined {
-  return PKL_PLAYER_IMAGES[playerId];
-}
 
 export interface PklDatabaseRecord {
   id: string;
@@ -272,19 +265,4 @@ export function getPklPlayerById(id: string): Player | undefined {
     }
   }
   return ALL_PKL_PLAYERS.find(p => p.id === id);
-}
-
-export function getPklPlayersByTeam(teamOrCode: string): Player[] {
-  const query = teamOrCode.toLowerCase();
-  return ALL_PKL_PLAYERS.filter(
-    p =>
-      p.team?.toLowerCase() === query ||
-      p.team_code?.toLowerCase() === query ||
-      (p.team && p.team.toLowerCase().includes(query))
-  );
-}
-
-export function getPklPlayersByRole(role: string): Player[] {
-  const query = role.toUpperCase();
-  return ALL_PKL_PLAYERS.filter(p => (p.role || '').toUpperCase().includes(query));
 }

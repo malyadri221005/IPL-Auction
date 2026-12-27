@@ -1,0 +1,355 @@
+﻿auction_id,player_name,competition,season,team,matches,catches,stumpings,run_outs
+A001,Bevon Jacobs,T20 Internationals,2026,New Zealand,12,7,0,0
+A001,Bevon Jacobs,Pakistan Super League,2026,Quetta Gladiators,6,0,0,1
+A001,Bevon Jacobs,Super Smash,2025/26,Auckland,7,3,0,0
+A002,Daryl Mitchell,T20 Internationals,2026,New Zealand,17,14,0,0
+A002,Daryl Mitchell,Pakistan Super League,2026,Rawalpindiz,9,2,0,1
+A003,Jake Fraser-McGurk,T20 Internationals,2026,Australia,4,2,0,0
+A003,Jake Fraser-McGurk,Big Bash League,2025/26,Melbourne Renegades,10,12,0,2
+A004,Karun Nair,Syed Mushtaq Ali Trophy,2026/27,Karnataka,6,3,0,0
+A004,Karun Nair,IPL 2026,2026,Delhi Capitals,2,0,0,0
+A005,Pathum Nissanka,T20 Internationals,2026,Sri Lanka,18,7,0,0
+A005,Pathum Nissanka,IPL 2026,2026,Delhi Capitals,10,2,0,0
+A005,Pathum Nissanka,ILT20 (2025/26),2025/26,Gulf Giants,6,0,0,0
+A006,Shimron Hetmyer,ILT20 (2026/27),2026/27,Desert Vipers,8,8,0,1
+A006,Shimron Hetmyer,T20 Internationals,2026,West Indies,18,13,0,0
+A006,Shimron Hetmyer,Caribbean Premier League,2026,Guyana Amazon Warriors,12,6,0,0
+A006,Shimron Hetmyer,Major League Cricket,calendar_2026,Seattle Orcas,10,14,0,0
+A006,Shimron Hetmyer,IPL 2026,2026,Rajasthan Royals,8,5,0,1
+A006,Shimron Hetmyer,ILT20 (2025/26),2025/26,Desert Vipers,7,5,0,0
+A007,Sineth Jayawardena,T20 Internationals,2026,Sri Lanka,4,2,0,0
+A009,Deepak Hooda,Syed Mushtaq Ali Trophy,2026/27,Baroda,9,4,0,0
+A010,Dian Forrester,Major League Cricket,calendar_2026,Texas Super Kings,4,1,0,0
+A010,Dian Forrester,Vitality Blast,calendar_2026,Kent,3,2,0,0
+A010,Dian Forrester,Pakistan Super League,2026,Rawalpindiz,6,5,0,0
+A010,Dian Forrester,T20 Internationals,2026,South Africa,5,1,0,0
+A010,Dian Forrester,SA20,2025/26,Joburg Super Kings,10,4,0,0
+A011,Duan Jansen,T20 Internationals,2026,South Africa,4,0,0,1
+A011,Duan Jansen,Vitality Blast,calendar_2026,Gloucestershire,7,4,0,0
+A011,Duan Jansen,SA20,2025/26,Joburg Super Kings,5,0,0,0
+A012,Nathan Smith,T20 Internationals,2026,New Zealand,6,4,0,1
+A013,Rachin Ravindra,The Hundred,2026,Welsh Fire,8,3,0,1
+A013,Rachin Ravindra,Major League Cricket,calendar_2026,Washington Freedom,6,0,0,0
+A013,Rachin Ravindra,T20 Internationals,2026,New Zealand,12,5,0,0
+A013,Rachin Ravindra,Super Smash,2025/26,Wellington,3,0,0,0
+A014,Shamar Springer,T20 Internationals,2026,West Indies,6,2,0,1
+A014,Shamar Springer,Caribbean Premier League,2026,Antigua and Barbuda Falcons,10,5,0,1
+A015,Wanindu Hasaranga,T20 Internationals,2026,Sri Lanka,11,5,0,1
+A015,Wanindu Hasaranga,Caribbean Premier League,2026,St Kitts and Nevis Patriots,8,5,0,1
+A015,Wanindu Hasaranga,Lanka Premier League,2026,Kandy Royals,9,7,0,0
+A016,Connor Esterhuizen,T20 Internationals,2026,South Africa,10,13,1,1
+A016,Connor Esterhuizen,Major League Cricket,calendar_2026,San Francisco Unicorns,2,3,0,0
+A016,Connor Esterhuizen,SA20,2025/26,Pretoria Capitals,11,5,0,0
+A017,Kusal Mendis,ILT20 (2026/27),2026/27,Sharjah Warriorz,1,0,0,0
+A017,Kusal Mendis,T20 Internationals,2026,Sri Lanka,17,5,4,4
+A017,Kusal Mendis,Lanka Premier League,2026,Colombo Kaps,2,2,0,0
+A017,Kusal Mendis,Pakistan Super League,2026,Peshawar Zalmi,11,8,2,1
+A017,Kusal Mendis,ILT20 (2025/26),2025/26,Sharjah Warriorz,1,0,0,0
+A018,Rahul Tripathi,Syed Mushtaq Ali Trophy,2026/27,Maharashtra,2,2,0,0
+A019,Shai Hope,T20 Internationals,2026,West Indies,17,6,2,3
+A019,Shai Hope,Caribbean Premier League,2026,Guyana Amazon Warriors,12,5,0,2
+A019,Shai Hope,SA20,2025/26,Pretoria Capitals,11,3,3,2
+A021,Anrich Nortje,IPL 2026,2026,Lucknow Super Giants,1,0,0,0
+A021,Anrich Nortje,T20 Internationals,2026,South Africa,3,0,0,0
+A021,Anrich Nortje,SA20,2025/26,Sunrisers Eastern Cape,11,0,0,0
+A022,Avesh Khan,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,7,3,0,2
+A022,Avesh Khan,IPL 2026,2026,Lucknow Super Giants,7,2,0,0
+A023,Deepak Chahar,Syed Mushtaq Ali Trophy,2026/27,Rajasthan,9,6,0,0
+A023,Deepak Chahar,IPL 2026,2026,Mumbai Indians,8,1,0,0
+A024,Jaydev Unadkat,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,7,7,0,2
+A024,Jaydev Unadkat,IPL 2026,2026,Sunrisers Hyderabad,4,3,0,0
+A025,Matheesha Pathirana,IPL 2026,2026,Kolkata Knight Riders,1,0,0,0
+A025,Matheesha Pathirana,T20 Internationals,2026,Sri Lanka,7,0,0,0
+A025,Matheesha Pathirana,ILT20 (2025/26),2025/26,Sharjah Warriorz,3,2,0,0
+A026,Trent Boult,The Hundred,2026,MI London,8,0,0,2
+A026,Trent Boult,Major League Cricket,calendar_2026,MI New York,10,4,0,1
+A026,Trent Boult,IPL 2026,2026,Mumbai Indians,5,1,0,0
+A026,Trent Boult,SA20,2025/26,MI Cape Town,10,1,0,0
+A027,Tushar Deshpande,Syed Mushtaq Ali Trophy,2026/27,Mumbai,9,5,0,2
+A027,Tushar Deshpande,IPL 2026,2026,Rajasthan Royals,7,2,0,1
+A028,Allah Mohammad Ghazanfar,ILT20 (2026/27),2026/27,MI Emirates,5,0,0,0
+A028,Allah Mohammad Ghazanfar,Caribbean Premier League,2026,Barbados Tridents,4,1,0,0
+A028,Allah Mohammad Ghazanfar,IPL 2026,2026,Mumbai Indians,11,1,0,0
+A028,Allah Mohammad Ghazanfar,ILT20 (2025/26),2025/26,MI Emirates,13,0,0,0
+A029,Arab Gul,ILT20 (2026/27),2026/27,Abu Dhabi Knight Riders,1,0,0,0
+A029,Arab Gul,ILT20 (2025/26),2025/26,MI Emirates,7,0,0,1
+A030,Maheesh Theekshana,T20 Internationals,2026,Sri Lanka,17,4,0,0
+A030,Maheesh Theekshana,Caribbean Premier League,2026,St Lucia Kings,10,2,0,0
+A030,Maheesh Theekshana,Lanka Premier League,2026,Dambulla Sixers,7,3,0,0
+A030,Maheesh Theekshana,Pakistan Super League,2026,Hyderabad Kingsmen,3,0,0,0
+A030,Maheesh Theekshana,ILT20 (2025/26),2025/26,Sharjah Warriorz,3,1,0,0
+A031,Mujeeb Ur Rahman,ILT20 (2026/27),2026/27,Desert Vipers,8,1,0,0
+A031,Mujeeb Ur Rahman,Caribbean Premier League,2026,Barbados Tridents,7,1,0,0
+A031,Mujeeb Ur Rahman,Lanka Premier League,2026,Colombo Kaps,10,0,0,0
+A031,Mujeeb Ur Rahman,SA20,2025/26,Paarl Royals,7,0,0,1
+A032,Himmat Singh,Syed Mushtaq Ali Trophy,2026/27,Delhi,10,6,0,1
+A032,Himmat Singh,IPL 2026,2026,Lucknow Super Giants,6,0,0,0
+A033,Mahipal Lomror,Syed Mushtaq Ali Trophy,2026/27,Rajasthan,10,10,0,0
+A034,Nitish Rana,Syed Mushtaq Ali Trophy,2026/27,Delhi,8,0,0,0
+A034,Nitish Rana,IPL 2026,2026,Delhi Capitals,9,3,0,1
+A035,Pukhraj Mann,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,7,5,0,0
+A036,Sahil Parakh,Syed Mushtaq Ali Trophy,2026/27,Maharashtra,7,2,0,0
+A036,Sahil Parakh,IPL 2026,2026,Delhi Capitals,4,1,0,0
+A037,Shahrukh Khan,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,6,3,0,0
+A037,Shahrukh Khan,IPL 2026,2026,Gujarat Titans,9,3,0,0
+A038,Uday Saharan,Syed Mushtaq Ali Trophy,2026/27,Punjab,10,8,0,1
+A039,Yash Dhull,Syed Mushtaq Ali Trophy,2026/27,Delhi,10,11,0,1
+A040,Khilan Patel,Syed Mushtaq Ali Trophy,2026/27,Gujarat,4,0,0,0
+A041,Krish Bhagat,Syed Mushtaq Ali Trophy,2026/27,Punjab,7,1,0,1
+A041,Krish Bhagat,IPL 2026,2026,Mumbai Indians,3,1,0,0
+A042,M Hemanth Reddy,Syed Mushtaq Ali Trophy,2026/27,Andhra,11,6,0,1
+A043,Manvanth Kumar,Syed Mushtaq Ali Trophy,2026/27,Karnataka,7,3,0,1
+A044,Nehal Wadhera,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,7,6,0,0
+A044,Nehal Wadhera,IPL 2026,2026,Punjab Kings,8,2,0,0
+A045,Prashant Veer,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,7,2,0,0
+A045,Prashant Veer,IPL 2026,2026,Chennai Super Kings,6,0,0,0
+A046,Sukhdeep Singh Bajwa,Syed Mushtaq Ali Trophy,2026/27,Punjab,10,4,0,2
+A047,Vikalp Tiwari,Syed Mushtaq Ali Trophy,2026/27,Chhattisgarh,6,3,0,2
+A048,Abishek Porel,Syed Mushtaq Ali Trophy,2026/27,Bengal,7,8,1,1
+A048,Abishek Porel,IPL 2026,2026,Delhi Capitals,4,0,0,0
+A049,Bipin Saurabh,Syed Mushtaq Ali Trophy,2026/27,Bihar,5,1,0,0
+A050,Mohammed Azharuddeen,Syed Mushtaq Ali Trophy,2026/27,Keralam,8,5,0,0
+A051,Ravi Singh,Syed Mushtaq Ali Trophy,2026/27,Railways,7,3,0,0
+A051,Ravi Singh,IPL 2026,2026,Rajasthan Royals,1,0,0,0
+A052,SDNV Prasad,Syed Mushtaq Ali Trophy,2026/27,Andhra,11,9,0,5
+A054,Tejasvi Dahiya,Syed Mushtaq Ali Trophy,2026/27,Delhi,10,2,2,1
+A054,Tejasvi Dahiya,IPL 2026,2026,Kolkata Knight Riders,2,1,0,0
+A055,Yash Dalal,Syed Mushtaq Ali Trophy,2026/27,Haryana,7,10,2,1
+A056,Abhilash Shetty,Syed Mushtaq Ali Trophy,2026/27,Karnataka,5,1,0,0
+A057,Mohammed Izhar,Syed Mushtaq Ali Trophy,2026/27,Bihar,2,0,0,0
+A061,Pratyush Kumar,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,3,1,0,0
+A062,Raj Limbani,Syed Mushtaq Ali Trophy,2026/27,Baroda,11,5,0,0
+A064,Badal Rawat,Syed Mushtaq Ali Trophy,2026/27,Puducherry,7,2,0,0
+A065,Bailapudi Yeswanth,Syed Mushtaq Ali Trophy,2026/27,Andhra,11,2,0,0
+A067,Kartik Chadha,Syed Mushtaq Ali Trophy,2026/27,Punjab,3,2,0,0
+A068,Kumar Kartikeya,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,7,1,0,0
+A069,Mayank Markande,IPL 2026,2026,Mumbai Indians,3,1,0,0
+A071,Shivam Shukla,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,7,1,0,1
+A072,Dan Lawrence,The Hundred,2026,Sunrisers Leeds,9,1,0,0
+A072,Dan Lawrence,Vitality Blast,calendar_2026,Surrey,13,6,0,0
+A072,Dan Lawrence,SA20,2025/26,Paarl Royals,8,2,0,0
+A072,Dan Lawrence,ILT20 (2025/26),2025/26,Desert Vipers,12,7,0,0
+A073,James Coles,T20 Internationals,2026,England,4,2,0,1
+A073,James Coles,The Hundred,2026,London Spirit,8,5,0,2
+A073,James Coles,Vitality Blast,calendar_2026,Sussex,6,2,0,0
+A073,James Coles,SA20,2025/26,Sunrisers Eastern Cape,6,1,0,2
+A074,Keemo Paul,T20 Internationals,2026,West Indies,3,0,0,1
+A074,Keemo Paul,Caribbean Premier League,2026,Jamaica Kingsmen,13,5,0,1
+A075,Michael Bracewell,T20 Internationals,2026,New Zealand,5,3,0,0
+A075,Michael Bracewell,The Hundred,2026,Manchester Super Giants,4,1,0,0
+A075,Michael Bracewell,Pakistan Super League,2026,Peshawar Zalmi,11,3,0,2
+A076,Nikhil Chaudhary,T20 Internationals,2026,Australia,8,5,0,0
+A076,Nikhil Chaudhary,Caribbean Premier League,2026,St Kitts and Nevis Patriots,2,2,0,0
+A076,Nikhil Chaudhary,The Hundred,2026,Southern Brave,7,1,0,0
+A076,Nikhil Chaudhary,Major League Cricket,calendar_2026,Washington Freedom,10,3,0,0
+A076,Nikhil Chaudhary,Big Bash League,2025/26,Hobart Hurricanes,12,6,0,1
+A077,Tom Curran,ILT20 (2026/27),2026/27,Desert Vipers,8,2,0,1
+A077,Tom Curran,The Hundred,2026,MI London,8,0,0,1
+A077,Tom Curran,Vitality Blast,calendar_2026,Surrey,13,9,0,1
+A077,Tom Curran,Pakistan Super League,2026,Quetta Gladiators,5,0,0,0
+A077,Tom Curran,Big Bash League,2025/26,Melbourne Stars,10,4,0,0
+A078,Wiaan Mulder,Major League Cricket,calendar_2026,Texas Super Kings,8,3,0,0
+A078,Wiaan Mulder,Vitality Blast,calendar_2026,Essex,6,7,0,0
+A078,Wiaan Mulder,T20 Internationals,2026,South Africa,4,1,0,0
+A078,Wiaan Mulder,SA20,2025/26,Joburg Super Kings,10,8,0,0
+A079,Will Sutherland,Big Bash League,2025/26,Melbourne Renegades,10,6,0,0
+A081,Mahli Beardman,T20 Internationals,2026,Australia,1,0,0,0
+A081,Mahli Beardman,Big Bash League,2025/26,Perth Scorchers,11,3,0,1
+A082,Riley Meredith,T20 Internationals,2026,Australia,5,1,0,0
+A082,Riley Meredith,Vitality Blast,calendar_2026,Somerset,8,2,0,0
+A082,Riley Meredith,Pakistan Super League,2026,Hyderabad Kingsmen,3,0,0,0
+A082,Riley Meredith,Big Bash League,2025/26,Hobart Hurricanes,12,4,0,0
+A083,Shamar Joseph,ILT20 (2026/27),2026/27,Gulf Giants,1,0,0,0
+A083,Shamar Joseph,T20 Internationals,2026,West Indies,16,10,0,2
+A083,Shamar Joseph,Caribbean Premier League,2026,Guyana Amazon Warriors,11,2,0,0
+A084,Shivam Mavi,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,2,0,0,0
+A085,Sonny Baker,T20 Internationals,2026,England,3,0,0,0
+A085,Sonny Baker,The Hundred,2026,Manchester Super Giants,9,4,0,1
+A085,Sonny Baker,Vitality Blast,calendar_2026,Hampshire,8,2,0,0
+A086,Spencer Johnson,T20 Internationals,2026,Australia,5,0,0,1
+A086,Spencer Johnson,IPL 2026,2026,Chennai Super Kings,3,1,0,0
+A087,Umran Malik,Syed Mushtaq Ali Trophy,2026/27,Jammu & Kashmir,1,1,0,0
+A089,Abhinav Manohar,Syed Mushtaq Ali Trophy,2026/27,Karnataka,3,1,0,1
+A090,Ashwin Hebbar,Syed Mushtaq Ali Trophy,2026/27,Andhra,11,3,0,1
+A091,Atharva Taide,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,8,8,0,0
+A092,Balasubramaniam Sachin,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,7,1,0,0
+A093,Kodimela Himateja,Syed Mushtaq Ali Trophy,2026/27,Hyderabad (India),6,2,0,0
+A094,Shikhar Mohan,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,7,4,0,2
+A095,Vihaan Malhotra,Syed Mushtaq Ali Trophy,2026/27,Punjab,7,1,0,0
+A096,Emanjot Singh Chahal,Syed Mushtaq Ali Trophy,2026/27,Punjab,4,2,0,0
+A097,Karan Lal,Syed Mushtaq Ali Trophy,2026/27,Bengal,7,4,0,1
+A098,Mangesh Yadav,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,1,0,0,0
+A099,Md Kounain Quraishi,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,7,2,0,0
+A100,Nachiket Bhute,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,8,6,0,0
+A101,Samant Jakhar,Syed Mushtaq Ali Trophy,2026/27,Haryana,7,1,0,0
+A102,Sanvir Singh,Syed Mushtaq Ali Trophy,2026/27,Punjab,5,4,0,0
+A103,Yudhvir Singh,Syed Mushtaq Ali Trophy,2026/27,Jammu & Kashmir,4,2,0,0
+A104,Andries Gous,ILT20 (2026/27),2026/27,Desert Vipers,8,5,1,1
+A104,Andries Gous,Caribbean Premier League,2026,St Lucia Kings,4,4,1,1
+A104,Andries Gous,Major League Cricket,calendar_2026,Washington Freedom,13,7,0,2
+A104,Andries Gous,Pakistan Super League,2026,Islamabad United,2,0,0,0
+A104,Andries Gous,T20 Internationals,2026,United States of America,2,1,0,3
+A104,Andries Gous,ILT20 (2025/26),2025/26,Desert Vipers,6,2,0,0
+A105,Aryan Juyal,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,7,4,1,0
+A106,Harvansh Pangalia,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,7,1,0,1
+A107,Harvik Desai,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,7,7,0,0
+A108,Kunal Chandela,Syed Mushtaq Ali Trophy,2026/27,Uttarakhand,6,4,0,0
+A109,Kunal Singh Rathore,Syed Mushtaq Ali Trophy,2026/27,Rajasthan,10,10,3,1
+A110,Robin Minz,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,2,2,0,0
+A110,Robin Minz,IPL 2026,2026,Mumbai Indians,2,0,0,0
+A111,Ruchit Ahir,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,7,1,0,0
+A112,Chetan Sakariya,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,7,1,0,0
+A113,Harsh Raj,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,5,2,0,0
+A114,Ishant Sharma,Syed Mushtaq Ali Trophy,2026/27,Delhi,6,0,0,0
+A115,M Nidheesh,Syed Mushtaq Ali Trophy,2026/27,Keralam,10,1,0,0
+A117,Safvan Patel,Syed Mushtaq Ali Trophy,2026/27,Baroda,8,1,0,0
+A118,Simarjeet Singh,Syed Mushtaq Ali Trophy,2026/27,Delhi,5,2,0,0
+A119,Vivek Shelar,Syed Mushtaq Ali Trophy,2026/27,Maharashtra,5,2,0,1
+A120,Amit Kumar,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,1,1,0,0
+A121,Jhathavedh Subramanyan,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,1,0,0,0
+A122,Karthik B Nair,Syed Mushtaq Ali Trophy,2026/27,Keralam,10,5,0,0
+A126,Vignesh Puthur,Syed Mushtaq Ali Trophy,2026/27,Keralam,1,0,0,0
+A128,Daniel Sams,Caribbean Premier League,2026,Barbados Tridents,10,1,0,2
+A128,Daniel Sams,Vitality Blast,calendar_2026,Somerset,14,4,0,0
+A128,Daniel Sams,Pakistan Super League,2026,Lahore Qalandars,5,0,0,1
+A128,Daniel Sams,Big Bash League,2025/26,Sydney Thunder,10,5,0,2
+A129,David Wiese,ILT20 (2026/27),2026/27,Gulf Giants,7,3,0,0
+A129,David Wiese,Lanka Premier League,2026,Jaffna Kings,5,3,0,0
+A129,David Wiese,SA20,2025/26,Durban's Super Giants,6,1,0,0
+A130,Matthew Forde,T20 Internationals,2026,West Indies,13,5,0,1
+A130,Matthew Forde,Caribbean Premier League,2026,St Lucia Kings,10,4,0,1
+A130,Matthew Forde,ILT20 (2025/26),2025/26,Gulf Giants,3,0,0,0
+A131,Mohammad Nabi,ILT20 (2026/27),2026/27,Sharjah Warriorz,8,2,0,0
+A131,Mohammad Nabi,Caribbean Premier League,2026,Guyana Amazon Warriors,7,4,0,1
+A131,Mohammad Nabi,Bangladesh Premier League,2025/26,Noakhali Express,5,2,0,0
+A131,Mohammad Nabi,ILT20 (2025/26),2025/26,Dubai Capitals,10,0,0,0
+A132,Nqobani Mokoena,T20 Internationals,2026,South Africa,6,2,0,0
+A132,Nqobani Mokoena,SA20,2025/26,Paarl Royals,10,2,0,2
+A133,Roston Chase,T20 Internationals,2026,West Indies,16,5,0,0
+A133,Roston Chase,Caribbean Premier League,2026,St Lucia Kings,10,2,0,0
+A133,Roston Chase,SA20,2025/26,Pretoria Capitals,6,3,0,2
+A134,Adam Milne,ILT20 (2026/27),2026/27,Sharjah Warriorz,7,3,0,0
+A134,Adam Milne,T20 Internationals,2026,New Zealand,4,1,0,0
+A134,Adam Milne,The Hundred,2026,London Spirit,8,3,0,0
+A134,Adam Milne,Major League Cricket,calendar_2026,Texas Super Kings,8,4,0,0
+A134,Adam Milne,IPL 2026,2026,Rajasthan Royals,1,0,0,0
+A134,Adam Milne,SA20,2025/26,Sunrisers Eastern Cape,8,0,0,0
+A135,Blessing Muzarabani,ILT20 (2026/27),2026/27,Gulf Giants,2,0,0,0
+A135,Blessing Muzarabani,T20 Internationals,2026,Zimbabwe,16,2,0,0
+A135,Blessing Muzarabani,IPL 2026,2026,Kolkata Knight Riders,2,0,0,0
+A136,Dilshan Madushanka,T20 Internationals,2026,Sri Lanka,7,1,0,2
+A136,Dilshan Madushanka,Lanka Premier League,2026,Jaffna Kings,9,3,0,1
+A136,Dilshan Madushanka,IPL 2026,2026,Sunrisers Hyderabad,1,2,0,0
+A137,Fazalhaq Farooqi,ILT20 (2026/27),2026/27,MI Emirates,8,1,0,0
+A137,Fazalhaq Farooqi,Lanka Premier League,2026,Dambulla Sixers,3,0,0,0
+A137,Fazalhaq Farooqi,Vitality Blast,calendar_2026,Glamorgan,2,0,0,0
+A137,Fazalhaq Farooqi,ILT20 (2025/26),2025/26,MI Emirates,11,3,0,0
+A138,Gerald Coetzee,T20 Internationals,2026,South Africa,5,1,0,0
+A138,Gerald Coetzee,SA20,2025/26,Durban's Super Giants,3,0,0,0
+A139,Ottneil Baartman,Major League Cricket,calendar_2026,Seattle Orcas,9,2,0,0
+A139,Ottneil Baartman,T20 Internationals,2026,South Africa,4,2,0,0
+A139,Ottneil Baartman,SA20,2025/26,Paarl Royals,9,1,0,1
+A140,Umesh Yadav,Syed Mushtaq Ali Trophy,2026/27,Punjab,7,1,0,0
+A142,Ajay Mandal,Syed Mushtaq Ali Trophy,2026/27,Chhattisgarh,6,5,0,0
+A143,Aman Mokhade,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,2,0,0,0
+A144,Ankit Kumar,Syed Mushtaq Ali Trophy,2026/27,Haryana,7,0,0,0
+A145,Anmolpreet Singh,Syed Mushtaq Ali Trophy,2026/27,Punjab,9,1,0,0
+A147,Manan Vohra,Syed Mushtaq Ali Trophy,2026/27,Chandigarh,7,6,0,1
+A148,Paul Walter,ILT20 (2026/27),2026/27,Sharjah Warriorz,8,7,0,1
+A148,Paul Walter,The Hundred,2026,Manchester Super Giants,5,2,0,0
+A148,Paul Walter,Vitality Blast,calendar_2026,Essex,13,5,0,0
+A150,Arjun Rajput,Syed Mushtaq Ali Trophy,2026/27,Punjab,1,0,0,0
+A153,Kartik Yadav,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,1,0,0,0
+A154,Mohit Ulva,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,2,1,0,0
+A156,Tripuresh Singh,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,6,5,0,0
+A157,Varun Bisht,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,8,4,0,0
+A162,Dinesh Bana,Syed Mushtaq Ali Trophy,2026/27,Haryana,5,4,0,0
+A163,Hardik Tamore,Syed Mushtaq Ali Trophy,2026/27,Mumbai,7,4,0,0
+A165,Tushar Raheja,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,6,3,2,0
+A166,Jakeem Pollard,Caribbean Premier League,2026,Barbados Tridents,5,1,0,0
+A167,KM Asif,Syed Mushtaq Ali Trophy,2026/27,Keralam,10,1,0,0
+A168,Kuldip Yadav,Syed Mushtaq Ali Trophy,2026/27,Mizoram,7,4,0,0
+A171,Sahil Bhaskar,Syed Mushtaq Ali Trophy,2026/27,Punjab,2,0,0,0
+A172,Sayan Ghosh,Syed Mushtaq Ali Trophy,2026/27,Bengal,7,0,0,0
+A173,Tom Balkin,Big Bash League,2025/26,Brisbane Heat,5,3,0,0
+A182,Chris Green,Caribbean Premier League,2026,Barbados Tridents,11,11,0,0
+A182,Chris Green,Vitality Blast,calendar_2026,Lancashire,3,0,0,0
+A182,Chris Green,Pakistan Super League,2026,Islamabad United,10,6,0,0
+A182,Chris Green,SA20,2025/26,Sunrisers Eastern Cape,4,0,0,0
+A182,Chris Green,Big Bash League,2025/26,Sydney Thunder,10,4,0,0
+A183,Dunith Wellalage,T20 Internationals,2026,Sri Lanka,13,3,0,0
+A183,Dunith Wellalage,Lanka Premier League,2026,Jaffna Kings,10,6,0,0
+A183,Dunith Wellalage,Pakistan Super League,2026,Lahore Qalandars,1,0,0,0
+A184,Eathan Bosch,T20 Internationals,2026,South Africa,4,4,0,0
+A184,Eathan Bosch,Vitality Blast,calendar_2026,Middlesex,9,7,0,0
+A184,Eathan Bosch,SA20,2025/26,Durban's Super Giants,6,2,0,0
+A185,Jason Smith,T20 Internationals,2026,South Africa,9,3,0,1
+A185,Jason Smith,SA20,2025/26,MI Cape Town,10,5,0,0
+A186,Zak Foulkes,T20 Internationals,2026,New Zealand,5,1,0,0
+A187,Billy Stanlake,T20 Internationals,2026,Australia,1,0,0,0
+A187,Billy Stanlake,Big Bash League,2025/26,Hobart Hurricanes,5,0,0,0
+A188,Dushmantha Chameera,ILT20 (2026/27),2026/27,Dubai Capitals,6,0,0,0
+A188,Dushmantha Chameera,T20 Internationals,2026,Sri Lanka,14,4,0,0
+A188,Dushmantha Chameera,Lanka Premier League,2026,Dambulla Sixers,8,1,0,0
+A188,Dushmantha Chameera,IPL 2026,2026,Delhi Capitals,1,0,0,0
+A189,Kwena Maphaka,T20 Internationals,2026,South Africa,9,4,0,0
+A189,Kwena Maphaka,SA20,2025/26,Durban's Super Giants,7,1,0,0
+A190,Lizaad Williams,Lanka Premier League,2026,Jaffna Kings,8,1,0,1
+A190,Lizaad Williams,SA20,2025/26,Pretoria Capitals,9,0,0,1
+A191,Matthew Fisher,T20 Internationals,2026,New Zealand,3,0,0,0
+A191,Matthew Fisher,Super Smash,2025/26,Northern Districts,7,3,0,0
+A192,Aarya Desai,Syed Mushtaq Ali Trophy,2026/27,Gujarat,5,5,0,0
+A193,Adarsh Singh,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,4,4,0,0
+A194,Danish Malewar,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,8,4,0,0
+A194,Danish Malewar,IPL 2026,2026,Mumbai Indians,2,0,0,0
+A196,Rohan Kunnummal,Syed Mushtaq Ali Trophy,2026/27,Keralam,8,4,0,0
+A198,Salman Nizar,Syed Mushtaq Ali Trophy,2026/27,Keralam,10,1,0,0
+A201,Arjun Azad,Syed Mushtaq Ali Trophy,2026/27,Chandigarh,7,4,0,0
+A202,Aryaman Singh,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,7,1,0,0
+A203,Maxwell Swaminathan,Syed Mushtaq Ali Trophy,2026/27,Mumbai,7,4,0,1
+A204,Pugazhendi Akash,Syed Mushtaq Ali Trophy,2026/27,Puducherry,7,6,0,1
+A205,Ritik Tada,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,2,2,0,0
+A206,Sunny Sandhu,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,4,1,0,0
+A207,Yash Kadam,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,8,3,0,0
+A213,Rakshan Readdi,Syed Mushtaq Ali Trophy,2026/27,Hyderabad (India),6,3,0,0
+A214,Vidwath Kaverappa,Syed Mushtaq Ali Trophy,2026/27,Karnataka,2,1,0,0
+A216,Blair Tickner,T20 Internationals,2026,New Zealand,1,0,0,0
+A216,Blair Tickner,Super Smash,2025/26,Central Districts,3,0,0,0
+A217,Jayden Seales,Caribbean Premier League,2026,Antigua and Barbuda Falcons,10,7,0,1
+A217,Jayden Seales,T20 Internationals,2026,West Indies,2,0,0,0
+A218,Matthew Potts,The Hundred,2026,Sunrisers Leeds,9,1,0,0
+A218,Matthew Potts,Vitality Blast,calendar_2026,Durham,11,2,0,1
+A219,Reece Topley,The Hundred,2026,Sunrisers Leeds,1,2,0,0
+A219,Reece Topley,Vitality Blast,calendar_2026,Surrey,13,5,0,1
+A219,Reece Topley,Big Bash League,2025/26,Sydney Thunder,5,0,0,0
+A220,Richard Gleeson,ILT20 (2026/27),2026/27,Sharjah Warriorz,4,2,0,1
+A220,Richard Gleeson,The Hundred,2026,MI London,8,0,0,0
+A220,Richard Gleeson,Vitality Blast,calendar_2026,Warwickshire,8,1,0,0
+A220,Richard Gleeson,Pakistan Super League,2026,Islamabad United,9,1,0,0
+A220,Richard Gleeson,SA20,2025/26,Joburg Super Kings,5,1,0,1
+A223,Matthew de Villiers,SA20,2025/26,Joburg Super Kings,10,3,0,4
+A225,Rahul Raj Namala,Syed Mushtaq Ali Trophy,2026/27,Uttarakhand,1,0,0,0
+A226,Atharva Ankolekar,Syed Mushtaq Ali Trophy,2026/27,Mumbai,8,3,0,0
+A230,Jordan Thompson,ILT20 (2026/27),2026/27,MI Emirates,3,0,0,1
+A230,Jordan Thompson,The Hundred,2026,Birmingham Phoenix,3,1,0,0
+A230,Jordan Thompson,Vitality Blast,calendar_2026,Birmingham Bears; Warwickshire,12,1,0,0
+A232,Sairaj Patil,Syed Mushtaq Ali Trophy,2026/27,Mumbai,8,2,0,0
+A236,Jitender Rana,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,4,0,0,0
+A237,Lalit Yadav,Syed Mushtaq Ali Trophy,2026/27,Odisha,5,1,0,0
+A242,Shubham Khajuria,Syed Mushtaq Ali Trophy,2026/27,Jammu & Kashmir,7,2,0,0
+A245,Aman Khan,Syed Mushtaq Ali Trophy,2026/27,Puducherry,7,4,0,0
+A246,Atit Sheth,Syed Mushtaq Ali Trophy,2026/27,Baroda,10,4,0,0
+A247,Chiragvir Dhindsa,Syed Mushtaq Ali Trophy,2026/27,Chandigarh,7,2,0,0
+A249,Mayank Rawat,Syed Mushtaq Ali Trophy,2026/27,Delhi,2,1,0,0
+A249,Mayank Rawat,IPL 2026,2026,Mumbai Indians,1,0,0,0
+A250,Praveen Dubey,Syed Mushtaq Ali Trophy,2026/27,Karnataka,6,7,0,0
+A252,Yuvraj Chaudhary,Syed Mushtaq Ali Trophy,2026/27,Uttarakhand,5,1,0,0
+A254,Gideon Peters,SA20,2025/26,Pretoria Capitals,7,0,0,0
+A258,Sunil Kumar,Syed Mushtaq Ali Trophy,2026/27,Jammu & Kashmir,7,2,0,0
+A259,Divyansh Joshi,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,6,6,0,0
+A261,R Rajkumar,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,7,3,0,0
+A262,Rajandeep Singh,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,6,4,0,1
+A263,Sammar Gajjar,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,7,4,0,1
+A267,Amshi de Silva,ILT20 (2026/27),2026/27,Abu Dhabi Knight Riders,4,1,0,0
+A267,Amshi de Silva,Major League Cricket,calendar_2026,Texas Super Kings,10,4,0,2
+A274,Yash Rathod,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,1,0,0,0

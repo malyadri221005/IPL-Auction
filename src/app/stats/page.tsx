@@ -31,6 +31,9 @@ import {
 } from 'lucide-react';
 import { ALL_PLAYERS } from '@/shared/player-data';
 import { ALL_PKL_PLAYERS } from '@/shared/pkl-player-data';
+import { buildMiniAuctionPool } from '@/shared/ipl-2027-mini-backend';
+import { getIpl2027PlayerRecord } from '@/shared/ipl-2027-stats';
+import { Dossier2026Sections } from '@/components/Ipl2027StatsSections';
 import {
   getIplCareerStats,
   getIplSeasonStats,
@@ -92,7 +95,8 @@ interface RoomAvailabilityData {
 
 export default function PlayerDiscoveryPage() {
   // Navigation & League
-  const [sport, setSport] = useState<'IPL' | 'PKL'>('IPL');
+  const [sport, setSport] = useState<'IPL' | 'IPL_2027' | 'PKL'>('IPL');
+  const mini2027Pool = useMemo(() => buildMiniAuctionPool(), []);
 
   // Platform Stats
   const [platformStats, setPlatformStats] = useState<PlatformStatsData>({
@@ -301,8 +305,9 @@ export default function PlayerDiscoveryPage() {
 
   // 4. Filter and Sort Players
   const currentPool = useMemo(() => {
+    if (sport === 'IPL_2027') return mini2027Pool;
     return sport === 'IPL' ? ALL_PLAYERS : ALL_PKL_PLAYERS;
-  }, [sport]);
+  }, [sport, mini2027Pool]);
 
   const filteredPlayers = useMemo(() => {
     return currentPool.filter(p => {
@@ -312,13 +317,15 @@ export default function PlayerDiscoveryPage() {
         const matchName = p.name.toLowerCase().includes(query);
         const matchTeam = (p.team || '').toLowerCase().includes(query);
         const matchCountry = (p.country || '').toLowerCase().includes(query);
-        if (!matchName && !matchTeam && !matchCountry) return false;
+        const ipl27Rec = sport === 'IPL_2027' ? getIpl2027PlayerRecord(p) : undefined;
+        const matchAuctionId = ipl27Rec ? ipl27Rec.auction_id.toLowerCase().includes(query) : false;
+        if (!matchName && !matchTeam && !matchCountry && !matchAuctionId) return false;
       }
 
       // Role filter
       if (selectedRole !== 'ALL') {
         const pRole = (p.role || '').toUpperCase();
-        if (sport === 'IPL') {
+        if (sport === 'IPL' || sport === 'IPL_2027') {
           if (selectedRole === 'BAT' && !pRole.includes('BAT')) return false;
           if (selectedRole === 'BOWL' && !pRole.includes('BOWL')) return false;
           if (selectedRole === 'AR' && !pRole.includes('ALL') && !pRole.includes('AR')) return false;
@@ -365,7 +372,7 @@ export default function PlayerDiscoveryPage() {
       if (sortBy === 'price_asc') return (a.base_price || 0) - (b.base_price || 0);
       if (sortBy === 'points_desc') return (b.player_points || 0) - (a.player_points || 0);
       if (sortBy === 'stat_desc') {
-        if (sport === 'IPL') {
+        if (sport === 'IPL' || sport === 'IPL_2027') {
           const aRuns = (a as any).ipl_career_stats?.runs || (a as any).stats_2026?.runs || 0;
           const bRuns = (b as any).ipl_career_stats?.runs || (b as any).stats_2026?.runs || 0;
           return bRuns - aRuns;
@@ -468,11 +475,11 @@ export default function PlayerDiscoveryPage() {
 
           {/* 2. PROMINENT LEAGUE NAVIGATION TABS */}
           <div className="flex justify-center mt-8">
-            <div className="inline-flex p-1.5 rounded-2xl bg-[#0B0C0E] border border-white/15 shadow-2xl">
+            <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-[#0B0C0E] border border-white/15 shadow-2xl gap-1">
               <button
                 type="button"
                 onClick={() => setSport('IPL')}
-                className={`flex items-center gap-2.5 px-6 sm:px-8 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'IPL'
+                className={`flex items-center gap-2.5 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'IPL'
                   ? 'bg-gradient-to-r from-amber-500/20 via-amber-400/25 to-amber-500/10 text-amber-300 border border-amber-400/40 shadow-lg shadow-amber-500/10 font-black'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
                   }`}
@@ -486,8 +493,22 @@ export default function PlayerDiscoveryPage() {
 
               <button
                 type="button"
+                onClick={() => setSport('IPL_2027')}
+                className={`flex items-center gap-2.5 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'IPL_2027'
+                  ? 'bg-gradient-to-r from-emerald-500/20 via-emerald-400/25 to-emerald-500/10 text-emerald-300 border border-emerald-400/40 shadow-lg shadow-emerald-500/10 font-black'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
+                  }`}
+              >
+                <span>IPL 2027 V2.2</span>
+                <span className={`text-xs px-2 py-0.5 rounded-full ${sport === 'IPL_2027' ? 'bg-emerald-400/20 text-emerald-200 font-mono' : 'bg-zinc-800 text-zinc-400 font-mono'}`}>
+                  {mini2027Pool.length}
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setSport('PKL')}
-                className={`flex items-center gap-2.5 px-6 sm:px-8 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'PKL'
+                className={`flex items-center gap-2.5 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'PKL'
                   ? 'bg-gradient-to-r from-orange-500/20 via-orange-400/25 to-orange-500/10 text-orange-400 border border-orange-400/40 shadow-lg shadow-orange-500/10 font-black'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
                   }`}
@@ -658,7 +679,13 @@ export default function PlayerDiscoveryPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={sport === 'IPL' ? 'Search 274 IPL players by name, franchise, nationality...' : 'Search 235 PKL players by name, franchise, nationality...'}
+                placeholder={
+                  sport === 'IPL_2027'
+                    ? 'Search 282 IPL 2027 players by name, Auction ID (A001-A282), country...'
+                    : sport === 'IPL'
+                    ? 'Search 274 IPL players by name, franchise, nationality...'
+                    : 'Search 235 PKL players by name, franchise, nationality...'
+                }
                 className="w-full bg-black/60 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 transition-colors"
               />
               {searchQuery && (
@@ -685,7 +712,7 @@ export default function PlayerDiscoveryPage() {
                 All Roles
               </button>
 
-              {sport === 'IPL' ? (
+              {sport === 'IPL' || sport === 'IPL_2027' ? (
                 <>
                   <button
                     type="button"
@@ -1057,6 +1084,11 @@ export default function PlayerDiscoveryPage() {
                   <span className="px-2.5 py-0.5 rounded-md bg-white/10 text-zinc-300 text-xs font-semibold">
                     {selectedPlayer.country || selectedPlayer.nationality}
                   </span>
+                  {getIpl2027PlayerRecord(selectedPlayer)?.auction_id && (
+                    <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-mono font-bold">
+                      {getIpl2027PlayerRecord(selectedPlayer)?.auction_id}
+                    </span>
+                  )}
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-black text-white font-display tracking-tight">
@@ -1064,7 +1096,7 @@ export default function PlayerDiscoveryPage() {
                 </h2>
 
                 <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                  {sport === 'IPL'
+                  {sport === 'IPL' || sport === 'IPL_2027'
                     ? `${selectedPlayer.batting_style || 'Right-hand bat'} • ${selectedPlayer.bowling_style || 'Right-arm medium'} • ${selectedPlayer.team || 'IPL Pool'}`
                     : `${selectedPlayer.position_detail || 'Kabaddi Star'} • ${selectedPlayer.team || 'PKL Franchise'}`}
                 </p>
@@ -1124,7 +1156,7 @@ export default function PlayerDiscoveryPage() {
                   : 'border-transparent text-zinc-400 hover:text-white'
                   }`}
               >
-                {sport === 'IPL' ? 'Overall IPL Career' : 'Overall PKL Career'}
+                {sport === 'IPL' || sport === 'IPL_2027' ? 'Overall IPL Career' : 'Overall PKL Career'}
               </button>
 
               <button
@@ -1135,7 +1167,7 @@ export default function PlayerDiscoveryPage() {
                   : 'border-transparent text-zinc-400 hover:text-white'
                   }`}
               >
-                {sport === 'IPL' ? 'IPL 2026 Season' : 'PKL Season 12'}
+                {sport === 'IPL_2027' ? '2026 Verified Dossier' : sport === 'IPL' ? 'IPL 2026 Season' : 'PKL Season 12'}
               </button>
 
               <button
@@ -1153,8 +1185,12 @@ export default function PlayerDiscoveryPage() {
             {/* TAB CONTENT: A. CAREER STATS */}
             {modalActiveTab === 'career' && (
               <div className="space-y-4">
-                {sport === 'IPL' ? (
+                {sport === 'IPL' || sport === 'IPL_2027' ? (
                   (() => {
+                    const ipl2027 = getIpl2027PlayerRecord(selectedPlayer);
+                    if (sport === 'IPL_2027' && ipl2027) {
+                      return <Dossier2026Sections record={ipl2027} />;
+                    }
                     const career = getIplCareerStats(selectedPlayer.id);
                     if (!career || !career.has_ipl_career || career.matches === 0) {
                       return (
@@ -1315,7 +1351,20 @@ export default function PlayerDiscoveryPage() {
             {/* TAB CONTENT: B. SEASON STATS */}
             {modalActiveTab === 'season' && (
               <div className="space-y-4">
-                {sport === 'IPL' ? (
+                {sport === 'IPL_2027' ? (
+                  (() => {
+                    const ipl2027 = getIpl2027PlayerRecord(selectedPlayer);
+                    if (ipl2027) {
+                      return <Dossier2026Sections record={ipl2027} />;
+                    }
+                    return (
+                      <div className="p-6 text-center rounded-2xl bg-white/5 border border-white/10">
+                        <Info className="w-8 h-8 text-amber-400/80 mx-auto mb-2" />
+                        <div className="text-sm font-bold text-white">No 2026 V2.2 Record</div>
+                      </div>
+                    );
+                  })()
+                ) : sport === 'IPL' ? (
                   (() => {
                     const season = getIplSeasonStats(selectedPlayer.id);
                     if (!season || !season.has_season_stats || season.matches === 0) {

@@ -22,111 +22,111 @@ export const PlatformStatsSection: React.FC<PlatformStatsSectionProps> = ({ init
     registeredManagers: initialStats?.registeredManagers ?? 0,
     roomsCreated: initialStats?.roomsCreated ?? 0,
     iplPlayers: initialStats?.iplPlayers ?? 274,
-    pklPlayers: Math.max(initialStats?.pklPlayers ?? 0, 180),
+    pklPlayers: initialStats?.pklPlayers ?? 235,
     iplFranchises: initialStats?.iplFranchises ?? 10,
     pklFranchises: initialStats?.pklFranchises ?? 12,
   });
 
-  const fetchLiveStats = async () => {
-    try {
-      const res = await apiFetch<{ success: boolean; stats: PlatformStatsData }>('/api/stats');
-      if (res.ok && res.data?.stats) {
-        setStats(res.data.stats);
-      }
-    } catch {
-      // Keep existing stats on network error
-    }
-  };
-
   useEffect(() => {
+    let mounted = true;
+    async function fetchLiveStats() {
+      try {
+        const res = await apiFetch<{ success: boolean; stats: PlatformStatsData }>('/api/stats');
+        if (mounted && res.ok && res.data?.stats) {
+          setStats(res.data.stats);
+        }
+      } catch {
+        // Keep initial verified dataset counts on network error
+      }
+    }
     fetchLiveStats();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
+  const totalFranchises = stats.iplFranchises + stats.pklFranchises;
+
   return (
-    <section id="stats" className="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
-      
-      {/* Horizontal Pill Bar matching Reference Image */}
-      <div className="rounded-[22px] sm:rounded-full border border-white/10 bg-[#0E0F12]/90 backdrop-blur-md px-5 sm:px-8 py-4 shadow-xl">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6">
-          
+    <section
+      id="stats"
+      aria-label="Platform Statistics"
+      className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
+    >
+      <div className="rounded-2xl border border-white/10 bg-[#0D0E12] px-5 sm:px-8 py-5 shadow-xl">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6">
           {/* Left Title Label */}
           <div className="shrink-0 text-center lg:text-left pr-0 lg:pr-6 border-b lg:border-b-0 lg:border-r border-white/10 pb-3 lg:pb-0 w-full lg:w-auto">
-            <div className="text-[11px] sm:text-xs font-black tracking-widest text-floodlight-muted uppercase">
-              THE BIDDING ARENA
+            <div className="text-[10.5px] font-bold tracking-[0.22em] text-[#8E8A81] uppercase">
+              Platform Registry
             </div>
-            <div className="font-display text-sm sm:text-base font-black tracking-wider text-amber-300 uppercase">
-              IN NUMBERS
+            <div className="font-display text-lg font-black tracking-wide text-[#F3D88B] uppercase">
+              Verified Arena Data
             </div>
           </div>
 
-          {/* 4 Metrics with Subtle Divider Lines */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full flex-1 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-            
-            {/* 1. Managers */}
-            <div className="flex items-center gap-3 justify-center lg:justify-start pt-2 sm:pt-0 sm:pl-4">
-              <div className="w-8 h-8 rounded-lg bg-amber-400/10 flex items-center justify-center text-amber-400 shrink-0">
+          {/* 4 Live / Verified Metrics */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full flex-1">
+            <div className="flex items-center gap-3 justify-center lg:justify-start">
+              <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#D6B65D] shrink-0">
                 <Users className="w-4 h-4" />
               </div>
               <div>
-                <div className="font-display text-lg sm:text-xl lg:text-2xl font-black text-floodlight leading-none">
-                  {stats.registeredManagers > 0 ? `${stats.registeredManagers.toLocaleString()}+` : '10K+'}
+                <div className="font-display text-xl sm:text-2xl font-black text-[#F4F0E6] leading-none">
+                  {stats.registeredManagers > 0
+                    ? stats.registeredManagers.toLocaleString()
+                    : `${totalFranchises}`}
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-floodlight-muted mt-1 uppercase font-semibold">
-                  Managers
+                <div className="text-[10px] sm:text-[11px] text-[#8E8A81] mt-1 uppercase font-semibold tracking-wider">
+                  {stats.registeredManagers > 0 ? 'Managers' : 'Official Franchises'}
                 </div>
               </div>
             </div>
 
-            {/* 2. Rooms Created */}
-            <div className="flex items-center gap-3 justify-center lg:justify-start pt-2 sm:pt-0 sm:pl-4">
-              <div className="w-8 h-8 rounded-lg bg-purple-400/10 flex items-center justify-center text-purple-400 shrink-0">
+            <div className="flex items-center gap-3 justify-center lg:justify-start">
+              <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#F4F0E6] shrink-0">
                 <Gamepad2 className="w-4 h-4" />
               </div>
               <div>
-                <div className="font-display text-lg sm:text-xl lg:text-2xl font-black text-floodlight leading-none">
-                  {stats.roomsCreated > 0 ? `${stats.roomsCreated.toLocaleString()}+` : '3.2K+'}
+                <div className="font-display text-xl sm:text-2xl font-black text-[#F4F0E6] leading-none">
+                  {stats.roomsCreated > 0 ? stats.roomsCreated.toLocaleString() : '3 Formats'}
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-floodlight-muted mt-1 uppercase font-semibold">
-                  Rooms Created
+                <div className="text-[10px] sm:text-[11px] text-[#8E8A81] mt-1 uppercase font-semibold tracking-wider">
+                  {stats.roomsCreated > 0 ? 'Rooms Created' : 'Live Auction Modes'}
                 </div>
               </div>
             </div>
 
-            {/* 3. IPL Players */}
-            <div className="flex items-center gap-3 justify-center lg:justify-start pt-2 sm:pt-0 sm:pl-4">
-              <div className="w-8 h-8 rounded-lg bg-amber-400/10 flex items-center justify-center text-amber-400 shrink-0">
+            <div className="flex items-center gap-3 justify-center lg:justify-start">
+              <div className="w-9 h-9 rounded-xl bg-[#D6B65D]/10 border border-[#D6B65D]/25 flex items-center justify-center text-[#D6B65D] shrink-0">
                 <Trophy className="w-4 h-4" />
               </div>
               <div>
-                <div className="font-display text-lg sm:text-xl lg:text-2xl font-black text-floodlight leading-none">
-                  {stats.iplPlayers}+
+                <div className="font-display text-xl sm:text-2xl font-black text-[#F4F0E6] leading-none">
+                  {stats.iplPlayers}
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-floodlight-muted mt-1 uppercase font-semibold">
-                  IPL Players
+                <div className="text-[10px] sm:text-[11px] text-[#8E8A81] mt-1 uppercase font-semibold tracking-wider">
+                  IPL Mega Players
                 </div>
               </div>
             </div>
 
-            {/* 4. PKL Players */}
-            <div className="flex items-center gap-3 justify-center lg:justify-start pt-2 sm:pt-0 sm:pl-4">
-              <div className="w-8 h-8 rounded-lg bg-purple-400/10 flex items-center justify-center text-purple-400 shrink-0">
+            <div className="flex items-center gap-3 justify-center lg:justify-start">
+              <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-400/25 flex items-center justify-center text-purple-300 shrink-0">
                 <Zap className="w-4 h-4" />
               </div>
               <div>
-                <div className="font-display text-lg sm:text-xl lg:text-2xl font-black text-floodlight leading-none">
-                  {stats.pklPlayers}+
+                <div className="font-display text-xl sm:text-2xl font-black text-[#F4F0E6] leading-none">
+                  {stats.pklPlayers}
                 </div>
-                <div className="text-[10px] sm:text-[11px] text-floodlight-muted mt-1 uppercase font-semibold">
+                <div className="text-[10px] sm:text-[11px] text-[#8E8A81] mt-1 uppercase font-semibold tracking-wider">
                   PKL Players
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
       </div>
-
     </section>
   );
 };

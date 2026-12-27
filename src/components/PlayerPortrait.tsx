@@ -1,7 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Player } from '@/shared/types';
+import { get2026MegaImageEntry } from '@/shared/image-inventory';
 
 export interface PlayerPortraitProps {
   player: Player | null | undefined;
@@ -73,9 +75,17 @@ export const PlayerPortrait: React.FC<PlayerPortraitProps> = ({
   player,
   className = '',
   aspectRatio = '4/5',
+  priority = false,
   size = 'responsive',
   variant,
 }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const playerId = player?.id;
+  useEffect(() => {
+    setImgFailed(false);
+  }, [playerId]);
+
   const aspectClass =
     aspectRatio === 'square'
       ? 'aspect-square'
@@ -126,6 +136,74 @@ export const PlayerPortrait: React.FC<PlayerPortraitProps> = ({
   const nationality = player.country || player.nationality || 'India';
   const isCompact = variant === 'compact' || size === 'xs' || size === 'sm';
 
+  // Authoritative dataset-isolated lookup for IPL 2026 Mega Auction (p-001 .. p-274)
+  // PKL and IPL 2027 Mini/Mega workflows stay untouched until their dedicated migration pilots.
+  const inventoryEntry = !isPkl ? get2026MegaImageEntry(player.id) : undefined;
+  const resolvedImageType = inventoryEntry?.imageType;
+  const resolvedImageSrc =
+    !imgFailed &&
+    inventoryEntry &&
+    (resolvedImageType === 'REAL' || resolvedImageType === 'GENERATED_JERSEY') &&
+    inventoryEntry.imageFilename
+      ? inventoryEntry.imageFilename
+      : null;
+
+  const ariaLabel = isCompact
+    ? `${player.name} (${player.role})`
+    : `${player.name} — ${player.role}, ${nationality}`;
+
+  if (resolvedImageSrc) {
+    const isJersey = resolvedImageType === 'GENERATED_JERSEY';
+    const objectClass = isJersey ? 'object-contain object-center p-1 sm:p-1.5 drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)]' : 'object-cover object-top';
+    const roundedClass = aspectRatio === 'avatar' ? 'rounded-full' : isCompact ? 'rounded-xl' : 'rounded-2xl';
+    const altText = isJersey
+      ? `${player.name} — franchise jersey portrait`
+      : player.name;
+
+    return (
+      <div
+        className={`relative overflow-hidden ${roundedClass} border select-none ${aspectClass} ${sizeClass} ${className}`}
+        style={{
+          background: isJersey
+            ? `radial-gradient(circle at 50% 24%, ${teamAccent}38 0%, #101116 58%, #07080B 100%)`
+            : '#0A1020',
+          borderColor: isCompact ? `${teamAccent}55` : 'rgba(214, 182, 93, 0.42)',
+          boxShadow: isCompact
+            ? 'inset 0 1px 0 rgba(214,182,93,0.16), 0 6px 18px rgba(0,0,0,0.45)'
+            : '0 10px 30px -6px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(245, 196, 67, 0.18)',
+        }}
+        aria-label={ariaLabel}
+        data-image-type={resolvedImageType}
+        data-player-id={player.id}
+      >
+        <Image
+          src={resolvedImageSrc}
+          alt={altText}
+          fill
+          sizes={isCompact ? '(max-width: 640px) 64px, 88px' : '(max-width: 640px) 180px, 280px'}
+          priority={priority}
+          unoptimized
+          onError={() => setImgFailed(true)}
+          className={`${objectClass} transition-transform duration-300`}
+        />
+        {/* Subtle bottom vignette + role accent bar for visual consistency without cluttering badges */}
+        {!isCompact && (
+          <div
+            className="absolute inset-x-0 bottom-0 h-14 pointer-events-none"
+            style={{
+              background: 'linear-gradient(to top, rgba(7,10,18,0.68) 0%, rgba(7,10,18,0) 100%)',
+            }}
+          />
+        )}
+        <div
+          className={`absolute bottom-0 inset-x-0 ${isCompact ? 'h-[3px]' : 'h-1'} z-10 pointer-events-none`}
+          style={{ backgroundColor: roleColor }}
+        />
+      </div>
+    );
+  }
+
+  // Graceful fallback card (PKL, IPL 2027 Mini/Mega, PENDING_REVIEW, MISSING, or image load error)
   if (isCompact) {
     return (
       <div
@@ -137,7 +215,8 @@ export const PlayerPortrait: React.FC<PlayerPortraitProps> = ({
           borderColor: `${teamAccent}55`,
           boxShadow: `inset 0 1px 0 rgba(214,182,93,0.16), 0 6px 18px rgba(0,0,0,0.45)`,
         }}
-        aria-label={`${player.name} (${player.role})`}
+        aria-label={ariaLabel}
+        data-image-type={resolvedImageType || 'FALLBACK'}
       >
         <div
           className="absolute inset-0 pointer-events-none opacity-25"
@@ -166,7 +245,8 @@ export const PlayerPortrait: React.FC<PlayerPortraitProps> = ({
         borderColor: 'rgba(214, 182, 93, 0.42)',
         boxShadow: `0 10px 30px -6px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(245, 196, 67, 0.18)`,
       }}
-      aria-label={`${player.name} — ${player.role}, ${nationality}`}
+      aria-label={ariaLabel}
+      data-image-type={resolvedImageType || 'FALLBACK'}
     >
       {/* Subtle Architectural Diagonal Sheen */}
       <div

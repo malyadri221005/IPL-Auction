@@ -1,0 +1,274 @@
+{
+  "validated_at": "2026-12-18T16:30:11.303Z",
+  "database_name": "mega_auction_2027",
+  "all_checks_passed": true,
+  "table_counts": {
+    "mega_auction_2027_teams": 10,
+    "mega_auction_2027_players": 476,
+    "mega_auction_2027_squad_members": 249,
+    "mega_auction_2027_auction_results": 295,
+    "mega_auction_2027_scrape_runs": 2
+  },
+  "unique_squad_players": 249,
+  "membership_breakdown": {
+    "RETAINED": 166,
+    "AUCTION_PURCHASED": 68,
+    "TRADED": 15,
+    "UNKNOWN": 0
+  },
+  "auction_summary": {
+    "sold_count": 68,
+    "unsold_count": 227
+  },
+  "missing_nationalities": [],
+  "missing_profile_urls": [],
+  "duplicate_normalized_players": [],
+  "shortlist_reconciliation": {
+    "shortlist_path": "C:\\Users\\laksh\\IPL-PKL\\PKL1\\data\\03_IPL_2027_MINI_AUCTION\\datasets\\ipl_2027_player_master_dataset.csv",
+    "shortlist_total": 282,
+    "matched_sold": 66,
+    "matched_unsold": 209,
+    "matched_squad_non_auction": 0,
+    "not_present_in_official_auction_tables_count": 7,
+    "not_present_in_official_auction_tables_sample": [
+      "A003:Jake Fraser-McGurk",
+      "A017:Kusal Mendis",
+      "A075:Michael Bracewell",
+      "A079:Will Sutherland",
+      "A082:Riley Meredith",
+      "A129:David Wiese",
+      "A202:Aryaman Singh"
+    ]
+  },
+  "latest_scrape_run": {
+    "id": 2,
+    "status": "COMPLETED",
+    "started_at": "2026-12-18T16:03:28.500Z",
+    "completed_at": "2026-12-18T16:03:34.091Z",
+    "errors": []
+  },
+  "per_team": [
+    {
+      "team_code": "CSK",
+      "team_name": "Chennai Super Kings",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 17,
+      "auction_purchased": 7,
+      "official_players_bought": 7,
+      "traded": 1,
+      "unknown": 0,
+      "overseas": 6,
+      "official_overseas": 6,
+      "capped": 14,
+      "official_capped": 14,
+      "purse_spent_cr": 110.65,
+      "purse_remaining_cr": 19.35
+    },
+    {
+      "team_code": "DC",
+      "team_name": "Delhi Capitals",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 14,
+      "auction_purchased": 9,
+      "official_players_bought": 9,
+      "traded": 2,
+      "unknown": 0,
+      "overseas": 7,
+      "official_overseas": 7,
+      "capped": 13,
+      "official_capped": 13,
+      "purse_spent_cr": 127.3,
+      "purse_remaining_cr": 2.7
+    },
+    {
+      "team_code": "GT",
+      "team_name": "Gujarat Titans",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 20,
+      "auction_purchased": 3,
+      "official_players_bought": 3,
+      "traded": 2,
+      "unknown": 0,
+      "overseas": 7,
+      "official_overseas": 7,
+      "capped": 17,
+      "official_capped": 17,
+      "purse_spent_cr": 124.75,
+      "purse_remaining_cr": 5.25
+    },
+    {
+      "team_code": "KKR",
+      "team_name": "Kolkata Knight Riders",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 17,
+      "auction_purchased": 8,
+      "official_players_bought": 8,
+      "traded": 0,
+      "unknown": 0,
+      "overseas": 8,
+      "official_overseas": 8,
+      "capped": 14,
+      "official_capped": 14,
+      "purse_spent_cr": 119.75,
+      "purse_remaining_cr": 10.25
+    },
+    {
+      "team_code": "LSG",
+      "team_name": "Lucknow Super Giants",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 15,
+      "auction_purchased": 8,
+      "official_players_bought": 8,
+      "traded": 2,
+      "unknown": 0,
+      "overseas": 6,
+      "official_overseas": 6,
+      "capped": 10,
+      "official_capped": 10,
+      "purse_spent_cr": 113.2,
+      "purse_remaining_cr": 16.8
+    },
+    {
+      "team_code": "MI",
+      "team_name": "Mumbai Indians",
+      "extracted_total": 24,
+      "official_total": 24,
+      "retained": 15,
+      "auction_purchased": 8,
+      "official_players_bought": 8,
+      "traded": 1,
+      "unknown": 0,
+      "overseas": 7,
+      "official_overseas": 7,
+      "capped": 14,
+      "official_capped": 14,
+      "purse_spent_cr": 129.85,
+      "purse_remaining_cr": 0.15
+    },
+    {
+      "team_code": "PBKS",
+      "team_name": "Punjab Kings",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 16,
+      "auction_purchased": 7,
+      "official_players_bought": 7,
+      "traded": 2,
+      "unknown": 0,
+      "overseas": 8,
+      "official_overseas": 8,
+      "capped": 14,
+      "official_capped": 14,
+      "purse_spent_cr": 118.05,
+      "purse_remaining_cr": 11.95
+    },
+    {
+      "team_code": "RCB",
+      "team_name": "Royal Challengers Bengaluru",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 20,
+      "auction_purchased": 5,
+      "official_players_bought": 5,
+      "traded": 0,
+      "unknown": 0,
+      "overseas": 8,
+      "official_overseas": 8,
+      "capped": 15,
+      "official_capped": 15,
+      "purse_spent_cr": 120.35,
+      "purse_remaining_cr": 9.65
+    },
+    {
+      "team_code": "RR",
+      "team_name": "Rajasthan Royals",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 17,
+      "auction_purchased": 6,
+      "official_players_bought": 6,
+      "traded": 2,
+      "unknown": 0,
+      "overseas": 8,
+      "official_overseas": 8,
+      "capped": 14,
+      "official_capped": 14,
+      "purse_spent_cr": 128.65,
+      "purse_remaining_cr": 1.35
+    },
+    {
+      "team_code": "SRH",
+      "team_name": "Sunrisers Hyderabad",
+      "extracted_total": 25,
+      "official_total": 25,
+      "retained": 15,
+      "auction_purchased": 7,
+      "official_players_bought": 7,
+      "traded": 3,
+      "unknown": 0,
+      "overseas": 8,
+      "official_overseas": 8,
+      "capped": 13,
+      "official_capped": 13,
+      "purse_spent_cr": 119.4,
+      "purse_remaining_cr": 10.6
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_10_franchises_present",
+      "passed": true,
+      "details": "All 10 franchises present: CSK, DC, GT, KKR, LSG, MI, PBKS, RCB, RR, SRH"
+    },
+    {
+      "name": "all_squads_non_empty_and_match_official_totals",
+      "passed": true,
+      "details": "All 10 teams match official squad totals (249 total)"
+    },
+    {
+      "name": "no_duplicate_players_within_same_squad",
+      "passed": true,
+      "details": "Zero duplicate player names inside any franchise squad"
+    },
+    {
+      "name": "no_player_assigned_to_multiple_teams",
+      "passed": true,
+      "details": "Every squad player belongs to exactly 1 franchise"
+    },
+    {
+      "name": "auction_purchase_counts_match_official",
+      "passed": true,
+      "details": "All 10 teams' AUCTION_PURCHASED counts match official playersBought (68 total)"
+    },
+    {
+      "name": "overseas_counts_match_official",
+      "passed": true,
+      "details": "All 10 teams match official overseas player counts"
+    },
+    {
+      "name": "all_squad_records_have_source_urls",
+      "passed": true,
+      "details": "100% of squad records retain official source URLs"
+    },
+    {
+      "name": "unsold_players_never_assigned_to_franchise",
+      "passed": true,
+      "details": "All 227 UNSOLD players have winning_team_id = NULL"
+    },
+    {
+      "name": "sold_records_match_squads_and_prices",
+      "passed": true,
+      "details": "All 68 SOLD records match winning franchise, AUCTION_PURCHASED type, and sold price"
+    },
+    {
+      "name": "exported_csvs_match_database_counts",
+      "passed": true,
+      "details": "combined_csv=249 (db=249), auction_csv=295 (db=295), team_csv_mismatches=0, empty_csv_source_urls=0"
+    }
+  ]
+}

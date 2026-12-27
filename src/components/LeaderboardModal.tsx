@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Trophy, Medal, Crown, Star, X, ArrowUpRight, Flame, Shield, ArrowRight } from 'lucide-react';
+import { Trophy, Medal, Crown, Star, X, ArrowUpRight, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
 import { formatCurrency } from '@/shared/constants';

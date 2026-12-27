@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/kolkata-knight-riders/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Finn Allen",
+      "jerseyNumber": "16",
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/1be100f0-4fa1-4264-81a6-097378c44f27/finn-allen"
+    },
+    {
+      "index": 2,
+      "name": "Dan Lawrence",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/f632e93d-9f1c-430e-abc1-f163a9289661/dan-lawrence"
+    },
+    {
+      "index": 3,
+      "name": "Manish Pandey",
+      "jerseyNumber": "9",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4b9abd55-bfd1-4045-991a-5bb53b1a5f23/manish-pandey"
+    },
+    {
+      "index": 4,
+      "name": "Sairaj Patil",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/3371bb81-518c-4d16-96b7-14f7dda55f70/sairaj-patil"
+    },
+    {
+      "index": 5,
+      "name": "Rovman Powell",
+      "jerseyNumber": "52",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/4016a7e1-2c7b-4b78-8d01-a356a4b68905/rovman-powell"
+    },
+    {
+      "index": 6,
+      "name": "Angkrish Raghuvanshi",
+      "jerseyNumber": "18",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/83b1201d-d09a-49c6-8102-14a08b989378/angkrish-raghuvanshi"
+    },
+    {
+      "index": 7,
+      "name": "Ramandeep Singh",
+      "jerseyNumber": "19",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/5f0f62e2-0346-4282-b19f-1ebf34ae4a4f/ramandeep-singh"
+    },
+    {
+      "index": 8,
+      "name": "Sarthak Ranjan",
+      "jerseyNumber": "4",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/81583654-2783-4767-9b85-e28f903a0493/sarthak-ranjan"
+    },
+    {
+      "index": 9,
+      "name": "Rinku Singh",
+      "jerseyNumber": "35",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/802555af-5e93-448e-b2e8-1d56b712b874/rinku-singh"
+    },
+    {
+      "index": 10,
+      "name": "Rahul Tripathi",
+      "jerseyNumber": "52",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/c9a740e1-9bf6-4cc4-90a7-676cf99f64a5/rahul-tripathi"
+    },
+    {
+      "index": 11,
+      "name": "Nehal Wadhera",
+      "jerseyNumber": "19",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4de0836e-ce14-43f4-8e33-42049b9cb37b/nehal-wadhera"
+    },
+    {
+      "index": 12,
+      "name": "Vaibhav Arora",
+      "jerseyNumber": "14",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/57bf865d-08aa-4de5-a208-8a46c5079817/vaibhav-arora"
+    },
+    {
+      "index": 13,
+      "name": "Varun Chakaravarthy",
+      "jerseyNumber": "29",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/089308be-b88e-487b-a1bc-dbc5b0ffdedd/varun-chakravarthy"
+    },
+    {
+      "index": 14,
+      "name": "Yudhvir Singh Charak",
+      "jerseyNumber": "34",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4b2a7361-7cdb-43fc-9692-f41284235064/yudhvir-singh-charak"
+    },
+    {
+      "index": 15,
+      "name": "Saurabh Dubey",
+      "jerseyNumber": "33",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/df1a272d-3e4d-4842-8f16-01ad80f8e10b/saurabh-dubey"
+    },
+    {
+      "index": 16,
+      "name": "Shamar Joseph",
+      "jerseyNumber": "63",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/29b3eaa6-3b32-4b4d-875e-3a68d2927184/shamar-joseph"
+    },
+    {
+      "index": 17,
+      "name": "Sunil Narine",
+      "jerseyNumber": "74",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/45c7b444-b5d8-433d-9aaa-9338694a46fa/sunil-narine"
+    },
+    {
+      "index": 18,
+      "name": "Harshit Rana",
+      "jerseyNumber": "22",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4dd4528d-7a7a-47f8-8d47-b48169eccf3f/harshit-rana"
+    },
+    {
+      "index": 19,
+      "name": "Prashant Solanki",
+      "jerseyNumber": "46",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/2202766e-ce95-4dd1-a38b-cfea0e854c75/prashant-solanki"
+    },
+    {
+      "index": 20,
+      "name": "Onkar Tarmale",
+      "jerseyNumber": "93",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4addb11c-f37a-41b4-82f0-69e39f9b4a35/onkar-tarmale"
+    },
+    {
+      "index": 21,
+      "name": "Kartik Tyagi",
+      "jerseyNumber": "26",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ba0e9d43-8884-4c4c-bd27-749191b4d71c/kartik-tyagi"
+    },
+    {
+      "index": 22,
+      "name": "Cameron Green",
+      "jerseyNumber": "42",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/d84722a9-7fee-4a25-a1f1-dbece7410e3a/cameron-green"
+    },
+    {
+      "index": 23,
+      "name": "Anukul Roy",
+      "jerseyNumber": "45",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/88d4be19-40fc-48a4-ac81-e9bc62bd91c3/anukul-roy"
+    },
+    {
+      "index": 24,
+      "name": "Ben Stokes",
+      "jerseyNumber": "55",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/9e939816-7094-4b70-a456-97d193244d5e/ben-stokes"
+    },
+    {
+      "index": 25,
+      "name": "Tim Seifert",
+      "jerseyNumber": "43",
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/a814712e-3fb1-48f8-a2a4-a9ba28dfe4e3/tim-seifert"
+    }
+  ]
+}

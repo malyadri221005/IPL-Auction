@@ -35,9 +35,8 @@ describe('UI/UX Corrections & Improvements Verification', () => {
       expect(footer).toContain('SportsAuctionLogo');
       expect(footer).not.toContain('<Gavel');
 
-      expect(logo).toContain('svg');
-      expect(logo).toContain('sa-gold');
-      expect(logo).toContain('sa-purple');
+      expect(logo).toContain('/images/jerseys/auction-strikers/logo.webp');
+      expect(logo).toContain('Sports Auction Logo');
     });
   });
 
@@ -134,12 +133,13 @@ describe('UI/UX Corrections & Improvements Verification', () => {
     });
   });
 
-  describe('4. CSS/HTML Player Identity Card & Label Improvements', () => {
-    it('renders PlayerPortrait using pure CSS/HTML with zero img tags or player-images imports', () => {
+  describe('4. PlayerPortrait Identity Card & Image Inventory Integration', () => {
+    it('wires PlayerPortrait to the dataset-isolated image inventory with graceful fallback and zero legacy player-images.json imports', () => {
       const portrait = readComponent('src/components/PlayerPortrait.tsx');
-      expect(portrait).not.toContain('<img');
       expect(portrait).not.toContain('player-images.json');
-      expect(portrait).not.toContain('/images/players');
+      expect(portrait).not.toContain('iplt20.com');
+      expect(portrait).toContain('get2026MegaImageEntry');
+      expect(portrait).toContain('onError');
       expect(portrait).toContain('{initials}');
       expect(portrait).toContain('{player.name}');
       expect(portrait).toContain('{nationality}');

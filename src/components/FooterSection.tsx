@@ -45,8 +45,13 @@ export const FooterSection: React.FC = () => {
               </h4>
               <ul className="space-y-2.5">
                 <li>
-                  <Link href="/create?sport=ipl" className="hover:text-flare transition-colors">
-                    IPL Cricket Auction
+                  <Link href="/create?format=ipl-mega" className="hover:text-flare transition-colors">
+                    IPL Mega Auction
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/create?format=ipl-2027-mini" className="hover:text-sky-400 transition-colors">
+                    IPL 2027 Mini Auction
                   </Link>
                 </li>
                 <li>
@@ -61,7 +66,7 @@ export const FooterSection: React.FC = () => {
                 </li>
                 <li>
                   <Link href="/create" className="hover:text-flare transition-colors">
-                    Create Custom Room
+                    Start Auction
                   </Link>
                 </li>
               </ul>

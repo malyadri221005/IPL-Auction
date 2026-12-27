@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/chennai-super-kings/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Dewald Brevis",
+      "jerseyNumber": "12",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/1f8498f3-a468-43f6-b7aa-33a8a5700440/dewald-brevis"
+    },
+    {
+      "index": 2,
+      "name": "Ruturaj Gaikwad",
+      "jerseyNumber": "31",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/8896ead7-bac4-452d-bad8-251abc420267/ruturaj-gaikwad"
+    },
+    {
+      "index": 3,
+      "name": "Ramakrishna Ghosh",
+      "jerseyNumber": "1",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ef35334a-1051-49b5-9788-0aeab3fd5c84/ramakrishna-ghosh"
+    },
+    {
+      "index": 4,
+      "name": "Samant Jakhar",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/45460379-ea8b-4a11-9063-6e301b0a9bcd/samant-jakhar"
+    },
+    {
+      "index": 5,
+      "name": "Daksh Kamra",
+      "jerseyNumber": "63",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1d758638-d708-4b89-96c7-cd1cf3cb8623/daksh-kamra"
+    },
+    {
+      "index": 6,
+      "name": "Sarfaraz Khan",
+      "jerseyNumber": "97",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/327ebf02-2207-400d-a1d2-56ec1af8d8b8/sarfaraz-khan"
+    },
+    {
+      "index": 7,
+      "name": "Ayush Mhatre",
+      "jerseyNumber": "56",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/c2692731-e575-4096-81d6-4fafef92043d/ayush-mhatre"
+    },
+    {
+      "index": 8,
+      "name": "Nitish Rana",
+      "jerseyNumber": "36",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/610a260d-3195-4760-84d8-5354607a832c/nitish-rana"
+    },
+    {
+      "index": 9,
+      "name": "Kartik Sharma",
+      "jerseyNumber": "26",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/51002682-300d-4a66-a753-92a7d8426015/kartik-sharma"
+    },
+    {
+      "index": 10,
+      "name": "Prashant Veer",
+      "jerseyNumber": "13",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/00cacbc7-9653-4040-9ff3-03f6b4fb114b/prashant-veer"
+    },
+    {
+      "index": 11,
+      "name": "Rahul Chahar",
+      "jerseyNumber": "17",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b9421c77-9c81-42d3-b167-6d3e377a482f/rahul-chahar"
+    },
+    {
+      "index": 12,
+      "name": "Mukesh Choudhary",
+      "jerseyNumber": "90",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0705dc16-8938-4554-8b13-68e7a8fd6cac/mukesh-choudhary"
+    },
+    {
+      "index": 13,
+      "name": "Tushar Deshpande",
+      "jerseyNumber": "24",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/d038687d-1087-4f5d-947a-60c07442830e/tushar-deshpande"
+    },
+    {
+      "index": 14,
+      "name": "Akeal Hosein",
+      "jerseyNumber": "7",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/4e73f06e-86e3-4187-a6f7-e8b98674bcd0/akeal-hosein"
+    },
+    {
+      "index": 15,
+      "name": "Anshul Kamboj",
+      "jerseyNumber": "47",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/45a35578-ccce-423c-a9ee-b73b4fe005ca/anshul-kamboj"
+    },
+    {
+      "index": 16,
+      "name": "Avesh Khan",
+      "jerseyNumber": "6",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/8ff6d6c1-e5a9-41c2-9453-e451c85d1813/avesh-khan"
+    },
+    {
+      "index": 17,
+      "name": "Noor Ahmad",
+      "jerseyNumber": "15",
+      "isOverseas": true,
+      "flagBgPosition": "14.717% 1.773%",
+      "profilePath": "/players/24e038e4-739e-4550-9a46-72094942de65/noor-ahmad"
+    },
+    {
+      "index": 18,
+      "name": "Gurjapneet Singh",
+      "jerseyNumber": "9",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/174a20b1-95ba-4db8-95d1-121c6bb1daa3/gurjapneet-singh"
+    },
+    {
+      "index": 19,
+      "name": "Shivam Dube",
+      "jerseyNumber": "25",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e580c225-f6c5-4e87-9449-8281620b4d4c/shivam-dube"
+    },
+    {
+      "index": 20,
+      "name": "Jack Edwards",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/39a82b0e-badb-4e3d-8136-ac254087fc9e/jack-edwards"
+    },
+    {
+      "index": 21,
+      "name": "Shreyas Gopal",
+      "jerseyNumber": "19",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/a8681113-9369-411b-b98e-1de8b612ed1c/shreyas-gopal"
+    },
+    {
+      "index": 22,
+      "name": "Jamie Overton",
+      "jerseyNumber": "88",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/29744aa5-f041-46a5-9e82-3272a01ef1c6/jamie-overton"
+    },
+    {
+      "index": 23,
+      "name": "Nathan Smith",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/736c849f-e622-4fc9-af53-aa1c4487f36f/nathan-smith"
+    },
+    {
+      "index": 24,
+      "name": "Urvil Patel",
+      "jerseyNumber": "37",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/256d0f77-ec9c-44b8-972b-195c50db9bbc/urvil-patel"
+    },
+    {
+      "index": 25,
+      "name": "Sanju Samson",
+      "jerseyNumber": "11",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ab7a3956-c283-4d8c-a6f3-8c9c8df105ba/sanju-samson"
+    }
+  ]
+}

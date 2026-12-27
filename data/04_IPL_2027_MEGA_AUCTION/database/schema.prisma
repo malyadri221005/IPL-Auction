@@ -1,0 +1,143 @@
+// Isolated Prisma schema for the SEPARATE `mega_auction_2027` MySQL database.
+// NEVER point MEGA_AUCTION_2027_DATABASE_URL at `ipl_auction`, `ipl_auction_test`,
+// or any existing IPL 2026 / PKL database.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../scripts/mega-auction-2027/generated-client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("MEGA_AUCTION_2027_DATABASE_URL")
+}
+
+enum MembershipType {
+  RETAINED
+  AUCTION_PURCHASED
+  TRADED
+  UNKNOWN
+}
+
+enum AuctionStatus {
+  SOLD
+  UNSOLD
+}
+
+model MegaAuctionTeam {
+  id                      Int                      @id @default(autoincrement())
+  team_code               String                   @unique @db.VarChar(10)
+  team_name               String                   @db.VarChar(100)
+  official_team_url       String                   @db.VarChar(500)
+  auction_team_url        String?                  @db.VarChar(500)
+  official_total_players  Int?
+  official_players_bought Int?
+  official_capped         Int?
+  official_uncapped       Int?
+  official_overseas       Int?
+  purse_total_cr          Decimal?                 @db.Decimal(10, 2)
+  purse_spent_cr          Decimal?                 @db.Decimal(10, 2)
+  retained_spent_cr       Decimal?                 @db.Decimal(10, 2)
+  purse_remaining_cr      Decimal?                 @db.Decimal(10, 2)
+  created_at              DateTime                 @default(now())
+  updated_at              DateTime                 @updatedAt
+
+  squad_members           MegaAuctionSquadMember[]
+  auction_wins            MegaAuctionResult[]      @relation("WinningTeam")
+
+  @@map("mega_auction_2027_teams")
+}
+
+model MegaAuctionPlayer {
+  id                   String                   @id @db.VarChar(64)
+  official_player_uuid String?                  @unique @db.VarChar(64)
+  official_cricviz_id  String?                  @db.VarChar(32)
+  player_name          String                   @db.VarChar(150)
+  normalized_name      String                   @db.VarChar(150)
+  nationality          String?                  @db.VarChar(80)
+  player_role          String?                  @db.VarChar(60)
+  is_overseas          Boolean?
+  is_capped            Boolean?
+  age                  Int?
+  jersey_number        String?                  @db.VarChar(16)
+  profile_url          String?                  @db.VarChar(500)
+  shortlist_auction_id String?                  @db.VarChar(32)
+  created_at           DateTime                 @default(now())
+  updated_at           DateTime                 @updatedAt
+
+  squad_memberships    MegaAuctionSquadMember[]
+  auction_results      MegaAuctionResult[]
+
+  @@index([normalized_name])
+  @@index([player_name])
+  @@index([is_overseas])
+  @@index([shortlist_auction_id])
+  @@map("mega_auction_2027_players")
+}
+
+model MegaAuctionSquadMember {
+  id                    Int               @id @default(autoincrement())
+  player_id             String            @db.VarChar(64)
+  team_id               Int
+  membership_type       MembershipType    @default(UNKNOWN)
+  official_status_label String?           @db.VarChar(60)
+  price_cr              Decimal?          @db.Decimal(10, 2)
+  price_display         String?           @db.VarChar(40)
+  is_captain            Boolean           @default(false)
+  is_wicket_keeper      Boolean           @default(false)
+  source_url            String            @db.VarChar(500)
+  scraped_at            DateTime
+
+  player                MegaAuctionPlayer @relation(fields: [player_id], references: [id], onDelete: Cascade)
+  team                  MegaAuctionTeam   @relation(fields: [team_id], references: [id], onDelete: Cascade)
+
+  @@unique([player_id, team_id])
+  @@index([team_id])
+  @@index([player_id])
+  @@index([membership_type])
+  @@map("mega_auction_2027_squad_members")
+}
+
+model MegaAuctionResult {
+  id                 Int               @id @default(autoincrement())
+  player_id          String            @db.VarChar(64)
+  auction_status     AuctionStatus
+  winning_team_id    Int?
+  previous_team_code String?           @db.VarChar(10)
+  base_price         Decimal?          @db.Decimal(10, 2)
+  base_price_display String?           @db.VarChar(40)
+  sold_price         Decimal?          @db.Decimal(10, 2)
+  sold_price_display String?           @db.VarChar(40)
+  rtm_used           Boolean           @default(false)
+  set_number         Int?
+  lot_number         Int?
+  auction_year       Int               @default(2027)
+  source_url         String            @db.VarChar(500)
+  scraped_at         DateTime
+
+  player             MegaAuctionPlayer @relation(fields: [player_id], references: [id], onDelete: Cascade)
+  winning_team       MegaAuctionTeam?  @relation("WinningTeam", fields: [winning_team_id], references: [id], onDelete: SetNull)
+
+  @@unique([player_id, auction_year])
+  @@index([auction_status])
+  @@index([winning_team_id])
+  @@index([auction_year])
+  @@map("mega_auction_2027_auction_results")
+}
+
+model MegaAuctionScrapeRun {
+  id                      Int       @id @default(autoincrement())
+  started_at              DateTime  @default(now())
+  completed_at            DateTime?
+  status                  String    @db.VarChar(32)
+  total_teams             Int       @default(0)
+  total_squad_players     Int       @default(0)
+  total_auction_purchases Int       @default(0)
+  total_unsold_players    Int       @default(0)
+  errors                  Json?
+  source_metadata         Json?
+
+  @@index([status])
+  @@index([started_at])
+  @@map("mega_auction_2027_scrape_runs")
+}

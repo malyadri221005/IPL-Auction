@@ -1,126 +1,124 @@
 'use client';
 
 import React from 'react';
-import { Radio, Wallet, Users, BarChart3, Trophy } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Radio, Wallet, Users, Trophy, BarChart3 } from 'lucide-react';
 
 interface FeatureItem {
   id: string;
   icon: React.ComponentType<{ className?: string }>;
   title: string;
-  mobileTitle: string;
   description: string;
-  accent: 'amber' | 'purple';
+  accent: 'gold' | 'neutral' | 'purple';
 }
 
 const FEATURES: FeatureItem[] = [
   {
-    id: 'live-auction',
+    id: 'realtime-bidding',
     icon: Radio,
-    title: 'Live Auction Room',
-    mobileTitle: 'Live Auction',
-    description: 'Real-time multiplayer bidding with friends',
-    accent: 'amber',
+    title: 'Real-time multiplayer bidding',
+    description:
+      'Synchronized room timers, live bid increments, and instant hammer outcomes across every connected manager.',
+    accent: 'gold',
   },
   {
     id: 'smart-purse',
     icon: Wallet,
-    title: 'Smart Purse Management',
-    mobileTitle: 'Smart Purse',
-    description: 'Track and plan your spending & slots',
-    accent: 'amber',
+    title: 'Smart purse management',
+    description:
+      'Track remaining budget and minimum reserve per open slot automatically so every bid stays rule-compliant.',
+    accent: 'neutral',
   },
   {
-    id: 'squad-analyzer',
+    id: 'squad-composition',
     icon: Users,
-    title: 'Squad Composition Analyzer',
-    mobileTitle: 'Squad Analyzer',
-    description: 'Build a balanced and winning squad',
-    accent: 'amber',
+    title: 'Squad composition',
+    description:
+      'Monitor role balance, overseas caps, and franchise roster requirements as your squad fills out.',
+    accent: 'neutral',
   },
   {
-    id: 'live-scorecards',
-    icon: BarChart3,
-    title: 'Live Scorecards',
-    mobileTitle: 'Live Scorecards',
-    description: 'Team composition & remaining purse',
-    accent: 'amber',
-  },
-  {
-    id: 'leaderboard',
+    id: 'ipl-pkl-support',
     icon: Trophy,
-    title: 'Manager Leaderboard',
-    mobileTitle: 'Leaderboard',
-    description: 'Compete with friends and top managers',
-    accent: 'amber',
+    title: 'IPL and PKL support',
+    description:
+      'Switch seamlessly between IPL 2027 Mini, IPL Mega, and Pro Kabaddi League with authentic sport-specific pools.',
+    accent: 'purple',
+  },
+  {
+    id: 'live-scoreboard',
+    icon: BarChart3,
+    title: 'Live auction scoreboard',
+    description:
+      'Follow real-time team rosters, highest bids, and post-auction squad evaluations on a broadcast-grade board.',
+    accent: 'neutral',
   },
 ];
 
 export const PlatformFeaturesSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <section id="features" className="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
-      
-      {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-flare/30 bg-flare/10 text-flare text-[10px] sm:text-xs font-bold uppercase tracking-[.22em] mb-2">
-          <span>Advanced Engine</span>
+    <section
+      id="features"
+      aria-label="Why Sports Auction"
+      className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-white/[0.06]"
+    >
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div>
+          <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#D6B65D]">
+            Engineered For Auction Night
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-black text-[#F4F0E6] uppercase tracking-tight mt-1.5">
+            WHY SPORTS AUCTION?
+          </h2>
         </div>
-        <h3 className="font-display text-xl sm:text-3xl font-black text-floodlight uppercase tracking-tight">
-          MORE THAN JUST BIDDING
-        </h3>
+        <p className="text-xs sm:text-sm text-[#A6A29A] max-w-md leading-relaxed">
+          Built around live auction mechanics, verified player pools, and transparent squad rules.
+        </p>
       </div>
 
-      {/* Desktop & Tablet: Single Horizontal Strip (Matching Reference Image) */}
-      <div className="hidden sm:block rounded-[20px] sm:rounded-[24px] border border-white/10 bg-[#0F1013]/90 backdrop-blur-md p-3.5 sm:p-5 lg:p-6 shadow-xl">
-        <div className="grid grid-cols-2 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-white/10">
-          {FEATURES.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.id}
-                className={`flex items-center gap-3.5 px-3 py-2.5 sm:py-2 ${
-                  index === 0 ? 'pl-2' : ''
-                } ${index === FEATURES.length - 1 ? 'pr-2' : ''}`}
-              >
-                {/* Icon Container */}
-                <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-amber-400" />
-                </div>
-
-                {/* Text Content */}
-                <div className="min-w-0">
-                  <h4 className="font-display text-xs lg:text-sm font-black text-floodlight truncate">
-                    {item.title}
-                  </h4>
-                  <p className="text-[11px] text-floodlight-muted mt-0.5 line-clamp-1">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Mobile: 4-Column Feature Shortcuts Grid (Matching Reference Mobile Screen) */}
-      <div className="sm:hidden grid grid-cols-4 gap-2">
-        {FEATURES.slice(0, 4).map((item) => {
+      {/* 5-Pillar Grid: responsive 1 -> 2 -> 3/5 layout with zero hidden items on mobile */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {FEATURES.map((item, index) => {
           const Icon = item.icon;
+          const iconBoxClass =
+            item.accent === 'gold'
+              ? 'bg-[#D6B65D]/15 border-[#D6B65D]/35 text-[#F3D88B]'
+              : item.accent === 'purple'
+                ? 'bg-purple-500/15 border-purple-400/35 text-purple-300'
+                : 'bg-white/[0.04] border-white/15 text-[#F4F0E6]';
+
           return (
-            <div
+            <motion.div
               key={item.id}
-              className="flex flex-col items-center justify-center text-center p-2.5 rounded-xl border border-white/10 bg-[#101114]/90 backdrop-blur-sm"
+              initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="rounded-2xl border border-white/10 bg-[#101115] p-5 flex flex-col justify-between hover:border-white/20 transition-colors"
             >
-              <div className="w-9 h-9 rounded-lg bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-1.5">
-                <Icon className="w-4 h-4" />
+              <div>
+                <div
+                  className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${iconBoxClass}`}
+                >
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="font-display text-xl font-bold text-[#F4F0E6] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-[#A6A29A] mt-2 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-              <span className="text-[10px] font-bold text-floodlight leading-tight">
-                {item.mobileTitle}
-              </span>
-            </div>
+            </motion.div>
           );
         })}
       </div>
-
     </section>
   );
 };

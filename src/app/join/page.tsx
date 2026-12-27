@@ -3,6 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
+import {
+  getAuthSession,
+  setClientAuthState,
+  clearClientAuthState,
+  clearAuthRedirectGuard,
+} from '@/lib/auth-client';
 import { ArrowRight, AlertCircle, User } from 'lucide-react';
 
 export default function JoinRoomPage() {
@@ -11,23 +17,33 @@ export default function JoinRoomPage() {
   const [displayName, setDisplayName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [isJoining, setIsJoining] = useState(false);
 
   useEffect(() => {
-    apiFetch('/api/auth/me')
-      .then(({ ok, data }) => {
-        if (!ok || !data?.authenticated || !data?.user) {
+    let isMounted = true;
+    getAuthSession()
+      .then(({ ok, status, data }) => {
+        if (!isMounted) return;
+        if (ok && data?.authenticated && data?.user) {
+          clearAuthRedirectGuard();
+          setClientAuthState(data.user, data.socket_token);
+          setDisplayName(data.user.name);
+          setIsCheckingAuth(false);
+        } else if ((ok && data?.authenticated === false) || status === 401) {
+          clearClientAuthState();
           router.replace('/login?redirect=/join');
         } else {
-          setDisplayName(data.user.name);
-          if (data.socket_token) {
-            try { localStorage.setItem('ipl_session_token', data.socket_token); } catch {}
-          }
+          setError(data?.error || 'Unable to verify your session right now. Please refresh to try again.');
           setIsCheckingAuth(false);
         }
       })
       .catch(() => {
+        if (!isMounted) return;
         router.replace('/login?redirect=/join');
       });
+    return () => {
+      isMounted = false;
+    };
   }, [router]);
 
   const handleCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -39,7 +55,7 @@ export default function JoinRoomPage() {
     setCode(raw.toUpperCase().slice(0, 6));
   };
 
-  const handleJoin = (e: React.FormEvent) => {
+  const handleJoin = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanCode = code.trim().toUpperCase();
     if (cleanCode.length !== 6) {
@@ -47,7 +63,22 @@ export default function JoinRoomPage() {
       return;
     }
 
-    router.push(`/room/${cleanCode}`);
+    setError(null);
+    setIsJoining(true);
+    try {
+      const { ok, status, data } = await apiFetch(`/api/rooms/${cleanCode}/join`, {
+        method: 'POST',
+        body: JSON.stringify({ is_spectator: false }),
+      });
+      if (!ok && (status === 409 || status === 404)) {
+        setError(data?.error || 'Unable to join room.');
+        setIsJoining(false);
+        return;
+      }
+      router.push(`/room/${cleanCode}`);
+    } catch {
+      router.push(`/room/${cleanCode}`);
+    }
   };
 
   if (isCheckingAuth) {
@@ -106,9 +137,10 @@ export default function JoinRoomPage() {
 
           <button
             type="submit"
-            className="w-full mt-2 py-3.5 rounded-pill bg-flare hover:bg-flare-hover text-white font-bold text-sm shadow-flare flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
+            disabled={isJoining}
+            className="w-full mt-2 py-3.5 rounded-pill bg-flare hover:bg-flare-hover disabled:opacity-60 text-white font-bold text-sm shadow-flare flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
           >
-            <span>Enter Room</span>
+            <span>{isJoining ? 'Checking Room...' : 'Enter Room'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>

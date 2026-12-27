@@ -222,7 +222,14 @@ describe('IPL & PKL Strict Lifecycle: ROUND 1 -> ROUND 2 -> TRADE ROUND -> FINAL
       expect(initialStageEndsAt).toBeGreaterThan(Date.now());
 
       // 13. Multiple participants remain synchronized in Trade Round
-      await new Promise(r => setTimeout(r, 80));
+      const syncDeadline = Date.now() + 1500;
+      while (
+        Date.now() < syncDeadline &&
+        (hostSyncs[hostSyncs.length - 1]?.auction_state?.stage !== 'trading_window' ||
+          guestSyncs[guestSyncs.length - 1]?.auction_state?.stage !== 'trading_window')
+      ) {
+        await new Promise(r => setTimeout(r, 25));
+      }
       const latestHostSync = hostSyncs[hostSyncs.length - 1];
       const latestGuestSync = guestSyncs[guestSyncs.length - 1];
       expect(latestHostSync?.auction_state?.stage).toBe('trading_window');

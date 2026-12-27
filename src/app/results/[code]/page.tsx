@@ -7,6 +7,8 @@ import { PlayerPortrait } from '@/components/PlayerPortrait';
 import { apiFetch } from '@/lib/api';
 import { formatCurrency } from '@/shared/constants';
 import { FullAuctionLeaderboardData } from '@/shared/auction-results-engine';
+import { MiniAuctionFinalEvaluation } from '@/shared/ipl-2027-mini-evaluation';
+import { MiniAuctionEvaluationView } from '@/components/MiniAuctionEvaluationView';
 import {
   Trophy,
   Medal,
@@ -157,6 +159,24 @@ export default function AuctionResultsPage() {
             Enter Room
           </Link>
         </div>
+      </div>
+    );
+  }
+
+  const miniEval = (data as FullAuctionLeaderboardData & { mini_evaluation?: MiniAuctionFinalEvaluation | null }).mini_evaluation;
+  if (miniEval) {
+    return (
+      <div className="min-h-screen pb-20 pt-4 px-3 sm:px-6 max-w-7xl mx-auto">
+        <div className="mb-2">
+          <Link
+            href="/history?tab=completed"
+            className="inline-flex items-center gap-2 text-xs font-bold text-floodlight-muted hover:text-flare transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to History</span>
+          </Link>
+        </div>
+        <MiniAuctionEvaluationView evaluation={miniEval} currentUserId={currentUserId} />
       </div>
     );
   }

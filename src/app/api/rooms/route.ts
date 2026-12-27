@@ -2,8 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { AUTH_COOKIE_NAME, validateSessionToken } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { DEFAULT_ROOM_SETTINGS, DEFAULT_PKL_ROOM_SETTINGS } from '@/shared/constants';
+import { AuctionFormat } from '@/shared/types';
 import { ALL_PLAYERS } from '@/shared/player-data';
 import { ALL_PKL_PLAYERS } from '@/shared/pkl-player-data';
+import { IPL_2027_MINI_PLAYERS } from '@/shared/ipl-2027-mini-data';
+import { createInitialMiniAuctionStateForRoom } from '@/shared/ipl-2027-mini-backend';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,10 +59,19 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json().catch(() => ({}));
     const rawRoomName = body.room_name;
-    const isPkl = body.sport_type === 'PKL';
+    const isPkl = body.sport_type === 'PKL' || body.auction_format === 'PKL';
+    const auctionFormat: AuctionFormat = isPkl
+      ? 'PKL'
+      : body.auction_format === 'IPL_2027_MINI'
+        ? 'IPL_2027_MINI'
+        : 'IPL_MEGA';
     const roomName = typeof rawRoomName === 'string' && rawRoomName.trim().length > 0
       ? rawRoomName.trim().slice(0, 50)
-      : (isPkl ? 'PKL Auction Room' : 'IPL Auction Room');
+      : isPkl
+        ? 'PKL Auction Room'
+        : auctionFormat === 'IPL_2027_MINI'
+          ? 'IPL 2027 Mini Auction'
+          : 'IPL Auction Room';
 
     // 2. Try creating room on authoritative Render backend first if accessible
     const backendUrl = getRenderBackendUrl();
@@ -78,6 +90,8 @@ export async function POST(req: NextRequest) {
           host_session_id: sessionData.user.id,
           host_display_name: sessionData.user.name,
           sport_type: isPkl ? 'PKL' : 'IPL',
+          auction_format: auctionFormat,
+          mini_auction_config: body.mini_auction_config,
         }),
         signal: controller.signal,
       });
@@ -114,12 +128,25 @@ export async function POST(req: NextRequest) {
 
     // Create initial room snapshot in database so Socket.IO server can hydrate it on join
     try {
+      const isMini = auctionFormat === 'IPL_2027_MINI';
       const baseSettings = isPkl ? DEFAULT_PKL_ROOM_SETTINGS : DEFAULT_ROOM_SETTINGS;
-      const poolIds = (isPkl ? ALL_PKL_PLAYERS : ALL_PLAYERS).map(p => p.id);
+      const miniAuctionState = isMini
+        ? createInitialMiniAuctionStateForRoom(body.mini_auction_config)
+        : null;
+      const retainedSet = new Set(miniAuctionState?.retainedPlayerIds || []);
+      const poolIds = (
+        isPkl
+          ? ALL_PKL_PLAYERS
+          : isMini
+            ? IPL_2027_MINI_PLAYERS.filter(p => !retainedSet.has(p.id))
+            : ALL_PLAYERS
+      ).map(p => p.id);
       const roomSettings = {
         ...baseSettings,
         selected_player_ids: poolIds,
         sport_type: isPkl ? 'PKL' : 'IPL',
+        auction_format: auctionFormat,
+        ...(isMini && body.mini_auction_config ? { mini_auction_config: body.mini_auction_config } : {}),
       };
       await db.roomSnapshot.create({
         data: {
@@ -185,6 +212,7 @@ export async function POST(req: NextRequest) {
             completed_trades: [],
             playing_xi_submissions: [],
             commentary_events: [],
+            mini_auction_state: miniAuctionState,
             schema_version: 1,
             saved_at: Date.now(),
           },

@@ -1,0 +1,466 @@
+﻿auction_id,player_name,competition,season,team,source_type,confidence,matches,innings,not_outs,dismissals,runs,balls_faced,high_score,average,strike_rate,fifties,hundreds,fours,sixes,ducks,flags
+A001,Bevon Jacobs,T20 Internationals,2026,New Zealand,cricsheet,VERIFIED,12,11,3,8,255,168,62*,31.88,151.79,2,0,17,12,0,
+A001,Bevon Jacobs,Pakistan Super League,2026,Quetta Gladiators,cricsheet,VERIFIED,6,6,2,4,102,75,49*,25.5,136.0,0,0,5,8,1,
+A001,Bevon Jacobs,Super Smash,2025/26,Auckland,cricsheet,VERIFIED,7,6,2,4,361,219,88*,90.25,164.84,5,0,25,23,0,
+A002,Daryl Mitchell,T20 Internationals,2026,New Zealand,cricsheet,VERIFIED,17,14,2,12,356,218,89*,29.67,163.3,1,0,24,21,0,
+A002,Daryl Mitchell,Pakistan Super League,2026,Rawalpindiz,cricsheet,VERIFIED,9,9,2,7,255,204,65,36.43,125.0,2,0,17,9,1,
+A003,Jake Fraser-McGurk,T20 Internationals,2026,Australia,cricsheet,VERIFIED,4,4,0,4,50,29,27,12.5,172.41,0,0,2,5,1,
+A003,Jake Fraser-McGurk,Big Bash League,2025/26,Melbourne Renegades,cricsheet,VERIFIED,10,10,0,10,163,118,42,16.3,138.14,0,0,10,9,1,
+A004,Karun Nair,Syed Mushtaq Ali Trophy,2026/27,Karnataka,cricsheet,VERIFIED,6,6,2,4,194,133,61*,48.5,145.86,2,0,17,7,0,
+A004,Karun Nair,IPL 2026,2026,Delhi Capitals,cricsheet,VERIFIED,2,2,0,2,18,18,13,9.0,100.0,0,0,3,0,0,
+A004,Karun Nair,Maharaja Trophy KSCA T20 2026,2026,Mangaluru Dragons,state_league,VERIFIED,12,10,0,10,337,213,65,33.7,158.22,3,,33,16,,dismissals_derived_from_rounded_average
+A005,Pathum Nissanka,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,18,18,1,17,439,308,100*,25.82,142.53,1,1,43,19,2,
+A005,Pathum Nissanka,IPL 2026,2026,Delhi Capitals,cricsheet,VERIFIED,10,10,0,10,278,175,62,27.8,158.86,2,0,33,12,0,
+A005,Pathum Nissanka,ILT20 (2025/26),2025/26,Gulf Giants,cricsheet,VERIFIED,6,6,0,6,243,130,81,40.5,186.92,3,0,20,15,0,
+A006,Shimron Hetmyer,ILT20 (2026/27),2026/27,Desert Vipers,cricsheet,VERIFIED,8,8,1,7,146,109,45,20.86,133.94,0,0,3,11,0,
+A006,Shimron Hetmyer,T20 Internationals,2026,West Indies,cricsheet,VERIFIED,18,17,2,15,585,324,85,39.0,180.56,3,0,49,40,1,
+A006,Shimron Hetmyer,Caribbean Premier League,2026,Guyana Amazon Warriors,cricsheet,VERIFIED,12,12,4,8,367,186,111*,45.88,197.31,0,2,19,29,1,
+A006,Shimron Hetmyer,Major League Cricket,calendar_2026,Seattle Orcas,cricsheet,VERIFIED,10,10,2,8,164,120,79*,20.5,136.67,1,0,9,10,1,
+A006,Shimron Hetmyer,IPL 2026,2026,Rajasthan Royals,cricsheet,VERIFIED,8,7,1,6,78,69,22,13.0,113.04,0,0,5,3,1,
+A006,Shimron Hetmyer,ILT20 (2025/26),2025/26,Desert Vipers,cricsheet,VERIFIED,7,6,0,6,111,69,48,18.5,160.87,0,0,9,6,0,
+A007,Sineth Jayawardena,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,4,4,0,4,63,58,38,15.75,108.62,0,0,9,2,1,
+A009,Deepak Hooda,Syed Mushtaq Ali Trophy,2026/27,Baroda,cricsheet,VERIFIED,9,7,1,6,46,39,17,7.67,117.95,0,0,5,1,2,
+A009,Deepak Hooda,Rajasthan Premier League 2026,2026,JKC,state_league,VERIFIED,5,5,,,174,105,,,165.71,,,11,9,,balls_faced_derived_from_rounded_strike_rate;sanitized_rank_column_from_not_outs
+A010,Dian Forrester,Major League Cricket,calendar_2026,Texas Super Kings,cricsheet,VERIFIED,4,4,1,3,52,36,24,17.33,144.44,0,0,5,3,0,
+A010,Dian Forrester,Vitality Blast,calendar_2026,Kent,cricsheet,VERIFIED,3,2,1,1,69,52,35*,69.0,132.69,0,0,7,3,0,
+A010,Dian Forrester,Pakistan Super League,2026,Rawalpindiz,cricsheet,VERIFIED,6,6,3,3,132,77,44*,44.0,171.43,0,0,7,11,0,
+A010,Dian Forrester,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,5,5,2,3,83,77,21*,27.67,107.79,0,0,4,4,0,
+A010,Dian Forrester,SA20,2025/26,Joburg Super Kings,cricsheet,VERIFIED,10,8,5,3,175,106,80*,58.33,165.09,1,0,14,8,0,
+A011,Duan Jansen,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,4,3,3,0,51,35,25*,,145.71,0,0,5,1,0,
+A011,Duan Jansen,Vitality Blast,calendar_2026,Gloucestershire,cricsheet,VERIFIED,7,6,2,4,34,21,15*,8.5,161.9,0,0,2,3,2,
+A011,Duan Jansen,SA20,2025/26,Joburg Super Kings,cricsheet,VERIFIED,5,2,1,1,33,28,18*,33.0,117.86,0,0,2,2,0,
+A012,Nathan Smith,T20 Internationals,2026,New Zealand,cricsheet,VERIFIED,6,2,2,0,8,7,6*,,114.29,0,0,1,0,0,
+A013,Rachin Ravindra,The Hundred,2026,Welsh Fire,cricsheet,VERIFIED,8,8,1,7,170,102,98,24.29,166.67,1,0,12,8,1,
+A013,Rachin Ravindra,Major League Cricket,calendar_2026,Washington Freedom,cricsheet,VERIFIED,6,6,0,6,129,73,60,21.5,176.71,1,0,12,6,0,
+A013,Rachin Ravindra,T20 Internationals,2026,New Zealand,cricsheet,VERIFIED,12,11,2,9,210,152,59*,23.33,138.16,1,0,16,11,0,
+A013,Rachin Ravindra,Super Smash,2025/26,Wellington,cricsheet,VERIFIED,3,3,0,3,46,35,26,15.33,131.43,0,0,6,1,0,
+A014,Shamar Springer,T20 Internationals,2026,West Indies,cricsheet,VERIFIED,6,3,1,2,45,24,35*,22.5,187.5,0,0,2,5,0,
+A014,Shamar Springer,Caribbean Premier League,2026,Antigua and Barbuda Falcons,cricsheet,VERIFIED,10,6,2,4,50,41,19*,12.5,121.95,0,0,5,1,0,
+A015,Wanindu Hasaranga,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,11,9,2,7,96,81,27,13.71,118.52,0,0,9,2,0,
+A015,Wanindu Hasaranga,Caribbean Premier League,2026,St Kitts and Nevis Patriots,cricsheet,VERIFIED,8,8,5,3,104,61,45,34.67,170.49,0,0,9,6,0,
+A015,Wanindu Hasaranga,Lanka Premier League,2026,Kandy Royals,cricsheet,VERIFIED,9,9,0,9,119,74,29,13.22,160.81,0,0,8,8,0,
+A016,Connor Esterhuizen,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,10,9,1,8,326,210,88,40.75,155.24,3,0,25,23,0,
+A016,Connor Esterhuizen,Major League Cricket,calendar_2026,San Francisco Unicorns,cricsheet,VERIFIED,2,2,0,2,24,21,20,12.0,114.29,0,0,3,0,0,
+A016,Connor Esterhuizen,SA20,2025/26,Pretoria Capitals,cricsheet,VERIFIED,11,11,0,11,166,157,52,15.09,105.73,1,0,19,5,3,
+A017,Kusal Mendis,ILT20 (2026/27),2026/27,Sharjah Warriorz,cricsheet,VERIFIED,1,1,0,1,4,6,4,4.0,66.67,0,0,0,0,0,
+A017,Kusal Mendis,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,17,17,2,15,505,378,87*,33.67,133.6,4,0,50,15,0,
+A017,Kusal Mendis,Lanka Premier League,2026,Colombo Kaps,cricsheet,VERIFIED,2,2,1,1,81,57,79,81.0,142.11,1,0,2,7,0,
+A017,Kusal Mendis,Pakistan Super League,2026,Peshawar Zalmi,cricsheet,VERIFIED,11,11,1,10,550,327,109,55.0,168.2,4,1,52,23,0,
+A017,Kusal Mendis,ILT20 (2025/26),2025/26,Sharjah Warriorz,cricsheet,VERIFIED,1,1,0,1,23,15,23,23.0,153.33,0,0,1,1,0,
+A018,Rahul Tripathi,Syed Mushtaq Ali Trophy,2026/27,Maharashtra,cricsheet,VERIFIED,2,2,1,1,39,31,35*,39.0,125.81,0,0,1,2,0,
+A019,Shai Hope,T20 Internationals,2026,West Indies,cricsheet,VERIFIED,17,16,4,12,601,394,102*,50.08,152.54,4,2,46,36,2,
+A019,Shai Hope,Caribbean Premier League,2026,Guyana Amazon Warriors,cricsheet,VERIFIED,12,12,5,7,332,293,56*,47.43,113.31,1,0,14,15,2,
+A019,Shai Hope,SA20,2025/26,Pretoria Capitals,cricsheet,VERIFIED,11,11,1,10,276,205,118*,27.6,134.63,0,1,22,14,0,
+A021,Anrich Nortje,IPL 2026,2026,Lucknow Super Giants,cricsheet,VERIFIED,1,1,0,1,0,1,0,0.0,0.0,0,0,0,0,1,
+A021,Anrich Nortje,SA20,2025/26,Sunrisers Eastern Cape,cricsheet,VERIFIED,11,2,1,1,8,5,4*,8.0,160.0,0,0,0,0,0,
+A022,Avesh Khan,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,cricsheet,VERIFIED,7,2,1,1,3,5,2*,3.0,60.0,0,0,0,0,0,
+A022,Avesh Khan,IPL 2026,2026,Lucknow Super Giants,cricsheet,VERIFIED,7,4,3,1,6,6,4*,6.0,100.0,0,0,1,0,0,
+A022,Avesh Khan,Madhya Pradesh T20 League 2026,2026,Chamble Ghariyals,state_league,VERIFIED,7,3,2,1,17,6,9,17.0,283.33,,,0,2,,dismissals_derived_from_rounded_average
+A023,Deepak Chahar,Syed Mushtaq Ali Trophy,2026/27,Rajasthan,cricsheet,VERIFIED,9,4,1,3,25,19,11*,8.33,131.58,0,0,2,1,0,
+A023,Deepak Chahar,IPL 2026,2026,Mumbai Indians,cricsheet,VERIFIED,8,4,2,2,25,19,10,12.5,131.58,0,0,3,1,0,
+A024,Jaydev Unadkat,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,cricsheet,VERIFIED,7,3,1,2,48,37,40,24.0,129.73,0,0,4,2,1,
+A024,Jaydev Unadkat,IPL 2026,2026,Sunrisers Hyderabad,cricsheet,VERIFIED,4,1,1,0,4,3,4*,,133.33,0,0,0,0,0,
+A025,Matheesha Pathirana,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,7,2,1,1,2,5,2*,2.0,40.0,0,0,0,0,1,
+A025,Matheesha Pathirana,ILT20 (2025/26),2025/26,Sharjah Warriorz,cricsheet,VERIFIED,3,1,1,0,1,1,1*,,100.0,0,0,0,0,0,
+A026,Trent Boult,The Hundred,2026,MI London,cricsheet,VERIFIED,8,1,1,0,1,2,1*,,50.0,0,0,0,0,0,
+A026,Trent Boult,Major League Cricket,calendar_2026,MI New York,cricsheet,VERIFIED,10,6,3,3,57,33,22*,19.0,172.73,0,0,7,3,1,
+A026,Trent Boult,IPL 2026,2026,Mumbai Indians,cricsheet,VERIFIED,5,2,1,1,8,4,7*,8.0,200.0,0,0,0,1,0,
+A026,Trent Boult,SA20,2025/26,MI Cape Town,cricsheet,VERIFIED,10,3,2,1,1,4,1*,1.0,25.0,0,0,0,0,1,
+A027,Tushar Deshpande,Syed Mushtaq Ali Trophy,2026/27,Mumbai,cricsheet,VERIFIED,9,5,1,4,20,13,16,5.0,153.85,0,0,1,2,1,
+A027,Tushar Deshpande,IPL 2026,2026,Rajasthan Royals,cricsheet,VERIFIED,7,2,0,2,26,14,25,13.0,185.71,0,0,0,3,0,
+A027,Tushar Deshpande,Mumbai T20 League 2026,2026,MSC Maratha Royals,state_league,HIGH,7,7,3,4,126,67,55,31.5,188.06,1,,2,13,,dismissals_derived_from_rounded_average
+A028,Allah Mohammad Ghazanfar,Caribbean Premier League,2026,Barbados Tridents,cricsheet,VERIFIED,4,1,1,0,3,3,3*,,100.0,0,0,0,0,0,
+A028,Allah Mohammad Ghazanfar,IPL 2026,2026,Mumbai Indians,cricsheet,VERIFIED,11,1,1,0,2,3,2*,,66.67,0,0,0,0,0,
+A028,Allah Mohammad Ghazanfar,ILT20 (2025/26),2025/26,MI Emirates,cricsheet,VERIFIED,13,5,1,4,7,10,6*,1.75,70.0,0,0,1,0,3,
+A029,Arab Gul,ILT20 (2025/26),2025/26,MI Emirates,cricsheet,VERIFIED,7,1,1,0,5,2,5*,,250.0,0,0,1,0,0,
+A030,Maheesh Theekshana,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,17,11,4,7,56,64,32*,8.0,87.5,0,0,6,0,1,
+A030,Maheesh Theekshana,Caribbean Premier League,2026,St Lucia Kings,cricsheet,VERIFIED,10,3,2,1,12,15,6*,12.0,80.0,0,0,1,0,0,
+A030,Maheesh Theekshana,Lanka Premier League,2026,Dambulla Sixers,cricsheet,VERIFIED,7,5,3,2,45,38,16*,22.5,118.42,0,0,5,2,0,
+A030,Maheesh Theekshana,Pakistan Super League,2026,Hyderabad Kingsmen,cricsheet,VERIFIED,3,2,1,1,2,4,2*,2.0,50.0,0,0,0,0,1,
+A031,Mujeeb Ur Rahman,ILT20 (2026/27),2026/27,Desert Vipers,cricsheet,VERIFIED,8,4,3,1,8,10,5*,8.0,80.0,0,0,1,0,0,
+A031,Mujeeb Ur Rahman,Caribbean Premier League,2026,Barbados Tridents,cricsheet,VERIFIED,7,3,1,2,12,14,5,6.0,85.71,0,0,1,0,0,
+A031,Mujeeb Ur Rahman,Lanka Premier League,2026,Colombo Kaps,cricsheet,VERIFIED,10,2,1,1,4,6,3,4.0,66.67,0,0,0,0,0,
+A031,Mujeeb Ur Rahman,SA20,2025/26,Paarl Royals,cricsheet,VERIFIED,7,1,0,1,0,1,0,0.0,0.0,0,0,0,0,1,
+A032,Himmat Singh,Syed Mushtaq Ali Trophy,2026/27,Delhi,cricsheet,VERIFIED,10,9,4,5,164,92,63*,32.8,178.26,1,0,8,14,0,
+A032,Himmat Singh,IPL 2026,2026,Lucknow Super Giants,cricsheet,VERIFIED,6,5,2,3,92,69,40*,30.67,133.33,0,0,5,5,0,
+A032,Himmat Singh,Delhi Premier League 2026,2026,New Delhi Tigers,state_league,VERIFIED,10,10,0,10,323,180,61,32.3,179.44,1,,20,26,,dismissals_derived_from_rounded_average
+A033,Mahipal Lomror,Syed Mushtaq Ali Trophy,2026/27,Rajasthan,cricsheet,VERIFIED,10,10,4,6,320,203,74,53.33,157.64,2,0,25,18,0,
+A033,Mahipal Lomror,Rajasthan Premier League 2026,2026,SSS,state_league,VERIFIED,5,5,,,225,142,,,158.45,,,13,18,,balls_faced_derived_from_rounded_strike_rate;sanitized_rank_column_from_not_outs
+A034,Nitish Rana,Syed Mushtaq Ali Trophy,2026/27,Delhi,cricsheet,VERIFIED,8,8,0,8,170,110,40,21.25,154.55,0,0,18,9,0,
+A034,Nitish Rana,IPL 2026,2026,Delhi Capitals,cricsheet,VERIFIED,9,9,0,9,225,149,91,25.0,151.01,2,0,27,10,1,
+A034,Nitish Rana,Delhi Premier League 2026,2026,West Delhi Lions,state_league,VERIFIED,7,7,0,7,220,125,60,31.43,176.0,2,,16,19,,dismissals_derived_from_rounded_average
+A035,Pukhraj Mann,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,cricsheet,VERIFIED,7,6,0,6,210,133,66,35.0,157.89,2,0,9,13,0,
+A036,Sahil Parakh,Syed Mushtaq Ali Trophy,2026/27,Maharashtra,cricsheet,VERIFIED,7,7,0,7,254,125,66,36.29,203.2,3,0,32,14,0,
+A036,Sahil Parakh,IPL 2026,2026,Delhi Capitals,cricsheet,VERIFIED,4,4,0,4,46,33,24,11.5,139.39,0,0,5,2,1,
+A037,Shahrukh Khan,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,cricsheet,VERIFIED,6,6,1,5,118,91,46*,23.6,129.67,0,0,12,4,0,
+A037,Shahrukh Khan,IPL 2026,2026,Gujarat Titans,cricsheet,VERIFIED,9,5,1,4,43,33,17,10.75,130.3,0,0,3,2,0,
+A037,Shahrukh Khan,Tamil Nadu Premier League 2026,2026,VIDA Kovai Kings,state_league,VERIFIED,6,6,0,6,118,86,29,19.67,137.21,,,9,5,,dismissals_derived_from_rounded_average
+A038,Uday Saharan,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,10,10,2,8,231,135,73,28.88,171.11,2,0,19,16,2,
+A038,Uday Saharan,Sher-E-Punjab T20 2026,2026,Bathinda Royals,state_league,VERIFIED,6,6,1,5,351,182,86,70.2,192.86,4,,28,27,,dismissals_derived_from_rounded_average
+A039,Yash Dhull,Syed Mushtaq Ali Trophy,2026/27,Delhi,cricsheet,VERIFIED,10,10,1,9,447,251,125,49.67,178.09,3,1,51,21,0,
+A039,Yash Dhull,Delhi Premier League 2026,2026,Central Delhi Kings,state_league,VERIFIED,9,9,1,8,410,191,100,51.25,214.66,3,1,35,32,,dismissals_derived_from_rounded_average
+A040,Khilan Patel,Syed Mushtaq Ali Trophy,2026/27,Gujarat,cricsheet,VERIFIED,4,4,0,4,124,49,84,31.0,253.06,1,0,9,11,1,
+A041,Krish Bhagat,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,7,2,0,2,53,45,38,26.5,117.78,0,0,4,2,0,
+A041,Krish Bhagat,IPL 2026,2026,Mumbai Indians,cricsheet,VERIFIED,3,2,1,1,10,21,7,10.0,47.62,0,0,0,0,0,
+A041,Krish Bhagat,Sher-E-Punjab T20 2026,2026,Ludhiana Lions,state_league,VERIFIED,8,7,3,4,117,85,35,29.25,137.65,,,8,5,,dismissals_derived_from_rounded_average
+A042,M Hemanth Reddy,Syed Mushtaq Ali Trophy,2026/27,Andhra,cricsheet,VERIFIED,11,11,0,11,296,174,68,26.91,170.11,3,0,25,22,1,
+A042,M Hemanth Reddy,Andhra Premier League 2026,2026,Bhimavaram Bulls,state_league,VERIFIED,10,10,1,9,338,191,59,37.56,176.96,3,,28,23,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A043,Manvanth Kumar,Syed Mushtaq Ali Trophy,2026/27,Karnataka,cricsheet,VERIFIED,7,6,1,5,91,64,42,18.2,142.19,0,0,4,6,0,
+A043,Manvanth Kumar,Maharaja Trophy KSCA T20 2026,2026,Hubli Tigers,state_league,VERIFIED,10,7,1,6,147,72,60,24.5,204.17,1,,9,13,,dismissals_derived_from_rounded_average
+A044,Nehal Wadhera,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,cricsheet,VERIFIED,7,7,2,5,82,58,35,16.4,141.38,0,0,3,6,0,
+A044,Nehal Wadhera,IPL 2026,2026,Punjab Kings,cricsheet,VERIFIED,8,6,0,6,65,57,25,10.83,114.04,0,0,4,4,1,
+A045,Prashant Veer,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,cricsheet,VERIFIED,7,7,2,5,75,68,27*,15.0,110.29,0,0,5,2,0,
+A045,Prashant Veer,IPL 2026,2026,Chennai Super Kings,cricsheet,VERIFIED,6,5,3,2,90,67,43,45.0,134.33,0,0,10,3,0,
+A045,Prashant Veer,UP T20 League 2026,2026,,state_league,VERIFIED,12,10,4,6,245,152,59,40.83,161.18,3,,19,18,,source_table_capped_at_80
+A046,Sukhdeep Singh Bajwa,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,10,6,3,3,48,25,20*,16.0,192.0,0,0,3,4,1,
+A046,Sukhdeep Singh Bajwa,Sher-E-Punjab T20 2026,2026,Jalandhar Warriors,state_league,VERIFIED,9,7,1,6,60,40,23,10.0,150.0,,,4,4,,dismissals_derived_from_rounded_average
+A047,Vikalp Tiwari,Syed Mushtaq Ali Trophy,2026/27,Chhattisgarh,cricsheet,VERIFIED,6,6,1,5,237,124,119*,47.4,191.13,1,1,35,5,1,
+A048,Abishek Porel,Syed Mushtaq Ali Trophy,2026/27,Bengal,cricsheet,VERIFIED,7,7,0,7,252,157,69,36.0,160.51,3,0,25,11,2,
+A048,Abishek Porel,IPL 2026,2026,Delhi Capitals,cricsheet,VERIFIED,4,4,0,4,108,88,51,27.0,122.73,1,0,15,1,0,
+A048,Abishek Porel,Bengal Pro T20 League 2026,2026,Kolkata Royal Tigers,state_league,VERIFIED,6,6,2,4,275,172,94,68.75,159.88,3,,25,14,,dismissals_derived_from_rounded_average
+A049,Bipin Saurabh,Syed Mushtaq Ali Trophy,2026/27,Bihar,cricsheet,VERIFIED,5,5,0,5,157,98,84,31.4,160.2,1,0,15,10,0,
+A050,Mohammed Azharuddeen,Syed Mushtaq Ali Trophy,2026/27,Keralam,cricsheet,VERIFIED,8,8,1,7,448,260,101,64.0,172.31,4,1,30,30,0,
+A050,Mohammed Azharuddeen,Kerala Cricket League 2026,2026,Alleppey Ripples,state_league,VERIFIED,11,11,4,7,596,308,112,85.14,193.51,3,3,31,48,,dismissals_derived_from_rounded_average
+A051,Ravi Singh,Syed Mushtaq Ali Trophy,2026/27,Railways,cricsheet,VERIFIED,7,7,1,6,308,158,112*,51.33,194.94,1,1,21,25,1,
+A051,Ravi Singh,IPL 2026,2026,Rajasthan Royals,cricsheet,VERIFIED,1,1,0,1,4,2,4,4.0,200.0,0,0,1,0,0,
+A052,SDNV Prasad,Syed Mushtaq Ali Trophy,2026/27,Andhra,cricsheet,VERIFIED,11,11,5,6,231,156,52*,38.5,148.08,2,0,19,13,1,
+A053,Siddharth Joon,Delhi Premier League 2026,2026,Central Delhi Kings,state_league,VERIFIED,13,13,1,12,327,160,83,27.25,204.38,2,,21,34,,dismissals_derived_from_rounded_average
+A054,Tejasvi Dahiya,Syed Mushtaq Ali Trophy,2026/27,Delhi,cricsheet,VERIFIED,10,10,1,9,342,169,95,38.0,202.37,2,0,18,30,0,
+A054,Tejasvi Dahiya,IPL 2026,2026,Kolkata Knight Riders,cricsheet,VERIFIED,2,2,0,2,12,15,11,6.0,80.0,0,0,2,0,0,
+A054,Tejasvi Dahiya,Delhi Premier League 2026,2026,South Delhi Superstarz,state_league,VERIFIED,11,9,1,8,291,161,69,36.38,180.75,3,,18,24,,dismissals_derived_from_rounded_average
+A055,Yash Dalal,Syed Mushtaq Ali Trophy,2026/27,Haryana,cricsheet,HIGH,7,7,1,6,308,220,75,51.33,140.0,3,0,23,15,0,
+A056,Abhilash Shetty,Syed Mushtaq Ali Trophy,2026/27,Karnataka,cricsheet,VERIFIED,5,4,1,3,2,7,1*,0.67,28.57,0,0,0,0,2,
+A056,Abhilash Shetty,Maharaja Trophy KSCA T20 2026,2026,Shivamogga Yodhas,state_league,VERIFIED,11,3,2,1,7,10,5,7.0,70.0,,,0,0,,dismissals_derived_from_rounded_average
+A057,Mohammed Izhar,Syed Mushtaq Ali Trophy,2026/27,Bihar,cricsheet,VERIFIED,2,1,1,0,1,2,1*,,50.0,0,0,0,0,0,
+A058,Money Grewal,Delhi Premier League 2026,2026,Central Delhi Kings,state_league,VERIFIED,13,6,1,5,97,45,42,19.4,215.56,,,11,6,,dismissals_derived_from_rounded_average
+A059,Naman Tiwari,UP T20 League 2026,2026,,state_league,VERIFIED,11,3,1,2,9,13,8,4.5,69.23,,,,1,,source_table_capped_at_80
+A060,Onkar Tarmale,Mumbai T20 League 2026,2026,Eagle Thane Strikers,state_league,VERIFIED,5,3,1,2,4,9,2,2.0,44.44,,,0,0,,dismissals_derived_from_rounded_average
+A061,Pratyush Kumar,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,cricsheet,VERIFIED,3,1,1,0,1,1,1*,,100.0,0,0,0,0,0,
+A062,Raj Limbani,Syed Mushtaq Ali Trophy,2026/27,Baroda,cricsheet,VERIFIED,11,1,0,1,17,16,17,17.0,106.25,0,0,0,1,0,
+A062,Raj Limbani,Baroda Premier League 2026,2026,Pruthvi Panthers,state_league,VERIFIED,1,1,0,1,11,6,11,11.0,183.33,,,1,1,,dismissals_derived_from_rounded_average
+A063,Satyanarayana Raju,Andhra Premier League 2026,2026,Bhimavaram Bulls,state_league,VERIFIED,10,4,1,3,5,7,3,1.67,71.43,,,0,0,,dismissals_derived_from_rounded_average
+A064,Badal Rawat,Syed Mushtaq Ali Trophy,2026/27,Puducherry,cricsheet,VERIFIED,7,5,5,0,2,4,1*,,50.0,0,0,0,0,0,
+A065,Bailapudi Yeswanth,Syed Mushtaq Ali Trophy,2026/27,Andhra,cricsheet,VERIFIED,11,2,0,2,1,3,1,0.5,33.33,0,0,0,0,1,
+A065,Bailapudi Yeswanth,Andhra Premier League 2026,2026,Bhimavaram Bulls,state_league,VERIFIED,10,3,,,16,14,10,,114.29,,,3,0,,source_table_capped_at_80
+A066,Gurdeep Singh Sodhi,Vidarbha Pro T20 League 2026,2026,India Warriors,state_league,VERIFIED,6,0,0,0,0,0,,,,,,0,0,,
+A067,Kartik Chadha,Sher-E-Punjab T20 2026,2026,Ludhiana Lions,state_league,VERIFIED,10,1,0,1,5,4,5,5.0,125.0,,,1,0,,dismissals_derived_from_rounded_average
+A068,Kumar Kartikeya,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,cricsheet,VERIFIED,7,3,0,3,5,12,4,1.67,41.67,0,0,0,0,1,
+A068,Kumar Kartikeya,Madhya Pradesh T20 League 2026,2026,Royal Nimar Eagles,state_league,VERIFIED,10,1,,,2,3,2,,66.67,,,0,0,,
+A069,Mayank Markande,Sher-E-Punjab T20 2026,2026,Amritsar Soormas,state_league,VERIFIED,10,4,0,4,7,15,3,1.75,46.67,,,0,0,,dismissals_derived_from_rounded_average
+A070,Satvik Deswal,Pondicherry Premier League 2026,2026,Ossudu Accord Warriors,state_league,VERIFIED,9,3,2,1,4,10,4,4.0,40.0,,,1,0,,dismissals_derived_from_rounded_average
+A071,Shivam Shukla,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,cricsheet,VERIFIED,7,4,2,2,15,19,10*,7.5,78.95,0,0,2,0,1,
+A071,Shivam Shukla,Madhya Pradesh T20 League 2026,2026,Indore Pink Panthers,state_league,VERIFIED,9,8,1,7,104,72,36,14.86,144.44,,,11,7,,dismissals_derived_from_rounded_average
+A072,Dan Lawrence,The Hundred,2026,Sunrisers Leeds,cricsheet,HIGH,9,8,4,4,134,81,51*,33.5,165.43,1,0,13,5,0,
+A072,Dan Lawrence,Vitality Blast,calendar_2026,Surrey,cricsheet,HIGH,13,11,4,7,240,162,94*,34.29,148.15,1,0,15,11,0,
+A072,Dan Lawrence,SA20,2025/26,Paarl Royals,cricsheet,HIGH,8,7,0,7,198,144,63,28.29,137.5,1,0,9,12,0,
+A072,Dan Lawrence,ILT20 (2025/26),2025/26,Desert Vipers,cricsheet,HIGH,12,10,4,6,237,179,56,39.5,132.4,1,0,14,7,0,
+A073,James Coles,T20 Internationals,2026,England,cricsheet,VERIFIED,4,2,0,2,49,46,33,24.5,106.52,0,0,2,2,0,
+A073,James Coles,The Hundred,2026,London Spirit,cricsheet,VERIFIED,8,7,2,5,73,63,30*,14.6,115.87,0,0,9,1,1,
+A073,James Coles,Vitality Blast,calendar_2026,Sussex,cricsheet,VERIFIED,6,6,1,5,157,122,50,31.4,128.69,1,0,10,3,0,
+A073,James Coles,SA20,2025/26,Sunrisers Eastern Cape,cricsheet,VERIFIED,6,5,1,4,152,89,61,38.0,170.79,1,0,16,6,0,
+A074,Keemo Paul,T20 Internationals,2026,West Indies,cricsheet,VERIFIED,3,1,0,1,10,6,10,10.0,166.67,0,0,0,1,0,
+A074,Keemo Paul,Caribbean Premier League,2026,Jamaica Kingsmen,cricsheet,VERIFIED,13,9,1,8,144,113,65,18.0,127.43,1,0,12,6,1,
+A075,Michael Bracewell,T20 Internationals,2026,New Zealand,cricsheet,VERIFIED,5,3,2,1,82,33,65,82.0,248.48,1,0,5,7,0,
+A075,Michael Bracewell,The Hundred,2026,Manchester Super Giants,cricsheet,VERIFIED,4,3,1,2,5,10,4*,2.5,50.0,0,0,0,0,1,
+A075,Michael Bracewell,Pakistan Super League,2026,Peshawar Zalmi,cricsheet,VERIFIED,11,8,1,7,190,110,83,27.14,172.73,1,0,16,13,0,
+A076,Nikhil Chaudhary,T20 Internationals,2026,Australia,cricsheet,VERIFIED,8,7,0,7,171,129,66,24.43,132.56,1,0,14,4,0,
+A076,Nikhil Chaudhary,Caribbean Premier League,2026,St Kitts and Nevis Patriots,cricsheet,VERIFIED,2,2,0,2,33,28,18,16.5,117.86,0,0,3,1,0,
+A076,Nikhil Chaudhary,The Hundred,2026,Southern Brave,cricsheet,VERIFIED,7,7,1,6,91,76,19,15.17,119.74,0,0,12,0,0,
+A076,Nikhil Chaudhary,Major League Cricket,calendar_2026,Washington Freedom,cricsheet,VERIFIED,10,10,4,6,164,130,32,27.33,126.15,0,0,11,7,0,
+A076,Nikhil Chaudhary,Big Bash League,2025/26,Hobart Hurricanes,cricsheet,VERIFIED,12,11,1,10,307,200,79,30.7,153.5,1,0,21,17,0,
+A077,Tom Curran,ILT20 (2026/27),2026/27,Desert Vipers,cricsheet,VERIFIED,8,7,1,6,66,44,18,11.0,150.0,0,0,6,3,1,
+A077,Tom Curran,The Hundred,2026,MI London,cricsheet,VERIFIED,8,7,4,3,53,39,17*,17.67,135.9,0,0,4,1,0,
+A077,Tom Curran,Vitality Blast,calendar_2026,Surrey,cricsheet,VERIFIED,13,8,1,7,104,63,49*,14.86,165.08,0,0,10,6,1,
+A077,Tom Curran,Pakistan Super League,2026,Quetta Gladiators,cricsheet,VERIFIED,5,5,1,4,76,54,31,19.0,140.74,0,0,5,4,1,
+A077,Tom Curran,Big Bash League,2025/26,Melbourne Stars,cricsheet,VERIFIED,10,5,2,3,60,32,38,20.0,187.5,0,0,7,3,0,
+A078,Wiaan Mulder,Major League Cricket,calendar_2026,Texas Super Kings,cricsheet,VERIFIED,8,8,4,4,160,110,43*,40.0,145.45,0,0,7,11,0,
+A078,Wiaan Mulder,Vitality Blast,calendar_2026,Essex,cricsheet,VERIFIED,6,5,1,4,67,50,29,16.75,134.0,0,0,5,4,0,
+A078,Wiaan Mulder,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,4,4,0,4,47,55,31,11.75,85.45,0,0,3,3,2,
+A078,Wiaan Mulder,SA20,2025/26,Joburg Super Kings,cricsheet,VERIFIED,10,10,0,10,137,117,43,13.7,117.09,0,0,10,6,1,
+A079,Will Sutherland,Big Bash League,2025/26,Melbourne Renegades,cricsheet,HIGH,10,10,2,8,120,100,38,15.0,120.0,0,0,8,6,0,
+A080,Kuldeep Sen,Madhya Pradesh T20 League 2026,2026,Bundelkhand Bulls,state_league,VERIFIED,5,3,2,1,14,11,7,14.0,127.27,,,1,1,,dismissals_derived_from_rounded_average
+A081,Mahli Beardman,Big Bash League,2025/26,Perth Scorchers,cricsheet,VERIFIED,11,1,1,0,0,0,0*,,,0,0,0,0,0,
+A082,Riley Meredith,T20 Internationals,2026,Australia,cricsheet,VERIFIED,5,2,2,0,1,4,1*,,25.0,0,0,0,0,0,
+A082,Riley Meredith,Vitality Blast,calendar_2026,Somerset,cricsheet,VERIFIED,8,3,2,1,11,16,6*,11.0,68.75,0,0,1,0,0,
+A082,Riley Meredith,Pakistan Super League,2026,Hyderabad Kingsmen,cricsheet,VERIFIED,3,2,2,0,22,34,19*,,64.71,0,0,1,0,0,
+A082,Riley Meredith,Big Bash League,2025/26,Hobart Hurricanes,cricsheet,VERIFIED,12,3,1,2,4,5,3*,2.0,80.0,0,0,0,0,1,
+A083,Shamar Joseph,T20 Internationals,2026,West Indies,cricsheet,VERIFIED,16,2,2,0,11,5,11*,,220.0,0,0,1,1,0,
+A083,Shamar Joseph,Caribbean Premier League,2026,Guyana Amazon Warriors,cricsheet,VERIFIED,11,2,0,2,12,21,7,6.0,57.14,0,0,2,0,0,
+A084,Shivam Mavi,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,cricsheet,VERIFIED,2,1,1,0,19,8,19*,,237.5,0,0,4,0,0,
+A085,Sonny Baker,The Hundred,2026,Manchester Super Giants,cricsheet,VERIFIED,9,1,0,1,2,4,2,2.0,50.0,0,0,0,0,0,
+A085,Sonny Baker,Vitality Blast,calendar_2026,Hampshire,cricsheet,VERIFIED,8,2,1,1,3,4,3*,3.0,75.0,0,0,0,0,1,
+A086,Spencer Johnson,T20 Internationals,2026,Australia,cricsheet,VERIFIED,5,1,0,1,0,2,0,0.0,0.0,0,0,0,0,1,
+A086,Spencer Johnson,IPL 2026,2026,Chennai Super Kings,cricsheet,VERIFIED,3,1,0,1,0,1,0,0.0,0.0,0,0,0,0,1,
+A088,Aaryavir Sehwag,Delhi Premier League 2026,2026,West Delhi Lions,state_league,VERIFIED,2,2,0,2,24,21,22,12.0,114.29,,,4,0,,dismissals_derived_from_rounded_average
+A089,Abhinav Manohar,Syed Mushtaq Ali Trophy,2026/27,Karnataka,cricsheet,VERIFIED,3,3,0,3,28,34,19,9.33,82.35,0,0,3,0,0,
+A089,Abhinav Manohar,Maharaja Trophy KSCA T20 2026,2026,Hubli Tigers,state_league,VERIFIED,10,8,1,7,189,122,46,27.0,154.92,,,13,13,,dismissals_derived_from_rounded_average
+A090,Ashwin Hebbar,Syed Mushtaq Ali Trophy,2026/27,Andhra,cricsheet,VERIFIED,11,9,2,7,305,173,66,43.57,176.3,2,0,23,14,1,
+A090,Ashwin Hebbar,Andhra Premier League 2026,2026,Vijayawada Sunshiners,state_league,VERIFIED,9,9,0,9,560,266,130,62.22,210.53,3,2,55,35,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A091,Atharva Taide,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,cricsheet,VERIFIED,8,8,1,7,493,326,88,70.43,151.23,6,0,54,12,0,
+A091,Atharva Taide,Vidarbha Pro T20 League 2026,2026,Bharat Rangers,state_league,VERIFIED,9,9,1,8,276,174,62,34.5,158.62,3,,38,8,,dismissals_derived_from_rounded_average
+A092,Balasubramaniam Sachin,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,cricsheet,VERIFIED,7,7,0,7,282,197,82,40.29,143.15,2,0,27,13,0,
+A092,Balasubramaniam Sachin,Tamil Nadu Premier League 2026,2026,VIDA Kovai Kings,state_league,VERIFIED,6,6,0,6,347,202,84,57.83,171.78,3,,36,16,,dismissals_derived_from_rounded_average
+A093,Kodimela Himateja,Syed Mushtaq Ali Trophy,2026/27,Hyderabad (India),cricsheet,VERIFIED,6,6,1,5,315,198,81*,63.0,159.09,3,0,30,14,0,
+A093,Kodimela Himateja,TG20 League 2026,2026,,state_league,VERIFIED,8,8,3,5,462,256,,92.4,180.47,,,36,31,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average
+A094,Shikhar Mohan,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,cricsheet,VERIFIED,7,7,0,7,184,120,100,26.29,153.33,0,1,25,5,2,
+A094,Shikhar Mohan,Jharkhand T20 League 2026,2026,RT,state_league,VERIFIED,9,9,1,8,322,191,90,40.25,168.59,3,0,39,15,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average;sanitized_rank_column_from_not_outs
+A095,Vihaan Malhotra,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,7,7,1,6,242,157,86,40.33,154.14,2,0,34,6,0,
+A095,Vihaan Malhotra,Sher-E-Punjab T20 2026,2026,Fazilka Falcons,state_league,VERIFIED,8,8,1,7,256,143,103,36.57,179.02,2,1,32,9,,dismissals_derived_from_rounded_average
+A096,Emanjot Singh Chahal,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,4,1,0,1,1,4,1,1.0,25.0,0,0,0,0,0,
+A096,Emanjot Singh Chahal,Sher-E-Punjab T20 2026,2026,Jalandhar Warriors,state_league,VERIFIED,9,6,1,5,38,21,24,7.6,180.95,,,4,2,,dismissals_derived_from_rounded_average
+A097,Karan Lal,Syed Mushtaq Ali Trophy,2026/27,Bengal,cricsheet,VERIFIED,7,7,1,6,219,121,82*,36.5,180.99,2,0,23,11,1,
+A097,Karan Lal,Bengal Pro T20 League 2026,2026,Servotech Siliguri Strikers,state_league,VERIFIED,8,8,0,8,396,261,145,49.5,151.72,1,1,19,29,,dismissals_derived_from_rounded_average
+A098,Mangesh Yadav,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,cricsheet,VERIFIED,1,1,0,1,1,5,1,1.0,20.0,0,0,0,0,0,
+A098,Mangesh Yadav,Madhya Pradesh T20 League 2026,2026,Gwalior Cheetahs,state_league,VERIFIED,6,4,1,3,56,29,33,18.67,193.1,,,7,2,,dismissals_derived_from_rounded_average
+A099,Md Kounain Quraishi,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,cricsheet,VERIFIED,7,5,0,5,80,54,52,16.0,148.15,1,0,10,4,0,
+A100,Nachiket Bhute,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,cricsheet,VERIFIED,8,6,2,4,75,48,45,18.75,156.25,0,0,7,4,0,
+A100,Nachiket Bhute,Vidarbha Pro T20 League 2026,2026,Bharat Rangers,state_league,VERIFIED,9,4,2,2,39,21,22,19.5,185.71,,,1,4,,dismissals_derived_from_rounded_average
+A101,Samant Jakhar,Syed Mushtaq Ali Trophy,2026/27,Haryana,cricsheet,HIGH,7,6,0,6,98,67,33,16.33,146.27,0,0,5,8,2,
+A102,Sanvir Singh,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,5,4,1,3,57,42,34*,19.0,135.71,0,0,4,2,0,
+A102,Sanvir Singh,Sher-E-Punjab T20 2026,2026,Fazilka Falcons,state_league,VERIFIED,8,8,3,5,377,205,74,75.4,183.9,4,,33,21,,dismissals_derived_from_rounded_average
+A103,Yudhvir Singh,Syed Mushtaq Ali Trophy,2026/27,Jammu & Kashmir,cricsheet,VERIFIED,4,4,1,3,44,19,36*,14.67,231.58,0,0,2,5,1,
+A104,Andries Gous,ILT20 (2026/27),2026/27,Desert Vipers,cricsheet,VERIFIED,8,8,0,8,165,143,36,20.62,115.38,0,0,11,8,0,
+A104,Andries Gous,Caribbean Premier League,2026,St Lucia Kings,cricsheet,VERIFIED,4,4,0,4,113,85,82,28.25,132.94,1,0,11,6,0,
+A104,Andries Gous,Major League Cricket,calendar_2026,Washington Freedom,cricsheet,VERIFIED,13,13,1,12,547,331,132,45.58,165.26,3,1,37,38,0,
+A104,Andries Gous,Pakistan Super League,2026,Islamabad United,cricsheet,VERIFIED,2,2,0,2,13,13,11,6.5,100.0,0,0,2,0,0,
+A104,Andries Gous,T20 Internationals,2026,United States of America,cricsheet,VERIFIED,2,2,0,2,19,22,13,9.5,86.36,0,0,2,1,0,
+A104,Andries Gous,ILT20 (2025/26),2025/26,Desert Vipers,cricsheet,VERIFIED,6,6,2,4,228,131,120*,57.0,174.05,1,1,22,12,0,
+A105,Aryan Juyal,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,cricsheet,VERIFIED,7,7,1,6,197,123,83,32.83,160.16,2,0,20,9,1,
+A105,Aryan Juyal,UP T20 League 2026,2026,,state_league,VERIFIED,8,8,0,8,109,93,43,13.62,117.2,,,6,6,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A106,Harvansh Pangalia,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,cricsheet,VERIFIED,7,7,1,6,193,127,80*,32.17,151.97,1,0,24,8,1,
+A107,Harvik Desai,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,cricsheet,VERIFIED,7,7,0,7,194,132,51,27.71,146.97,1,0,24,9,0,
+A108,Kunal Chandela,Syed Mushtaq Ali Trophy,2026/27,Uttarakhand,cricsheet,VERIFIED,6,6,2,4,138,97,72*,34.5,142.27,1,0,10,8,1,
+A108,Kunal Chandela,Uttarakhand Premier League 2026,2026,Dehradun Warriors,state_league,VERIFIED,7,7,0,7,235,138,90,33.57,170.29,2,,22,12,,dismissals_derived_from_rounded_average
+A109,Kunal Singh Rathore,Syed Mushtaq Ali Trophy,2026/27,Rajasthan,cricsheet,VERIFIED,10,10,3,7,203,120,116*,29.0,169.17,0,1,15,13,1,
+A110,Robin Minz,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,cricsheet,VERIFIED,2,2,0,2,9,12,8,4.5,75.0,0,0,1,0,0,
+A110,Robin Minz,IPL 2026,2026,Mumbai Indians,cricsheet,VERIFIED,2,2,1,1,6,4,5,6.0,150.0,0,0,1,0,0,
+A110,Robin Minz,Jharkhand T20 League 2026,2026,KSK,state_league,VERIFIED,9,8,1,7,202,127,62,28.86,159.06,1,0,15,14,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average;sanitized_rank_column_from_not_outs
+A111,Ruchit Ahir,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,cricsheet,VERIFIED,7,7,3,4,61,47,21*,15.25,129.79,0,0,5,2,2,
+A112,Chetan Sakariya,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,cricsheet,VERIFIED,7,2,1,1,23,27,22*,23.0,85.19,0,0,1,0,0,
+A113,Harsh Raj,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,cricsheet,VERIFIED,5,3,1,2,8,8,7,4.0,100.0,0,0,1,0,1,
+A114,Ishant Sharma,Syed Mushtaq Ali Trophy,2026/27,Delhi,cricsheet,VERIFIED,6,2,2,0,5,4,4*,,125.0,0,0,1,0,0,
+A115,M Nidheesh,Syed Mushtaq Ali Trophy,2026/27,Keralam,cricsheet,VERIFIED,10,3,0,3,29,23,20,9.67,126.09,0,0,2,2,0,
+A115,M Nidheesh,Kerala Cricket League 2026,2026,Aries Kollam Sailors,state_league,VERIFIED,5,0,0,0,0,0,,,,,,0,0,,
+A117,Safvan Patel,Syed Mushtaq Ali Trophy,2026/27,Baroda,cricsheet,VERIFIED,8,1,1,0,1,1,1*,,100.0,0,0,0,0,0,
+A117,Safvan Patel,Baroda Premier League 2026,2026,Alembic Warriors,state_league,VERIFIED,11,1,,,1,1,1,,100.0,,,0,0,,
+A118,Simarjeet Singh,Syed Mushtaq Ali Trophy,2026/27,Delhi,cricsheet,VERIFIED,5,1,0,1,0,5,0,0.0,0.0,0,0,0,0,1,
+A118,Simarjeet Singh,Delhi Premier League 2026,2026,East Delhi Riders,state_league,VERIFIED,9,5,3,2,37,45,18,18.5,82.22,,,5,0,,dismissals_derived_from_rounded_average
+A119,Vivek Shelar,Syed Mushtaq Ali Trophy,2026/27,Maharashtra,cricsheet,VERIFIED,5,1,0,1,0,1,0,0.0,0.0,0,0,0,0,1,
+A121,Jhathavedh Subramanyan,Tamil Nadu Premier League 2026,2026,VIDA Kovai Kings,state_league,VERIFIED,6,0,0,0,0,0,,,,,,0,0,,
+A122,Karthik B Nair,Syed Mushtaq Ali Trophy,2026/27,Keralam,cricsheet,VERIFIED,10,4,2,2,22,24,13,11.0,91.67,0,0,3,0,0,
+A122,Karthik B Nair,Kerala Cricket League 2026,2026,Kochi Blue Tigers,state_league,VERIFIED,10,7,2,5,90,68,41,18.0,132.35,,,4,6,,dismissals_derived_from_rounded_average
+A125,Rohan Bhutra,Tamil Nadu Premier League 2026,2026,Siechem Madurai Panthers,state_league,VERIFIED,4,1,0,1,36,22,36,36.0,163.64,,,0,4,,dismissals_derived_from_rounded_average
+A126,Vignesh Puthur,Kerala Cricket League 2026,2026,Calicut Globstars,state_league,VERIFIED,8,1,,,6,4,6,,150.0,,,1,0,,
+A128,Daniel Sams,Caribbean Premier League,2026,Barbados Tridents,cricsheet,VERIFIED,10,6,2,4,41,38,17,10.25,107.89,0,0,0,3,1,
+A128,Daniel Sams,Vitality Blast,calendar_2026,Somerset,cricsheet,VERIFIED,14,10,2,8,143,90,48*,17.88,158.89,0,0,12,8,2,
+A128,Daniel Sams,Pakistan Super League,2026,Lahore Qalandars,cricsheet,VERIFIED,5,4,3,1,85,44,35*,85.0,193.18,0,0,9,4,0,
+A128,Daniel Sams,Big Bash League,2025/26,Sydney Thunder,cricsheet,VERIFIED,10,10,3,7,89,56,23*,12.71,158.93,0,0,7,4,1,
+A129,David Wiese,ILT20 (2026/27),2026/27,Gulf Giants,cricsheet,VERIFIED,7,5,4,1,72,37,44*,72.0,194.59,0,0,2,7,0,
+A129,David Wiese,Lanka Premier League,2026,Jaffna Kings,cricsheet,VERIFIED,5,4,1,3,47,52,22,15.67,90.38,0,0,4,1,0,
+A129,David Wiese,SA20,2025/26,Durban's Super Giants,cricsheet,VERIFIED,6,4,1,3,33,24,15,11.0,137.5,0,0,3,1,0,
+A130,Matthew Forde,T20 Internationals,2026,West Indies,cricsheet,VERIFIED,13,7,3,4,55,42,16*,13.75,130.95,0,0,4,4,0,
+A130,Matthew Forde,Caribbean Premier League,2026,St Lucia Kings,cricsheet,VERIFIED,10,9,2,7,68,49,24*,9.71,138.78,0,0,4,6,2,
+A130,Matthew Forde,ILT20 (2025/26),2025/26,Gulf Giants,cricsheet,VERIFIED,3,2,0,2,7,6,7,3.5,116.67,0,0,1,0,1,
+A131,Mohammad Nabi,ILT20 (2026/27),2026/27,Sharjah Warriorz,cricsheet,VERIFIED,8,6,0,6,119,89,53,19.83,133.71,1,0,12,4,1,
+A131,Mohammad Nabi,Caribbean Premier League,2026,Guyana Amazon Warriors,cricsheet,VERIFIED,7,4,1,3,73,65,25*,24.33,112.31,0,0,6,1,0,
+A131,Mohammad Nabi,Bangladesh Premier League,2025/26,Noakhali Express,cricsheet,VERIFIED,5,5,1,4,95,83,42*,23.75,114.46,0,0,5,5,1,
+A131,Mohammad Nabi,ILT20 (2025/26),2025/26,Dubai Capitals,cricsheet,VERIFIED,10,7,3,4,157,124,38*,39.25,126.61,0,0,10,9,0,
+A132,Nqobani Mokoena,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,6,3,1,2,26,24,26*,13.0,108.33,0,0,1,3,2,
+A132,Nqobani Mokoena,SA20,2025/26,Paarl Royals,cricsheet,VERIFIED,10,2,0,2,4,6,4,2.0,66.67,0,0,0,0,1,
+A133,Roston Chase,T20 Internationals,2026,West Indies,cricsheet,VERIFIED,16,9,1,8,165,149,40,20.62,110.74,0,0,16,3,0,
+A133,Roston Chase,Caribbean Premier League,2026,St Lucia Kings,cricsheet,VERIFIED,10,9,1,8,120,103,34,15.0,116.5,0,0,13,3,0,
+A133,Roston Chase,SA20,2025/26,Pretoria Capitals,cricsheet,VERIFIED,6,5,1,4,52,40,24,13.0,130.0,0,0,2,4,1,
+A134,Adam Milne,ILT20 (2026/27),2026/27,Sharjah Warriorz,cricsheet,VERIFIED,7,2,1,1,11,17,9,11.0,64.71,0,0,0,0,0,
+A134,Adam Milne,T20 Internationals,2026,New Zealand,cricsheet,VERIFIED,4,1,1,0,1,1,1*,,100.0,0,0,0,0,0,
+A134,Adam Milne,The Hundred,2026,London Spirit,cricsheet,VERIFIED,8,3,3,0,5,4,4*,,125.0,0,0,0,0,0,
+A134,Adam Milne,Major League Cricket,calendar_2026,Texas Super Kings,cricsheet,VERIFIED,8,4,2,2,9,17,5,4.5,52.94,0,0,1,0,1,
+A134,Adam Milne,IPL 2026,2026,Rajasthan Royals,cricsheet,VERIFIED,1,1,1,0,2,2,2*,,100.0,0,0,0,0,0,
+A134,Adam Milne,SA20,2025/26,Sunrisers Eastern Cape,cricsheet,VERIFIED,8,2,0,2,6,7,6,3.0,85.71,0,0,1,0,1,
+A135,Blessing Muzarabani,T20 Internationals,2026,Zimbabwe,cricsheet,VERIFIED,16,5,2,3,15,20,8,5.0,75.0,0,0,1,1,2,
+A136,Dilshan Madushanka,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,7,2,0,2,0,7,0,0.0,0.0,0,0,0,0,2,
+A136,Dilshan Madushanka,Lanka Premier League,2026,Jaffna Kings,cricsheet,VERIFIED,9,1,1,0,4,11,4*,,36.36,0,0,1,0,0,
+A137,Fazalhaq Farooqi,ILT20 (2026/27),2026/27,MI Emirates,cricsheet,VERIFIED,8,1,1,0,0,1,0*,,0.0,0,0,0,0,0,
+A138,Gerald Coetzee,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,5,2,0,2,18,10,16,9.0,180.0,0,0,2,1,0,
+A138,Gerald Coetzee,SA20,2025/26,Durban's Super Giants,cricsheet,VERIFIED,3,3,1,2,15,9,13,7.5,166.67,0,0,1,1,1,
+A139,Ottneil Baartman,Major League Cricket,calendar_2026,Seattle Orcas,cricsheet,VERIFIED,9,4,2,2,2,6,1*,1.0,33.33,0,0,0,0,2,
+A139,Ottneil Baartman,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,4,1,1,0,0,6,0*,,0.0,0,0,0,0,0,
+A139,Ottneil Baartman,SA20,2025/26,Paarl Royals,cricsheet,VERIFIED,9,3,2,1,7,8,6*,7.0,87.5,0,0,1,0,1,
+A140,Umesh Yadav,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,7,1,0,1,0,2,0,0.0,0.0,0,0,0,0,1,
+A140,Umesh Yadav,Vidarbha Pro T20 League 2026,2026,Nagpur Heroz,state_league,VERIFIED,8,1,,,6,7,6,,85.71,,,0,0,,
+A142,Ajay Mandal,Syed Mushtaq Ali Trophy,2026/27,Chhattisgarh,cricsheet,VERIFIED,6,6,0,6,156,102,66,26.0,152.94,2,0,14,7,0,
+A143,Aman Mokhade,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,cricsheet,VERIFIED,2,2,0,2,69,46,68,34.5,150.0,1,0,7,2,0,
+A143,Aman Mokhade,Vidarbha Pro T20 League 2026,2026,Nagpur Heroz,state_league,VERIFIED,6,6,1,5,215,81,85,43.0,265.43,1,,16,20,,dismissals_derived_from_rounded_average
+A144,Ankit Kumar,Syed Mushtaq Ali Trophy,2026/27,Haryana,cricsheet,VERIFIED,7,7,0,7,317,189,116,45.29,167.72,1,1,30,18,0,
+A145,Anmolpreet Singh,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,9,9,2,7,240,156,78*,34.29,153.85,2,0,23,10,2,
+A145,Anmolpreet Singh,Sher-E-Punjab T20 2026,2026,Mohali Kings,state_league,VERIFIED,9,9,1,8,497,254,133,62.12,195.67,4,1,49,28,,dismissals_derived_from_rounded_average
+A146,Jay Jain,Mumbai T20 League 2026,2026,Bandra Blasters,state_league,VERIFIED,5,5,2,3,173,95,49,57.67,182.11,,,7,16,,dismissals_derived_from_rounded_average
+A147,Manan Vohra,Syed Mushtaq Ali Trophy,2026/27,Chandigarh,cricsheet,VERIFIED,7,7,0,7,130,115,59,18.57,113.04,1,0,13,5,0,
+A148,Paul Walter,ILT20 (2026/27),2026/27,Sharjah Warriorz,cricsheet,HIGH,8,8,0,8,361,242,75,45.12,149.17,3,0,35,20,0,
+A148,Paul Walter,The Hundred,2026,Manchester Super Giants,cricsheet,HIGH,5,5,1,4,247,138,80,61.75,178.99,2,0,18,18,0,
+A148,Paul Walter,Vitality Blast,calendar_2026,Essex,cricsheet,HIGH,13,13,2,11,382,242,78,34.73,157.85,3,0,59,9,0,
+A149,Rahul Kumar,Sher-E-Punjab T20 2026,2026,Amritsar Soormas,state_league,VERIFIED,10,10,3,7,273,182,57,39.0,150.0,2,,20,14,,dismissals_derived_from_rounded_average
+A150,Arjun Rajput,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,1,1,0,1,0,2,0,0.0,0.0,0,0,0,0,1,
+A150,Arjun Rajput,Sher-E-Punjab T20 2026,2026,Ludhiana Lions,state_league,VERIFIED,7,7,2,5,288,180,82,57.6,160.0,2,,24,13,,dismissals_derived_from_rounded_average
+A151,Ayush Vartak,Mumbai T20 League 2026,2026,North Mumbai Panthers,state_league,VERIFIED,6,6,1,5,154,93,83,30.8,165.59,1,,8,11,,dismissals_derived_from_rounded_average
+A152,Deepesh Devendran,Tamil Nadu Premier League 2026,2026,Siechem Madurai Panthers,state_league,VERIFIED,6,4,1,3,3,7,2,1.0,42.86,,,0,0,,dismissals_derived_from_rounded_average
+A153,Kartik Yadav,UP T20 League 2026,2026,,state_league,VERIFIED,11,7,2,5,59,56,17,11.8,105.36,,,2,2,,source_table_capped_at_80
+A154,Mohit Ulva,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,cricsheet,VERIFIED,2,2,0,2,30,19,22,15.0,157.89,0,0,3,2,0,
+A155,R S Ambrish,Tamil Nadu Premier League 2026,2026,VIDA Kovai Kings,state_league,VERIFIED,6,6,2,4,40,35,18,10.0,114.29,,,4,1,,dismissals_derived_from_rounded_average
+A156,Tripuresh Singh,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,cricsheet,VERIFIED,6,4,0,4,24,19,21,6.0,126.32,0,0,2,1,2,
+A156,Tripuresh Singh,Madhya Pradesh T20 League 2026,2026,Chamble Ghariyals,state_league,VERIFIED,10,10,3,7,210,115,50,30.0,182.61,1,,15,16,,dismissals_derived_from_rounded_average
+A157,Varun Bisht,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,cricsheet,VERIFIED,8,6,2,4,81,50,27,20.25,162.0,0,0,4,5,0,
+A157,Varun Bisht,Vidarbha Pro T20 League 2026,2026,Bharat Rangers,state_league,VERIFIED,9,7,4,3,258,107,56,86.0,241.12,2,,11,29,,dismissals_derived_from_rounded_average
+A158,Abhishek Pathak,Madhya Pradesh T20 League 2026,2026,Bundelkhand Bulls,state_league,VERIFIED,9,8,0,8,243,108,84,30.38,225.0,1,,15,27,,dismissals_derived_from_rounded_average
+A161,Athish SR,Tamil Nadu Premier League 2026,2026,Nellai Royal Kings,state_league,VERIFIED,6,6,0,6,158,111,50,26.33,142.34,1,,9,11,,dismissals_derived_from_rounded_average
+A162,Dinesh Bana,Syed Mushtaq Ali Trophy,2026/27,Haryana,cricsheet,VERIFIED,5,5,1,4,57,30,42,14.25,190.0,0,0,2,6,1,
+A163,Hardik Tamore,Syed Mushtaq Ali Trophy,2026/27,Mumbai,cricsheet,VERIFIED,7,7,0,7,183,120,42,26.14,152.5,0,0,22,4,0,
+A163,Hardik Tamore,Mumbai T20 League 2026,2026,North Mumbai Panthers,state_league,VERIFIED,6,6,0,6,207,130,83,34.5,159.23,2,,26,7,,dismissals_derived_from_rounded_average
+A164,Rituraj Sharma,UP T20 League 2026,2026,,state_league,VERIFIED,12,11,2,9,144,104,44,16.0,138.46,,,15,8,,source_table_capped_at_80
+A165,Tushar Raheja,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,cricsheet,VERIFIED,6,6,1,5,51,38,31,10.2,134.21,0,0,4,4,2,
+A165,Tushar Raheja,Tamil Nadu Premier League 2026,2026,IDream Tiruppur Tamizhans,state_league,VERIFIED,6,6,1,5,344,174,102,68.8,197.7,2,1,15,29,,dismissals_derived_from_rounded_average
+A166,Jakeem Pollard,Caribbean Premier League,2026,Barbados Tridents,cricsheet,HIGH,5,1,0,1,0,1,0,0.0,0.0,0,0,0,0,1,
+A167,KM Asif,Syed Mushtaq Ali Trophy,2026/27,Keralam,cricsheet,VERIFIED,10,1,1,0,0,0,0*,,,0,0,0,0,0,
+A167,KM Asif,Kerala Cricket League 2026,2026,Kochi Blue Tigers,state_league,VERIFIED,6,0,0,0,0,0,,,,,,0,0,,
+A168,Kuldip Yadav,Syed Mushtaq Ali Trophy,2026/27,Mizoram,cricsheet,VERIFIED,7,4,0,4,4,21,3,1.0,19.05,0,0,0,0,2,
+A169,Navpreet Singh,Sher-E-Punjab T20 2026,2026,Fazilka Falcons,state_league,VERIFIED,6,3,2,1,28,18,21,28.0,155.56,,,2,2,,dismissals_derived_from_rounded_average
+A170,Pranav Ragavendra,Tamil Nadu Premier League 2026,2026,IDream Tiruppur Tamizhans,state_league,VERIFIED,1,0,0,0,0,0,,,,,,0,0,,
+A171,Sahil Bhaskar,Syed Mushtaq Ali Trophy,2026/27,Punjab,cricsheet,VERIFIED,2,1,0,1,0,1,0,0.0,0.0,0,0,0,0,1,
+A171,Sahil Bhaskar,Sher-E-Punjab T20 2026,2026,Ludhiana Lions,state_league,VERIFIED,10,3,,,14,9,13,,155.56,,,1,1,,
+A172,Sayan Ghosh,Syed Mushtaq Ali Trophy,2026/27,Bengal,cricsheet,VERIFIED,7,1,1,0,1,3,1*,,33.33,0,0,0,0,0,
+A172,Sayan Ghosh,Bengal Pro T20 League 2026,2026,Kolkata Royal Tigers,state_league,VERIFIED,6,1,,,4,2,4,,200.0,,,1,0,,
+A173,Tom Balkin,Big Bash League,2025/26,Brisbane Heat,cricsheet,HIGH,5,3,2,1,10,16,9*,10.0,62.5,0,0,0,0,0,
+A175,Jassinder Singh,Sher-E-Punjab T20 2026,2026,Ludhiana Lions,state_league,VERIFIED,8,3,1,2,23,24,14,11.5,95.83,,,2,1,,dismissals_derived_from_rounded_average
+A177,Jishan Adil,Pondicherry Premier League 2026,2026,Villianur Mohit Kings,state_league,VERIFIED,3,0,0,0,0,0,,,,,,0,0,,
+A179,Mayur Patel,Madhya Pradesh T20 League 2026,2026,Chamble Ghariyals,state_league,VERIFIED,10,4,3,1,33,19,16,33.0,173.68,,,1,3,,dismissals_derived_from_rounded_average
+A181,Tejpreet Singh,Sher-E-Punjab T20 2026,2026,Mohali Kings,state_league,VERIFIED,9,2,1,1,1,3,1,1.0,33.33,,,0,0,,dismissals_derived_from_rounded_average
+A182,Chris Green,Caribbean Premier League,2026,Barbados Tridents,cricsheet,VERIFIED,11,8,4,4,143,102,57*,35.75,140.2,1,0,10,6,0,
+A182,Chris Green,Vitality Blast,calendar_2026,Lancashire,cricsheet,VERIFIED,3,3,1,2,76,54,35,38.0,140.74,0,0,7,1,0,
+A182,Chris Green,Pakistan Super League,2026,Islamabad United,cricsheet,VERIFIED,10,5,2,3,69,43,29,23.0,160.47,0,0,7,3,0,
+A182,Chris Green,SA20,2025/26,Sunrisers Eastern Cape,cricsheet,VERIFIED,4,1,0,1,1,2,1,1.0,50.0,0,0,0,0,0,
+A182,Chris Green,Big Bash League,2025/26,Sydney Thunder,cricsheet,VERIFIED,10,9,4,5,84,54,34*,16.8,155.56,0,0,7,4,1,
+A183,Dunith Wellalage,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,13,11,3,8,163,134,43,20.38,121.64,0,0,18,4,0,
+A183,Dunith Wellalage,Lanka Premier League,2026,Jaffna Kings,cricsheet,VERIFIED,10,8,3,5,162,126,56,32.4,128.57,1,0,12,7,0,
+A183,Dunith Wellalage,Pakistan Super League,2026,Lahore Qalandars,cricsheet,VERIFIED,1,1,0,1,20,24,20,20.0,83.33,0,0,3,0,0,
+A184,Eathan Bosch,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,4,3,2,1,11,9,7*,11.0,122.22,0,0,1,0,0,
+A184,Eathan Bosch,Vitality Blast,calendar_2026,Middlesex,cricsheet,VERIFIED,9,8,2,6,134,105,31,22.33,127.62,0,0,8,6,1,
+A184,Eathan Bosch,SA20,2025/26,Durban's Super Giants,cricsheet,VERIFIED,6,2,0,2,15,9,9,7.5,166.67,0,0,1,1,0,
+A185,Jason Smith,T20 Internationals,2026,South Africa,cricsheet,VERIFIED,9,8,3,5,87,68,26,17.4,127.94,0,0,11,2,0,
+A185,Jason Smith,SA20,2025/26,MI Cape Town,cricsheet,VERIFIED,10,9,0,9,99,67,41,11.0,147.76,0,0,6,7,0,
+A186,Zak Foulkes,T20 Internationals,2026,New Zealand,cricsheet,VERIFIED,5,5,2,3,40,24,15*,13.33,166.67,0,0,4,3,0,
+A187,Billy Stanlake,T20 Internationals,2026,Australia,cricsheet,VERIFIED,1,1,0,1,0,4,0,0.0,0.0,0,0,0,0,1,
+A187,Billy Stanlake,Big Bash League,2025/26,Hobart Hurricanes,cricsheet,VERIFIED,5,2,2,0,8,4,7*,,200.0,0,0,1,0,0,
+A188,Dushmantha Chameera,ILT20 (2026/27),2026/27,Dubai Capitals,cricsheet,VERIFIED,6,2,0,2,0,3,0,0.0,0.0,0,0,0,0,2,
+A188,Dushmantha Chameera,T20 Internationals,2026,Sri Lanka,cricsheet,VERIFIED,14,9,2,7,28,51,8,4.0,54.9,0,0,1,1,4,
+A188,Dushmantha Chameera,Lanka Premier League,2026,Dambulla Sixers,cricsheet,VERIFIED,8,3,2,1,22,28,18,22.0,78.57,0,0,4,0,0,
+A188,Dushmantha Chameera,IPL 2026,2026,Delhi Capitals,cricsheet,VERIFIED,1,1,1,0,0,3,0*,,0.0,0,0,0,0,0,
+A189,Kwena Maphaka,SA20,2025/26,Durban's Super Giants,cricsheet,VERIFIED,7,3,2,1,2,9,1*,2.0,22.22,0,0,0,0,1,
+A190,Lizaad Williams,Lanka Premier League,2026,Jaffna Kings,cricsheet,VERIFIED,8,1,1,0,0,2,0*,,0.0,0,0,0,0,0,
+A190,Lizaad Williams,SA20,2025/26,Pretoria Capitals,cricsheet,VERIFIED,9,4,2,2,4,5,4,2.0,80.0,0,0,1,0,1,
+A191,Matthew Fisher,Super Smash,2025/26,Northern Districts,cricsheet,VERIFIED,7,1,0,1,1,2,1,1.0,50.0,0,0,0,0,0,
+A192,Aarya Desai,Syed Mushtaq Ali Trophy,2026/27,Gujarat,cricsheet,VERIFIED,5,5,0,5,88,61,47,17.6,144.26,0,0,7,5,1,
+A193,Adarsh Singh,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,cricsheet,VERIFIED,4,4,0,4,52,45,29,13.0,115.56,0,0,7,1,1,
+A193,Adarsh Singh,UP T20 League 2026,2026,,state_league,VERIFIED,9,9,1,8,286,207,101,35.75,138.16,1,1,12,20,,source_table_capped_at_80
+A194,Danish Malewar,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,cricsheet,VERIFIED,8,8,1,7,167,108,67*,23.86,154.63,1,0,20,6,0,
+A194,Danish Malewar,IPL 2026,2026,Mumbai Indians,cricsheet,VERIFIED,2,2,0,2,2,5,2,1.0,40.0,0,0,0,0,1,
+A194,Danish Malewar,Vidarbha Pro T20 League 2026,2026,Bharat Rangers,state_league,VERIFIED,9,9,2,7,236,149,67,33.71,158.39,2,,23,13,,dismissals_derived_from_rounded_average
+A195,Parth Choudhary,Madhya Pradesh T20 League 2026,2026,Gwalior Cheetahs,state_league,HIGH,8,8,0,8,461,246,107,57.62,187.4,3,1,33,38,,dismissals_derived_from_rounded_average
+A196,Rohan Kunnummal,Syed Mushtaq Ali Trophy,2026/27,Keralam,cricsheet,VERIFIED,8,8,0,8,307,181,75,38.38,169.61,3,0,27,19,0,
+A196,Rohan Kunnummal,Kerala Cricket League 2026,2026,Calicut Globstars,state_league,VERIFIED,12,12,0,12,475,279,94,39.58,170.25,3,,36,32,,dismissals_derived_from_rounded_average
+A198,Salman Nizar,Syed Mushtaq Ali Trophy,2026/27,Keralam,cricsheet,VERIFIED,10,9,5,4,271,185,69,67.75,146.49,2,0,11,16,0,
+A198,Salman Nizar,Kerala Cricket League 2026,2026,Calicut Globstars,state_league,VERIFIED,12,10,5,5,306,194,51,61.2,157.73,3,,24,16,,dismissals_derived_from_rounded_average
+A199,Yajas Sharma,Delhi Premier League 2026,2026,Outer Delhi Warriors,state_league,VERIFIED,10,10,1,9,365,180,86,40.56,202.78,3,,37,24,,dismissals_derived_from_rounded_average
+A200,Aman Bhadoriya,Madhya Pradesh T20 League 2026,2026,Chamble Ghariyals,state_league,VERIFIED,10,9,4,5,162,76,60,32.4,213.16,1,,8,17,,dismissals_derived_from_rounded_average
+A201,Arjun Azad,Syed Mushtaq Ali Trophy,2026/27,Chandigarh,cricsheet,VERIFIED,7,7,0,7,174,111,47,24.86,156.76,0,0,14,10,1,
+A202,Aryaman Singh,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,cricsheet,VERIFIED,7,3,1,2,36,25,30*,18.0,144.0,0,0,2,2,1,
+A203,Maxwell Swaminathan,Syed Mushtaq Ali Trophy,2026/27,Mumbai,cricsheet,VERIFIED,7,4,1,3,32,21,28,10.67,152.38,0,0,5,0,2,
+A203,Maxwell Swaminathan,Mumbai T20 League 2026,2026,MSC Maratha Royals,state_league,VERIFIED,7,6,2,4,100,96,36,25.0,104.17,,,5,4,,dismissals_derived_from_rounded_average
+A204,Pugazhendi Akash,Syed Mushtaq Ali Trophy,2026/27,Puducherry,cricsheet,VERIFIED,7,7,1,6,146,68,42,24.33,214.71,0,0,17,9,0,
+A204,Pugazhendi Akash,Pondicherry Premier League 2026,2026,Villianur Mohit Kings,state_league,VERIFIED,12,12,1,11,361,211,85,32.82,171.09,2,,24,29,,dismissals_derived_from_rounded_average
+A205,Ritik Tada,Syed Mushtaq Ali Trophy,2026/27,Madhya Pradesh,cricsheet,VERIFIED,2,2,0,2,11,8,10,5.5,137.5,0,0,2,0,0,
+A205,Ritik Tada,Madhya Pradesh T20 League 2026,2026,Jabalpur Lions,state_league,VERIFIED,10,9,2,7,263,144,91,37.57,182.64,2,,24,18,,dismissals_derived_from_rounded_average
+A206,Sunny Sandhu,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,cricsheet,VERIFIED,4,4,0,4,55,28,44,13.75,196.43,0,0,1,6,0,
+A206,Sunny Sandhu,Tamil Nadu Premier League 2026,2026,Salem Spartans,state_league,VERIFIED,3,3,0,3,2,8,2,0.67,25.0,,,0,0,,dismissals_derived_from_rounded_average
+A207,Yash Kadam,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,cricsheet,VERIFIED,8,7,3,4,178,120,70*,44.5,148.33,1,0,7,12,0,
+A207,Yash Kadam,Vidarbha Pro T20 League 2026,2026,Pagariya Strikers,state_league,VERIFIED,10,8,2,6,276,153,73,46.0,180.39,2,,16,22,,dismissals_derived_from_rounded_average
+A208,Anshuman Hooda,Delhi Premier League 2026,2026,South Delhi Superstarz,state_league,VERIFIED,10,0,0,0,0,0,,,,,,0,0,,
+A209,Arbind Rai,Maharaja Trophy KSCA T20 2026,2026,Mysore Warriors,state_league,VERIFIED,9,0,0,0,0,0,,,,,,0,0,,
+A213,Rakshan Readdi,Syed Mushtaq Ali Trophy,2026/27,Hyderabad (India),cricsheet,VERIFIED,6,2,1,1,6,10,5,6.0,60.0,0,0,0,0,0,
+A214,Vidwath Kaverappa,Maharaja Trophy KSCA T20 2026,2026,Bengaluru Blasters,state_league,VERIFIED,11,1,,,0,2,0,,0.0,,,0,0,,
+A215,Vijay Kumar,UP T20 League 2026,2026,,state_league,VERIFIED,8,2,0,2,6,8,5,3.0,75.0,,,,,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A217,Jayden Seales,Caribbean Premier League,2026,Antigua and Barbuda Falcons,cricsheet,VERIFIED,10,2,1,1,3,8,3*,3.0,37.5,0,0,0,0,1,
+A218,Matthew Potts,The Hundred,2026,Sunrisers Leeds,cricsheet,VERIFIED,9,3,1,2,18,12,9,9.0,150.0,0,0,1,1,0,
+A218,Matthew Potts,Vitality Blast,calendar_2026,Durham,cricsheet,VERIFIED,11,6,3,3,43,34,19,14.33,126.47,0,0,4,1,0,
+A219,Reece Topley,Vitality Blast,calendar_2026,Surrey,cricsheet,VERIFIED,13,3,0,3,6,8,6,2.0,75.0,0,0,1,0,2,
+A219,Reece Topley,Big Bash League,2025/26,Sydney Thunder,cricsheet,VERIFIED,5,3,1,2,15,16,5*,7.5,93.75,0,0,1,0,0,
+A220,Richard Gleeson,Vitality Blast,calendar_2026,Warwickshire,cricsheet,VERIFIED,8,2,0,2,1,2,1,0.5,50.0,0,0,0,0,1,
+A220,Richard Gleeson,Pakistan Super League,2026,Islamabad United,cricsheet,VERIFIED,9,2,1,1,1,3,1*,1.0,33.33,0,0,0,0,1,
+A220,Richard Gleeson,SA20,2025/26,Joburg Super Kings,cricsheet,VERIFIED,5,1,0,1,1,4,1,1.0,25.0,0,0,0,0,0,
+A222,Anmol Sharma,Delhi Premier League 2026,2026,South Delhi Superstarz,state_league,VERIFIED,11,11,2,9,414,279,67,46.0,148.39,6,,47,14,,dismissals_derived_from_rounded_average
+A223,Matthew de Villiers,SA20,2025/26,Joburg Super Kings,cricsheet,HIGH,10,10,0,10,151,130,38,15.1,116.15,0,0,19,2,1,
+A225,Rahul Raj Namala,Syed Mushtaq Ali Trophy,2026/27,Uttarakhand,cricsheet,VERIFIED,1,1,0,1,1,7,1,1.0,14.29,0,0,0,0,0,
+A225,Rahul Raj Namala,Uttarakhand Premier League 2026,2026,Nainital Tigers,state_league,VERIFIED,6,6,0,6,57,75,19,9.5,76.0,,,6,2,,dismissals_derived_from_rounded_average
+A226,Atharva Ankolekar,Syed Mushtaq Ali Trophy,2026/27,Mumbai,cricsheet,VERIFIED,8,6,2,4,37,22,15*,9.25,168.18,0,0,5,1,0,
+A226,Atharva Ankolekar,Mumbai T20 League 2026,2026,Eagle Thane Strikers,state_league,VERIFIED,5,4,0,4,20,18,11,5.0,111.11,,,3,0,,dismissals_derived_from_rounded_average
+A228,Dev Lakra,Delhi Premier League 2026,2026,Purani Delhi-6,state_league,VERIFIED,11,11,0,11,323,201,82,29.36,160.7,4,,28,20,,dismissals_derived_from_rounded_average
+A229,Eden Apple Tom,Kerala Cricket League 2026,2026,Kochi Blue Tigers,state_league,VERIFIED,3,1,,,8,6,8,,133.33,,,1,0,,
+A230,Jordan Thompson,ILT20 (2026/27),2026/27,MI Emirates,cricsheet,HIGH,3,2,0,2,42,19,39,21.0,221.05,0,0,1,5,0,
+A230,Jordan Thompson,The Hundred,2026,Birmingham Phoenix,cricsheet,HIGH,3,2,2,0,48,32,25*,,150.0,0,0,2,4,0,
+A230,Jordan Thompson,Vitality Blast,calendar_2026,Birmingham Bears; Warwickshire,cricsheet,HIGH,12,7,1,6,78,58,37,13.0,134.48,0,0,4,4,0,
+A231,Madhav Singh Pathania,Sher-E-Punjab T20 2026,2026,Ludhiana Lions,state_league,VERIFIED,10,9,5,4,178,105,72,44.5,169.52,1,,14,11,,dismissals_derived_from_rounded_average
+A232,Sairaj Patil,Syed Mushtaq Ali Trophy,2026/27,Mumbai,cricsheet,VERIFIED,8,5,2,3,106,59,40,35.33,179.66,0,0,10,5,0,
+A232,Sairaj Patil,Mumbai T20 League 2026,2026,Eagle Thane Strikers,state_league,VERIFIED,5,5,1,4,177,113,69,44.25,156.64,1,,13,10,,dismissals_derived_from_rounded_average
+A233,Swapnil Singh,Tamil Nadu Premier League 2026,2026,Chepauk Super Gillies,state_league,VERIFIED,6,5,1,4,132,85,45,33.0,155.29,,,9,9,,dismissals_derived_from_rounded_average
+A234,Divansh Rawat,Delhi Premier League 2026,2026,South Delhi Superstarz,state_league,VERIFIED,10,2,,,1,4,1,,25.0,,,0,0,,
+A236,Jitender Rana,Syed Mushtaq Ali Trophy,2026/27,Himachal Pradesh,cricsheet,VERIFIED,4,1,1,0,1,1,1*,,100.0,0,0,0,0,0,
+A237,Lalit Yadav,Syed Mushtaq Ali Trophy,2026/27,Odisha,cricsheet,VERIFIED,5,3,1,2,33,22,28,16.5,150.0,0,0,5,1,1,
+A237,Lalit Yadav,Vidarbha Pro T20 League 2026,2026,Pagariya Strikers,state_league,HIGH,5,3,1,2,43,21,19,21.5,204.76,,,2,5,,dismissals_derived_from_rounded_average
+A239,Parush Mandal,Madhya Pradesh T20 League 2026,2026,Royal Nimar Eagles,state_league,VERIFIED,10,4,2,2,20,23,8,10.0,86.96,,,2,0,,dismissals_derived_from_rounded_average
+A240,Dheeraj Kumar,Andhra Premier League 2026,2026,Bhimavaram Bulls,state_league,HIGH,9,5,1,4,80,38,56,20.0,210.53,1,,2,9,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A242,Shubham Khajuria,Syed Mushtaq Ali Trophy,2026/27,Jammu & Kashmir,cricsheet,VERIFIED,7,7,0,7,197,128,63,28.14,153.91,2,0,16,12,0,
+A243,Sumeir Zaveri,Mumbai T20 League 2026,2026,Eagle Thane Strikers,state_league,VERIFIED,5,5,0,5,135,83,80,27.0,162.65,1,,17,6,,dismissals_derived_from_rounded_average
+A244,Yash Bhatia,Delhi Premier League 2026,2026,North Delhi Strikers,state_league,VERIFIED,9,9,3,6,357,225,90,59.5,158.67,4,,24,25,,dismissals_derived_from_rounded_average
+A245,Aman Khan,Syed Mushtaq Ali Trophy,2026/27,Puducherry,cricsheet,VERIFIED,7,7,1,6,217,150,69,36.17,144.67,3,0,20,10,1,
+A246,Atit Sheth,Syed Mushtaq Ali Trophy,2026/27,Baroda,cricsheet,VERIFIED,10,2,1,1,59,36,45,59.0,163.89,0,0,5,5,0,
+A246,Atit Sheth,Baroda Premier League 2026,2026,Ami Super Avengers,state_league,VERIFIED,3,2,0,2,47,45,24,23.5,104.44,,,3,1,,dismissals_derived_from_rounded_average
+A247,Chiragvir Dhindsa,Syed Mushtaq Ali Trophy,2026/27,Chandigarh,cricsheet,VERIFIED,7,6,1,5,41,35,27,8.2,117.14,0,0,2,3,2,
+A248,Hrithik Shokeen,Delhi Premier League 2026,2026,New Delhi Tigers,state_league,VERIFIED,10,9,1,8,76,59,35,9.5,128.81,,,9,2,,dismissals_derived_from_rounded_average
+A249,Mayank Rawat,Syed Mushtaq Ali Trophy,2026/27,Delhi,cricsheet,VERIFIED,2,2,1,1,14,14,14,14.0,100.0,0,0,2,0,0,
+A249,Mayank Rawat,IPL 2026,2026,Mumbai Indians,cricsheet,VERIFIED,1,1,1,0,0,0,0*,,,0,0,0,0,0,
+A249,Mayank Rawat,Delhi Premier League 2026,2026,East Delhi Riders,state_league,VERIFIED,9,8,1,7,144,105,40,20.57,137.14,,,8,9,,dismissals_derived_from_rounded_average
+A250,Praveen Dubey,Syed Mushtaq Ali Trophy,2026/27,Karnataka,cricsheet,VERIFIED,6,5,1,4,98,68,30*,24.5,144.12,0,0,12,4,0,
+A250,Praveen Dubey,Maharaja Trophy KSCA T20 2026,2026,Bengaluru Blasters,state_league,VERIFIED,12,9,5,4,350,184,69,87.5,190.22,3,,34,14,,dismissals_derived_from_rounded_average
+A251,Tanush Kotian,Mumbai T20 League 2026,2026,North Mumbai Panthers,state_league,VERIFIED,6,6,4,2,121,71,37,60.5,170.42,,,8,5,,dismissals_derived_from_rounded_average
+A252,Yuvraj Chaudhary,Syed Mushtaq Ali Trophy,2026/27,Uttarakhand,cricsheet,VERIFIED,5,5,0,5,145,101,59,29.0,143.56,1,0,10,8,0,
+A252,Yuvraj Chaudhary,Uttarakhand Premier League 2026,2026,Haridwar Elmas,state_league,VERIFIED,7,7,2,5,276,166,79,55.2,166.27,3,,19,18,,dismissals_derived_from_rounded_average
+A253,Ajay Yadav,Delhi Premier League 2026,2026,North Delhi Strikers,state_league,VERIFIED,9,2,,,1,2,1,,50.0,,,0,0,,
+A254,Gideon Peters,SA20,2025/26,Pretoria Capitals,cricsheet,HIGH,7,2,2,0,1,4,1*,,25.0,0,0,0,0,0,
+A255,Harsh Tanna,Mumbai T20 League 2026,2026,North Mumbai Panthers,state_league,VERIFIED,2,0,0,0,0,0,,,,,,0,0,,
+A256,Irfan Umair,Mumbai T20 League 2026,2026,MSC Maratha Royals,state_league,VERIFIED,7,3,1,2,5,9,3,2.5,55.56,,,0,0,,dismissals_derived_from_rounded_average
+A257,Sayed Irfan Aftab,Bengal Pro T20 League 2026,2026,Rashmi Medinipur Wizards,state_league,VERIFIED,4,0,0,0,0,0,,,,,,0,0,,
+A258,Sunil Kumar,Syed Mushtaq Ali Trophy,2026/27,Jammu & Kashmir,cricsheet,VERIFIED,7,3,3,0,6,12,5*,,50.0,0,0,1,0,0,
+A259,Divyansh Joshi,Syed Mushtaq Ali Trophy,2026/27,Uttar Pradesh,cricsheet,VERIFIED,6,6,0,6,116,82,65,19.33,141.46,1,0,12,7,0,
+A259,Divyansh Joshi,UP T20 League 2026,2026,,state_league,VERIFIED,12,11,1,10,234,161,105,23.4,145.34,,,21,15,,source_table_capped_at_80
+A260,Kartik Siddhu,UP T20 League 2026,2026,,state_league,VERIFIED,12,10,3,7,97,87,34,13.86,111.49,,,4,6,,source_table_capped_at_80
+A261,R Rajkumar,Syed Mushtaq Ali Trophy,2026/27,Tamil Nadu,cricsheet,VERIFIED,7,7,0,7,109,66,36,15.57,165.15,0,0,11,7,0,
+A261,R Rajkumar,Tamil Nadu Premier League 2026,2026,Trichy Grand Cholas,state_league,VERIFIED,6,6,1,5,113,69,45,22.6,163.77,,,5,12,,dismissals_derived_from_rounded_average
+A262,Rajandeep Singh,Syed Mushtaq Ali Trophy,2026/27,Jharkhand,cricsheet,VERIFIED,6,5,1,4,29,38,14,7.25,76.32,0,0,2,1,0,
+A262,Rajandeep Singh,Jharkhand T20 League 2026,2026,RT,state_league,VERIFIED,8,7,2,5,200,107,70,40.0,186.92,1,0,17,13,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average;sanitized_rank_column_from_not_outs
+A263,Sammar Gajjar,Syed Mushtaq Ali Trophy,2026/27,Saurashtra,cricsheet,VERIFIED,7,7,1,6,69,53,49,11.5,130.19,0,0,7,2,2,
+A264,Shubhang Hegde,Maharaja Trophy KSCA T20 2026,2026,Bengaluru Blasters,state_league,VERIFIED,12,9,4,5,271,199,65,54.2,136.18,1,,12,13,,dismissals_derived_from_rounded_average
+A266,Yash Dabas,Delhi Premier League 2026,2026,North Delhi Strikers,state_league,VERIFIED,8,7,1,6,200,102,78,33.33,196.08,1,,17,14,,dismissals_derived_from_rounded_average
+A267,Amshi de Silva,ILT20 (2026/27),2026/27,Abu Dhabi Knight Riders,cricsheet,VERIFIED,4,1,1,0,4,3,4*,,133.33,0,0,1,0,0,
+A267,Amshi de Silva,Major League Cricket,calendar_2026,Texas Super Kings,cricsheet,VERIFIED,10,6,1,5,19,12,9*,3.8,158.33,0,0,2,1,3,
+A268,Aryan Pandey,Madhya Pradesh T20 League 2026,2026,Ujjain Falcons,state_league,VERIFIED,9,8,2,6,191,112,56,31.83,170.54,1,,22,9,,dismissals_derived_from_rounded_average
+A269,Ashwanth Valthapa,Tamil Nadu Premier League 2026,2026,Chepauk Super Gillies,state_league,VERIFIED,6,3,1,2,64,30,31,32.0,213.33,,,3,6,,dismissals_derived_from_rounded_average
+A270,Harsh Tyagi,Delhi Premier League 2026,2026,Outer Delhi Warriors,state_league,VERIFIED,10,8,2,6,168,112,54,28.0,150.0,1,,10,11,,dismissals_derived_from_rounded_average
+A272,Mopada Ravikiran,Andhra Premier League 2026,2026,Bhimavaram Bulls,state_league,VERIFIED,10,8,2,6,189,129,46,31.5,146.51,,,13,12,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A273,Rohit Kumar,Bengal Pro T20 League 2026,2026,Shrachi Rarh Tigers,state_league,VERIFIED,8,5,2,3,68,26,30,22.67,261.54,,,7,5,,dismissals_derived_from_rounded_average
+A274,Yash Rathod,Syed Mushtaq Ali Trophy,2026/27,Vidarbha,cricsheet,VERIFIED,1,1,0,1,39,25,39,39.0,156.0,0,0,1,3,0,
+A274,Yash Rathod,Vidarbha Pro T20 League 2026,2026,Orange Tigers,state_league,VERIFIED,9,9,0,9,92,78,31,10.22,117.95,,,9,1,,dismissals_derived_from_rounded_average
+A275,Ankit Dabas,Delhi Premier League 2026,2026,South Delhi Superstarz,state_league,VERIFIED,10,7,3,4,133,75,62,33.25,177.33,1,,8,10,,dismissals_derived_from_rounded_average
+A276,Irfan ul-Haq,Pondicherry Premier League 2026,2026,Yanam Royals,state_league,VERIFIED,12,10,2,8,165,118,47,20.62,139.83,,,12,10,,dismissals_derived_from_rounded_average
+A277,Jitender Pal,Uttarakhand Premier League 2026,2026,Rishikesh River Kings,state_league,VERIFIED,3,1,,,6,4,6,,150.0,,,1,0,,
+A278,Jonty Sidhu,Delhi Premier League 2026,2026,Central Delhi Kings,state_league,VERIFIED,11,10,1,9,362,199,106,40.22,181.91,1,1,25,26,,dismissals_derived_from_rounded_average
+A279,Pavan Shankar,Pondicherry Premier League 2026,2026,Karaikal Kniights,state_league,VERIFIED,10,8,0,8,44,47,21,5.5,93.62,,,3,2,,dismissals_derived_from_rounded_average
+A280,Rohan Rana,Delhi Premier League 2026,2026,Purani Delhi-6,state_league,VERIFIED,2,2,0,2,10,9,10,5.0,111.11,,,1,1,,dismissals_derived_from_rounded_average
+A282,Sumit Sharma,Sher-E-Punjab T20 2026,2026,Bathinda Royals,state_league,VERIFIED,8,3,2,1,7,14,5,7.0,50.0,,,1,0,,dismissals_derived_from_rounded_average

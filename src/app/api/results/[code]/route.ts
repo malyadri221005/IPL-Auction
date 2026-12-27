@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { buildFullAuctionResults } from '@/shared/auction-results-engine';
+import { resolveRoomAuctionFormat } from '@/shared/ipl-2027-mini-backend';
+import { computeMiniAuctionEvaluation } from '@/shared/ipl-2027-mini-evaluation';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,10 +20,11 @@ function getRenderBackendUrl(): string {
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { code: string } }
+  { params }: { params: Promise<{ code: string }> }
 ) {
   try {
-    const code = (params.code || '').toUpperCase();
+    const { code: rawCode } = await params;
+    const code = (rawCode || '').toUpperCase();
     const backendUrl = getRenderBackendUrl();
 
     // Check Render backend first if remote
@@ -51,13 +54,16 @@ export async function GET(
 
     if (dbResult || snapshot?.state_data) {
       const stateData = (snapshot?.state_data as any) || {};
-      const sportType: 'IPL' | 'PKL' =
-        (room as any)?.sport_type === 'PKL' ||
-        code.startsWith('K') ||
-        stateData.sport === 'pkl' ||
-        stateData.config?.season?.includes('Season')
-          ? 'PKL'
-          : 'IPL';
+      const resolvedFormat = resolveRoomAuctionFormat({
+        roomSportType: (room as any)?.sport_type,
+        settingsSportType: stateData.settings?.sport_type,
+        settingsAuctionFormat: stateData.settings?.auction_format,
+        roomCode: code,
+        legacySport: stateData.sport,
+        legacySeason: stateData.config?.season,
+      });
+      const sportType: 'IPL' | 'PKL' = resolvedFormat === 'PKL' ? 'PKL' : 'IPL';
+      const isMini = resolvedFormat === 'IPL_2027_MINI';
 
       const completedAt = dbResult?.completed_at
         ? Number(dbResult.completed_at)
@@ -67,7 +73,7 @@ export async function GET(
       const rawAwards = (dbResult?.awards as any[]) || stateData.results?.awards || [];
       const allCompletedBids = stateData.all_completed_bids || [];
       const rawUnsoldPool = stateData.unsold_pool || [];
-      const totalPoolCount = stateData.pool?.length || (sportType === 'PKL' ? 235 : 274);
+      const totalPoolCount = stateData.pool?.length || (sportType === 'PKL' ? 235 : isMini ? 282 : 274);
 
       const fullResults = buildFullAuctionResults(
         code,
@@ -83,14 +89,32 @@ export async function GET(
         totalPoolCount
       );
 
+      const miniEvaluation = isMini
+        ? computeMiniAuctionEvaluation({
+            roomCode: code,
+            roomName: room?.name || stateData.name || 'IPL 2027 Mini Auction',
+            status: room?.status || stateData.status || 'completed',
+            participants: stateData.participants || [],
+            miniState: stateData.mini_auction_state || null,
+            settings: stateData.settings || null,
+            allCompletedBids,
+            unsoldPool: rawUnsoldPool,
+            bidEvents,
+            startedAt: stateData.auction_state?.auction_started_at ?? null,
+            completedAt,
+          })
+        : null;
+
       return NextResponse.json({
         ...fullResults,
         room_code: code,
+        auction_format: resolvedFormat,
         completed_at: completedAt,
         awards: rawAwards,
         leaderboard: rawLeaderboard,
-        total_players_auctioned: fullResults.overview.total_sold,
-        total_money_spent: fullResults.overview.total_spent,
+        total_players_auctioned: isMini && miniEvaluation ? miniEvaluation.totalPlayersSold : fullResults.overview.total_sold,
+        total_money_spent: isMini && miniEvaluation ? miniEvaluation.totalAuctionExpenditureInr : fullResults.overview.total_spent,
+        ...(isMini ? { mini_evaluation: miniEvaluation } : {}),
       }, { status: 200 });
     }
 

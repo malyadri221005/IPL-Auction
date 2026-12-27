@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Bell, Trophy, Users, Zap, CheckCircle2, X } from 'lucide-react';
+import { Bell, Trophy, Zap, X } from 'lucide-react';
 import Link from 'next/link';
 
 interface NotificationItem {

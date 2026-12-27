@@ -1,3 +1,5 @@
+import type { MiniAuctionFinalEvaluation } from './ipl-2027-mini-evaluation';
+
 export type PlayerRole =
   | 'BAT'
   | 'BOWL'
@@ -10,7 +12,8 @@ export type PlayerRole =
   | 'Raider'
   | 'Defender'
   | 'RAID'
-  | 'DEF';
+  | 'DEF'
+  | 'Unknown';
 
 export type PlayerTier = 'A' | 'B' | 'C';
 
@@ -34,6 +37,31 @@ export type PlayerDataStatus =
   | 'NO_APPEARANCES_IN_SEASON';
 
 export type ImageVerificationStatus = 'verified' | 'missing' | 'ambiguous' | 'silhouette_placeholder';
+
+export type PlayerImageType = 'REAL' | 'GENERATED_JERSEY' | 'PENDING_REVIEW' | 'MISSING';
+
+export interface ImageInventoryEntry {
+  playerId: string;
+  playerName: string;
+  team?: string;
+  dataset: 'IPL_2026_MEGA' | 'PKL_AUCTION' | 'IPL_2027_MINI' | 'IPL_2027_MEGA';
+  imageType: PlayerImageType;
+  imageFilename: string | null;
+  originalSource: string;
+  sourceUrl: string | null;
+  imageAuthor: string;
+  licenseType: string;
+  licenseUrl?: string | null;
+  rightsStatus: string;
+  verificationStatus: string;
+  jerseyNumber: number | null;
+  fallbackReason: string | null;
+  imageWidth: number | null;
+  imageHeight: number | null;
+  aspectRatio?: string;
+  nativeResolution?: string;
+  lastVerifiedAt: string;
+}
 
 export interface PlayerImageEntry {
   playerId: string;
@@ -158,6 +186,124 @@ export interface IplSeasonStats extends PlayerPerformanceStats {
   has_season_stats: boolean;
 }
 
+export type Ipl2027DataStatus = 'COMPLETE' | 'PARTIAL' | 'NO_2026_DATA';
+
+export type Ipl2027VerificationConfidence =
+  | 'VERIFIED_ONLY'
+  | 'VERIFIED_AND_HIGH'
+  | 'HIGH_ONLY'
+  | 'NONE';
+
+export type Ipl2027DatePrecision =
+  | 'exact_match_date'
+  | 'tournament_window_end'
+  | 'unavailable';
+
+export interface Ipl2027BattingStats {
+  matches: number | null;
+  innings: number | null;
+  not_outs: number | null;
+  runs: number | null;
+  balls: number | null;
+  high_score: string | null;
+  average: number | null;
+  strike_rate: number | null;
+  fifties: number | null;
+  hundreds: number | null;
+  fours: number | null;
+  sixes: number | null;
+  ducks: number | null;
+}
+
+export interface Ipl2027BowlingStats {
+  matches: number | null;
+  innings: number | null;
+  overs: string | null;
+  balls: number | null;
+  balls_per_over: number | null;
+  overs_basis: string | null;
+  maidens: number | null;
+  runs_conceded: number | null;
+  wickets: number | null;
+  average: number | null;
+  economy: number | null;
+  strike_rate: number | null;
+  best: string | null;
+  four_w: number | null;
+  five_w: number | null;
+}
+
+export interface Ipl2027FieldingStats {
+  catches: number | null;
+  stumpings: number | null;
+  run_outs: number | null;
+  note?: string | null;
+}
+
+export interface Ipl2027CompetitionStats {
+  competition: string;
+  competition_type: string;
+  season: string;
+  team: string;
+  source_type: 'cricsheet' | 'state_league';
+  match_confidence: string;
+  verification_status: string;
+  source_url: string;
+  source_ref?: string | null;
+  source_player_id?: string | null;
+  first_match_date: string | null;
+  last_match_date: string | null;
+  date_precision: Ipl2027DatePrecision;
+  batting: Ipl2027BattingStats | null;
+  bowling: Ipl2027BowlingStats | null;
+  fielding: Ipl2027FieldingStats | null;
+}
+
+export interface Ipl2027Overall2026Stats {
+  batting: Ipl2027BattingStats | null;
+  bowling: Ipl2027BowlingStats | null;
+  fielding: Ipl2027FieldingStats | null;
+}
+
+export interface Ipl2027LastTournamentInfo {
+  tournament_name: string;
+  competition_type: string;
+  season: string;
+  team: string;
+  last_match_date: string | null;
+  first_match_date: string | null;
+  date_precision: Ipl2027DatePrecision;
+  source_type: 'cricsheet' | 'state_league';
+  match_confidence: string;
+  verification_status: string;
+  source_url: string;
+  source_ref?: string | null;
+  batting: Ipl2027BattingStats | null;
+  bowling: Ipl2027BowlingStats | null;
+  fielding: Ipl2027FieldingStats | null;
+}
+
+export interface Ipl2027PlayerStatsRecord {
+  mini_id: string;
+  auction_id: string;
+  name: string;
+  country: string;
+  role: string;
+  state_association?: string | null;
+  data_status: Ipl2027DataStatus;
+  verification_confidence?: Ipl2027VerificationConfidence;
+  is_strict_verified?: boolean;
+  strict_verified_competitions?: string[];
+  high_confidence_competitions?: string[];
+  partial_reasons: string[];
+  coverage_note: string;
+  source_count: number;
+  competitions: string[];
+  overall_2026: Ipl2027Overall2026Stats | null;
+  last_tournament: Ipl2027LastTournamentInfo | null;
+  by_competition: Ipl2027CompetitionStats[];
+}
+
 export type VoiceModulationStyle = 'intro' | 'closing' | 'sold' | 'unsold';
 
 export interface Player {
@@ -176,11 +322,15 @@ export interface Player {
   // Enriched 2026 IPL ecosystem fields
   category: PlayerCategory;
   image_url: string;
-  has_photo?: boolean; // true if authentic headshot photograph exists, false if vector monogram fallback
+  has_photo?: boolean; // true if authentic headshot photograph exists, false if jersey portrait or vector fallback
+  image_type?: PlayerImageType;
   photo_source?: string;
   stats_2026: PlayerStats2026;
   ipl_career_stats?: IplCareerStats;
   season_2026_stats?: IplSeasonStats;
+  overall_2026_stats?: Ipl2027Overall2026Stats | null;
+  last_tournament?: Ipl2027LastTournamentInfo | null;
+  ipl_2027_data_status?: Ipl2027DataStatus;
   data_status?: PlayerDataStatus;
   achievements?: string[];
   player_points: number;
@@ -212,7 +362,90 @@ export interface FranchiseIdentity {
 
 export type SportType = 'IPL' | 'PKL';
 
-export type OrderType = 'random' | 'role' | 'base_price';
+export type AuctionFormat = 'IPL_MEGA' | 'IPL_2027_MINI' | 'PKL';
+
+export type MiniAuctionConfigOrigin =
+  | 'VERIFIED_OFFICIAL'
+  | 'PENDING_OFFICIAL'
+  | 'TEST_ONLY';
+
+export interface MiniAuctionVerifiedRules {
+  configOrigin: MiniAuctionConfigOrigin;
+  maxSquadSize: number | null;
+  minSquadSize: number | null;
+  maxOverseasInSquad: number | null;
+  maxOverseasInPlayingXI: number | null;
+  minBidIncrementsInr: number[] | null;
+  minReservePerSlotInr: number | null;
+}
+
+export interface MiniAuctionRetainedPlayerInput {
+  playerId: string;
+  fullName: string;
+  role?: PlayerRole;
+  country: string;
+  retentionPriceInr: number;
+  basePriceInr?: number;
+  isOverseas?: boolean;
+  retentionCategory?: 'RETAINED' | 'TRADED_IN';
+}
+
+export interface MiniAuctionFranchiseSetup {
+  franchiseId: string;
+  initialPurse: number | null;
+  retentionExpenditure: number | null;
+  remainingPurse?: number | null;
+  retentionAdjustmentInr?: number;
+  retainedPlayers: MiniAuctionRetainedPlayerInput[];
+}
+
+export interface MiniAuctionFranchiseState {
+  franchiseId: string;
+  name: string;
+  shortCode: string;
+  color: string;
+  secondaryColor?: string;
+  logoReference: {
+    type: 'component';
+    component: 'FranchiseLogo';
+    shortCode: string;
+  };
+  retainedPlayers: BoughtPlayer[];
+  auctionPurchases: BoughtPlayer[];
+  initialPurse: number | null;
+  retentionExpenditure: number | null;
+  retentionAdjustmentInr?: number | null;
+  remainingPurse: number | null;
+  auctionExpenditure: number;
+  totalExpenditure: number | null;
+  totalSquadSize: number | null;
+  occupiedSquadSlots: number | null;
+  availableSquadSlots: number | null;
+  indianPlayerCount: number;
+  overseasPlayerCount: number;
+  availableDomesticSlots: number | null;
+  availableOverseasSlots: number | null;
+  configStatus: MiniAuctionConfigOrigin;
+}
+
+export interface MiniAuctionRoomState {
+  configOrigin: MiniAuctionConfigOrigin;
+  rules: MiniAuctionVerifiedRules;
+  franchises: Record<string, MiniAuctionFranchiseState>;
+  retainedPlayerIds: string[];
+  soldPlayerIds: string[];
+  unsoldPlayerIds: string[];
+  allowTestPartialLobby?: boolean;
+}
+
+export interface MiniAuctionRoomConfigInput {
+  configOrigin: MiniAuctionConfigOrigin;
+  rules: MiniAuctionVerifiedRules;
+  franchiseSetups?: Record<string, MiniAuctionFranchiseSetup>;
+  allowTestPartialLobby?: boolean;
+}
+
+export type OrderType = 'random' | 'role' | 'base_price' | 'auction_list';
 
 export interface RoomSettings {
   purse: number; // 100_00_00_000 (100 Cr), 125_00_00_000, 150_00_00_000
@@ -222,6 +455,8 @@ export interface RoomSettings {
   accelerated_round: boolean;
   selected_player_ids: string[];
   sport_type?: SportType;
+  auction_format?: AuctionFormat;
+  mini_auction_config?: MiniAuctionRoomConfigInput;
 }
 
 export interface BoughtPlayer {
@@ -230,6 +465,10 @@ export interface BoughtPlayer {
   bought_for: number;
   purchase_price?: number;
   timestamp: number;
+  is_retained?: boolean;
+  retention_price?: number;
+  retention_category?: 'RETAINED' | 'TRADED_IN';
+  is_overseas?: boolean;
 }
 
 export type ParticipationStatus = 'ACTIVE' | 'EXITED' | 'DISQUALIFIED';
@@ -261,6 +500,9 @@ export interface Participant {
   role?: 'host' | 'manager' | 'spectator';
 
   // Smart Purse & Squad Composition metrics
+  initial_purse?: number;
+  retention_expenditure?: number;
+  auction_expenditure?: number;
   amount_spent?: number;
   avg_purchase_price?: number;
   spent_by_role?: {
@@ -301,6 +543,7 @@ export interface Bid {
 export type WorkflowStage =
   | 'lobby'
   | 'main_auction'
+  | 'round2_selection'
   | 'unsold_auction'
   | 'trading_window'
   | 'squad_evaluation'
@@ -313,10 +556,12 @@ export type AuctionPhase =
   | 'starting'
   | 'announcing'
   | 'bidding'
+  | 'elite_challenge'
   | 'paused'
   | 'sold'
   | 'unsold'
   | 'round_break'
+  | 'round2_selection'
   | 'accelerated'
   | 'unsold_round'
   | 'trading'
@@ -324,6 +569,143 @@ export type AuctionPhase =
   | 'playing_xi'
   | 'completed'
   | 'terminated';
+
+export type EliteBidChallengeStatus =
+  | 'OPEN'
+  | 'TIE_BREAKER'
+  | 'REVEALED'
+  | 'SETTLED'
+  | 'RESUMED';
+
+export type EliteBidSubmissionType = 'FINAL_OFFER' | 'PASS';
+
+export interface EliteBidSubmissionRecord {
+  participant_id: string;
+  franchise_id: string | null;
+  franchise_name: string;
+  franchise_code: string;
+  franchise_color: string;
+  round_number: number;
+  submission_type: EliteBidSubmissionType;
+  amount: number | null;
+  is_valid: boolean;
+  submitted_at: number;
+}
+
+export interface EliteBidChallengeResultRow {
+  participant_id: string;
+  franchise_name: string;
+  franchise_code: string;
+  franchise_color: string;
+  submission_type: EliteBidSubmissionType;
+  amount: number | null;
+  is_valid: boolean;
+  invalid_reason?: string;
+  is_winner: boolean;
+  is_tied: boolean;
+  auto_passed: boolean;
+}
+
+export interface EliteBidChallengeServerState {
+  challenge_id: string;
+  room_code: string;
+  player_id: string;
+  player: Player;
+  status: EliteBidChallengeStatus;
+  trigger_live_bid: number;
+  original_bidder_id: string | null;
+  floor_bid: number;
+  tie_breaker_round: number;
+  started_at: number;
+  deadline_at: number;
+  duration_ms: number;
+  eligible_participant_ids: string[];
+  submissions: Record<string, EliteBidSubmissionRecord>;
+  round_history: Array<{
+    round_number: number;
+    floor_bid: number;
+    results: EliteBidChallengeResultRow[];
+    closed_at: number;
+  }>;
+  results?: EliteBidChallengeResultRow[];
+  winner_participant_id: string | null;
+  winner_franchise_name: string | null;
+  winner_franchise_code: string | null;
+  winner_franchise_color: string | null;
+  winning_amount: number | null;
+  resolution_reason: string | null;
+  tied_franchise_codes?: string[];
+  resolved_at?: number | null;
+}
+
+export interface EliteBidChallengePublicState {
+  challenge_id: string;
+  room_code: string;
+  player_id: string;
+  player: Player;
+  status: EliteBidChallengeStatus;
+  trigger_live_bid: number;
+  original_bidder_id: string | null;
+  floor_bid: number;
+  tie_breaker_round: number;
+  started_at: number;
+  deadline_at: number;
+  duration_ms: number;
+  server_time: number;
+  eligible_participant_ids: string[];
+  total_eligible_count: number;
+  responded_count: number;
+  is_viewer_eligible: boolean;
+  my_submission: {
+    submission_type: EliteBidSubmissionType;
+    amount: number | null;
+    submitted_at: number;
+    can_edit: boolean;
+  } | null;
+  results: EliteBidChallengeResultRow[] | null;
+  winner_participant_id: string | null;
+  winner_franchise_name: string | null;
+  winner_franchise_code: string | null;
+  winner_franchise_color: string | null;
+  winning_amount: number | null;
+  resolution_reason: string | null;
+  tied_franchise_codes: string[];
+}
+
+export interface Round2FranchiseSelectionEntry {
+  participant_id: string;
+  franchise_id: string;
+  franchise_name: string;
+  franchise_short_code: string;
+  franchise_color: string;
+  manager_name: string;
+  selected_player_ids: string[];
+  selected_count: number;
+  is_confirmed: boolean;
+  confirmed_at: number | null;
+}
+
+export interface Round2SelectionSummary {
+  is_open: boolean;
+  eligible_unsold_players: Player[];
+  selections: Round2FranchiseSelectionEntry[];
+  total_participating_franchises: number;
+  confirmed_count: number;
+  pending_count: number;
+  pending_franchises: Array<{
+    participant_id: string;
+    franchise_id: string;
+    franchise_name: string;
+    franchise_short_code: string;
+    manager_name: string;
+  }>;
+  total_nominations: number;
+  total_unique_players: number;
+  unique_selected_player_ids: string[];
+  all_confirmed: boolean;
+  can_start_round2: boolean;
+  all_zero_selected: boolean;
+}
 
 export interface AuctionTerminatedPayload {
   roomCode: string;
@@ -340,7 +722,9 @@ export interface AuctionState {
   stage?: WorkflowStage;
   round_number: number; // 1 = Main, 2 = Accelerated / Unsold
   round1_completed?: boolean;
+  round2_selection_completed?: boolean;
   round2_completed?: boolean;
+  round2_selection?: Round2SelectionSummary | null;
   trading_started?: boolean;
   trading_completed?: boolean;
   current_player_index: number;
@@ -363,6 +747,7 @@ export interface AuctionState {
   unsold_count: number;
   is_paused: boolean;
   pause_remaining_ms?: number;
+  auction_started_at?: number | null;
 
   // Announcement sequence & timing (authoritative server-controlled)
   announcement_text?: string;
@@ -375,6 +760,9 @@ export interface AuctionState {
   stage_duration_seconds?: number;
   stage_ends_at?: number;
   active_trades_count?: number;
+
+  // Elite Bid Challenge (IPL Mega Auction ONLY, strictly privacy-sanitized per viewer)
+  elite_challenge?: EliteBidChallengePublicState | null;
 
   // Automatic termination metadata
   status?: string;
@@ -563,7 +951,9 @@ export interface AuctionResults {
   room_code: string;
   completed_at: number;
   sport_type?: SportType;
+  auction_format?: AuctionFormat;
   current_stage?: WorkflowStage;
+  mini_evaluation?: MiniAuctionFinalEvaluation | null;
   awards: Award[];
   leaderboard: TeamScoreBreakdown[];
   manager_leaderboard?: ManagerScoreBreakdown[];
@@ -619,6 +1009,10 @@ export interface ClientToServerEvents {
   stage_change: (data: { room_code: string; session_id: string; stage: WorkflowStage; duration_seconds?: number }) => void;
   toggle_spectator: (data: { room_code: string; session_id: string; is_spectator: boolean }) => void;
   unsold_pool_configure: (data: { room_code: string; session_id: string; player_ids: string[]; order_type?: OrderType }) => void;
+  round2_selection_update: (data: { room_code: string; session_id: string; player_ids: string[] }) => void;
+  round2_selection_confirm: (data: { room_code: string; session_id: string; player_ids?: string[] }) => void;
+  round2_start_accelerated: (data: { room_code: string; session_id: string; order_type?: OrderType }) => void;
+  round2_skip_to_evaluation: (data: { room_code: string; session_id: string }) => void;
   trade_propose: (data: { room_code: string; session_id: string; target_participant_id: string; offered_player_id: string; requested_player_id: string }) => void;
   trade_respond: (data: { room_code: string; session_id: string; trade_id: string; action: 'accept' | 'reject' | 'counter'; counter_player_id?: string }) => void;
   trade_cancel: (data: { room_code: string; session_id: string; trade_id: string }) => void;
@@ -628,15 +1022,29 @@ export interface ClientToServerEvents {
   // Custom Team Identity & Announcement Events
   set_team_name: (data: { room_code: string; session_id: string; team_name: string; team_color?: string }) => void;
   announcement_completed: (data: { room_code: string; session_id: string; player_id: string }) => void;
+
+  // Elite Bid Challenge Events (IPL Mega Auction ONLY)
+  elite_offer_submit: (data: { room_code: string; session_id: string; amount: number }) => void;
+  elite_pass_submit: (data: { room_code: string; session_id: string }) => void;
+  elite_challenge_sync: (data: { room_code: string; session_id: string }) => void;
 }
 
 // Server to Client Events
 export interface ServerToClientEvents {
   state_sync: (payload: {
     room_code: string;
+    room_name?: string;
     settings: RoomSettings;
     participants: Participant[];
     auction_state: AuctionState;
+    mini_auction_state?: MiniAuctionRoomState | null;
+    mini_lobby_capacity?: {
+      manager_count: number;
+      max_managers: number;
+      claimed_franchises_count: number;
+      available_franchises_count: number;
+      is_full: boolean;
+    } | null;
     results?: AuctionResults | null;
     trades?: TradeTransaction[];
     pending_trade_offers?: TradeOffer[];
@@ -702,10 +1110,56 @@ export interface ServerToClientEvents {
 
   // New Workflow Broadcasts
   stage_transitioned: (payload: { stage: WorkflowStage; auction_state: AuctionState }) => void;
+  round2_selection_updated: (summary: Round2SelectionSummary) => void;
   commentary_broadcast: (commentary: CommentaryEvent) => void;
   trade_offer_received: (offer: TradeOffer) => void;
   trade_offer_updated: (offer: TradeOffer) => void;
   trade_executed: (payload: { trade: TradeTransaction; team_a_squad: BoughtPlayer[]; team_b_squad: BoughtPlayer[] }) => void;
   playing_xi_updated: (submission: PlayingXISubmission) => void;
+
+  // Elite Bid Challenge Events (IPL Mega Auction ONLY)
+  elite_challenge_opened: (state: EliteBidChallengePublicState) => void;
+  elite_challenge_state_sync: (state: EliteBidChallengePublicState | null) => void;
+  elite_challenge_submission_ack: (payload: {
+    challenge_id: string;
+    submission_type: EliteBidSubmissionType;
+    amount: number | null;
+    submitted_at: number;
+    state: EliteBidChallengePublicState;
+  }) => void;
+  elite_challenge_status_updated: (payload: {
+    challenge_id: string;
+    responded_count: number;
+    total_eligible_count: number;
+    server_time: number;
+  }) => void;
+  elite_challenge_tick: (payload: {
+    challenge_id: string;
+    remaining_ms: number;
+    remaining_seconds: number;
+    server_time: number;
+  }) => void;
+  elite_challenge_closed: (payload: {
+    challenge_id: string;
+    player_id: string;
+    closed_at: number;
+  }) => void;
+  elite_challenge_results: (state: EliteBidChallengePublicState) => void;
+  elite_challenge_winner: (payload: {
+    challenge_id: string;
+    player: Player;
+    winner: Participant;
+    amount: number;
+    results: EliteBidChallengeResultRow[];
+  }) => void;
+  elite_challenge_tie_breaker: (state: EliteBidChallengePublicState) => void;
+  elite_challenge_resumed: (payload: {
+    challenge_id: string;
+    player_id: string;
+    original_bid: number;
+    original_bidder_id: string | null;
+    reason: string;
+    auction_state: AuctionState;
+  }) => void;
 }
 

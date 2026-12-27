@@ -1,0 +1,198 @@
+{
+  "url": "https://www.iplt20.com/teams/mumbai-indians/squad",
+  "count": 24,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Krish Bhagat",
+      "jerseyNumber": "6",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ec280c77-b2ea-428a-9863-69f71c25e788/krish-bhagat"
+    },
+    {
+      "index": 2,
+      "name": "Naman Dhir",
+      "jerseyNumber": "19",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/f72b8290-8d0b-49dd-8e2e-25ad5ef10746/naman-dhir"
+    },
+    {
+      "index": 3,
+      "name": "Will Jacks",
+      "jerseyNumber": "22",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/fba0069a-be26-4a4f-93a4-acf488844469/will-jacks"
+    },
+    {
+      "index": 4,
+      "name": "Divyansh Joshi",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/a27dcaf4-a1c8-43cb-9a6c-d278d4aaaead/divyansh-joshi"
+    },
+    {
+      "index": 5,
+      "name": "Rahul Kumar",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/8c078df2-4caa-43e4-90a2-9b28c444786f/rahul-kumar"
+    },
+    {
+      "index": 6,
+      "name": "SDNV Prasad",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/9145d043-b562-4866-8a1a-9d9e0f6a2c9f/sdnv-prasad"
+    },
+    {
+      "index": 7,
+      "name": "Sherfane Rutherford",
+      "jerseyNumber": "68",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/a3c37ddc-5255-45eb-ae2f-022c670be770/sherfane-rutherford"
+    },
+    {
+      "index": 8,
+      "name": "Rohit Sharma",
+      "jerseyNumber": "45",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b78c195f-b149-4136-9803-24209696c4c3/rohit-sharma"
+    },
+    {
+      "index": 9,
+      "name": "Tilak Varma",
+      "jerseyNumber": "9",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e1923399-a933-4c1e-9181-829b293f1767/tilak-varma"
+    },
+    {
+      "index": 10,
+      "name": "Suryakumar Yadav",
+      "jerseyNumber": "63",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/43655c81-eccb-4b7b-9f30-93d3ec933619/suryakumar-yadav"
+    },
+    {
+      "index": 11,
+      "name": "Jasprit Bumrah",
+      "jerseyNumber": "93",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/352688d9-2f4c-4f66-a8fd-5538d4facaba/jasprit-bumrah"
+    },
+    {
+      "index": 12,
+      "name": "Ashwani Kumar",
+      "jerseyNumber": "42",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/40d5728a-cf01-487b-a1a8-addae509a204/ashwani-kumar"
+    },
+    {
+      "index": 13,
+      "name": "Navpreet Singh",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/c7b7814f-45b7-4b7e-bb5e-6a6bfba9a74a/navpreet-singh"
+    },
+    {
+      "index": 14,
+      "name": "Matheesha Pathirana",
+      "jerseyNumber": "81",
+      "isOverseas": true,
+      "flagBgPosition": "1.8868% 56.0284%",
+      "profilePath": "/players/c8d06511-d621-4e7a-82a6-e8fc0e546d05/matheesha-pathirana"
+    },
+    {
+      "index": 15,
+      "name": "Raghu Sharma",
+      "jerseyNumber": "23",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e6288fb7-dacf-4883-b3e2-8b97ae2f4dc5/raghu-sharma"
+    },
+    {
+      "index": 16,
+      "name": "Arshdeep Singh",
+      "jerseyNumber": "2",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/9421928e-793b-488e-8b97-c5746ecef946/arshdeep-singh"
+    },
+    {
+      "index": 17,
+      "name": "Jhatavedh Subramanyan",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 37.9433%",
+      "profilePath": "/players/77df9125-d50f-4a31-a91c-ac24b97608e2/jhatavedh-subramanyan"
+    },
+    {
+      "index": 18,
+      "name": "Shardul Thakur",
+      "jerseyNumber": "54",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0830c84f-1c5a-436a-83cf-4d71c17bb0ea/shardul-thakur"
+    },
+    {
+      "index": 19,
+      "name": "Kartik Yadav",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/225bed68-98a1-4c63-b827-4ec5089e637b/kartik-yadav"
+    },
+    {
+      "index": 20,
+      "name": "Rajangad Bawa",
+      "jerseyNumber": "12",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e7643ddf-c3b3-4531-845e-3395b0243e9b/raj-bawa"
+    },
+    {
+      "index": 21,
+      "name": "Corbin Bosch",
+      "jerseyNumber": "37",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/22e9f987-9c7d-41bb-ac39-324741b944b7/corbin-bosch"
+    },
+    {
+      "index": 22,
+      "name": "Mitch Santner",
+      "jerseyNumber": "74",
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/1c0d13b3-03f8-4e10-af88-6deb0e7b4bef/mitch-santner"
+    },
+    {
+      "index": 23,
+      "name": "Quinton de Kock",
+      "jerseyNumber": "13",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/dab1b16a-039b-4d4d-9a43-278c7e600213/quinton-de-kock"
+    },
+    {
+      "index": 24,
+      "name": "Ryan Rickelton",
+      "jerseyNumber": "44",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/3368a9b9-e9d9-45dc-8d26-c0de7539f56d/ryan-rickelton"
+    }
+  ]
+}

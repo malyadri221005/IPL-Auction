@@ -1,43 +1,55 @@
 'use client';
 
-import React, { useState, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useState, Suspense, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
+import {
+  sanitizeRedirectTarget,
+  getAuthSession,
+  setClientAuthState,
+  clearClientAuthState,
+  tryConsumeAuthAutoRedirect,
+  clearAuthRedirectGuard,
+} from '@/lib/auth-client';
 import { ArrowRight, AlertCircle, Mail, Lock, Shield } from 'lucide-react';
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const rawRedirect = searchParams?.get('redirect') || '/';
-  // Sanitize redirect target: prevent redirect loops to /login, /register or external sites
-  const redirectTarget =
-    !rawRedirect ||
-    rawRedirect === '/login' ||
-    rawRedirect === '/register' ||
-    rawRedirect.startsWith('http:') ||
-    rawRedirect.startsWith('https:') ||
-    rawRedirect.startsWith('//')
-      ? '/'
-      : rawRedirect;
-
-  // If already authenticated, redirect immediately to target without displaying login form
-  React.useEffect(() => {
-    let isMounted = true;
-    apiFetch('/api/auth/me').then(({ ok, data }) => {
-      if (isMounted && ok && data?.authenticated && data?.user) {
-        window.location.href = redirectTarget;
-      }
-    }).catch(() => {});
-    return () => {
-      isMounted = false;
-    };
-  }, [redirectTarget]);
+  const rawRedirect = searchParams?.get('redirect');
+  const redirectTarget = sanitizeRedirectTarget(rawRedirect);
+  const hasAttemptedRedirect = useRef(false);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  // If already authenticated, verify session once and redirect without looping
+  React.useEffect(() => {
+    let isMounted = true;
+    getAuthSession()
+      .then(({ ok, data }) => {
+        if (!isMounted) return;
+        if (ok && data?.authenticated && data?.user) {
+          if (hasAttemptedRedirect.current) return;
+          if (!tryConsumeAuthAutoRedirect(redirectTarget)) {
+            clearClientAuthState();
+            setError('Your browser session cookie could not be verified. Please log in again.');
+            return;
+          }
+          hasAttemptedRedirect.current = true;
+          setClientAuthState(data.user, data.socket_token);
+          window.location.href = redirectTarget;
+        } else if (ok && data?.authenticated === false) {
+          clearClientAuthState();
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, [redirectTarget]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,13 +85,9 @@ function LoginForm() {
       }
 
       // Update local storage and dispatch immediate auth event
+      clearAuthRedirectGuard();
       if (res.data?.user) {
-        localStorage.setItem('ipl_display_name', res.data.user.name);
-        localStorage.setItem('ipl_auth_cache', JSON.stringify(res.data.user));
-        if (res.data.socket_token) {
-          localStorage.setItem('ipl_session_token', res.data.socket_token);
-        }
-        window.dispatchEvent(new CustomEvent('ipl-auth-change', { detail: res.data.user }));
+        setClientAuthState(res.data.user, res.data.socket_token);
       }
 
       window.location.href = redirectTarget;

@@ -364,7 +364,7 @@ describe('IPL Auction 2027 — 28 Name Mappings & Dual Dataset Verification', ()
     it('Returns verified HTTP 200 payload for all 28 target players with dual stats', async () => {
       for (const mapping of MAPPINGS_28) {
         const req = new NextRequest(`http://localhost:3000/api/players/${mapping.targetId}/stats`);
-        const res = await getPlayerStatsRoute(req, { params: { id: mapping.targetId } });
+        const res = await getPlayerStatsRoute(req, { params: Promise.resolve({ id: mapping.targetId }) });
         expect(res.status).toBe(200);
 
         const body = await res.json();

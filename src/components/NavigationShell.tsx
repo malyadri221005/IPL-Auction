@@ -76,10 +76,10 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
             </Link>
 
             {/* Desktop Navigation (Matching reference image center pills) */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-semibold text-floodlight-muted bg-white/[0.03] border border-white/10 rounded-full px-3 py-1.5 backdrop-blur-sm">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs font-semibold text-floodlight-muted bg-white/[0.03] border border-white/10 rounded-full px-2 xl:px-3 py-1.5 backdrop-blur-sm">
               <Link
                 href="/"
-                className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1 rounded-full transition-all whitespace-nowrap ${
                   pathname === '/'
                     ? 'bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30 shadow-sm'
                     : 'hover:text-flare'
@@ -90,7 +90,7 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
               </Link>
               <Link
                 href="/my-rooms"
-                className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1 rounded-full transition-all whitespace-nowrap ${
                   pathname === '/my-rooms'
                     ? 'bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30 shadow-sm'
                     : 'hover:text-flare'
@@ -101,7 +101,7 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
               </Link>
               <Link
                 href="/history"
-                className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1 rounded-full transition-all whitespace-nowrap ${
                   pathname === '/history'
                     ? 'bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30 shadow-sm'
                     : 'hover:text-flare'
@@ -113,14 +113,14 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({ child
               <button
                 type="button"
                 onClick={() => setIsLeaderboardOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full transition-all hover:text-flare cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 xl:px-3 py-1 rounded-full transition-all hover:text-flare cursor-pointer whitespace-nowrap"
               >
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
                 <span>Leaderboard</span>
               </button>
               <Link
                 href="/stats"
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all hover:text-flare ${
+                className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1 rounded-full transition-all hover:text-flare whitespace-nowrap ${
                   pathname === '/stats' ? 'text-amber-400 font-semibold bg-white/5' : ''
                 }`}
               >

@@ -1,19 +1,13 @@
 import { Player, SportType } from './types';
 
 export type PlayerAuctionCategory = 'BATTERS' | 'BOWLERS' | 'ALL-ROUNDERS' | 'WICKET KEEPERS';
-export type PklAuctionCategory = 'RAIDERS' | 'DEFENDERS' | 'ALL-ROUNDERS';
+type PklAuctionCategory = 'RAIDERS' | 'DEFENDERS' | 'ALL-ROUNDERS';
 
 export const PLAYER_CATEGORY_ORDER: readonly PlayerAuctionCategory[] = [
   'BATTERS',
   'BOWLERS',
   'ALL-ROUNDERS',
   'WICKET KEEPERS',
-] as const;
-
-export const PKL_CATEGORY_ORDER: readonly PklAuctionCategory[] = [
-  'RAIDERS',
-  'DEFENDERS',
-  'ALL-ROUNDERS',
 ] as const;
 
 /**

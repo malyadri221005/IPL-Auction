@@ -10,6 +10,7 @@ import { PlayingXILeaderboardView } from '@/components/PlayingXILeaderboardView'
 import { TeamDashboardView } from '@/components/TeamDashboardView';
 import { SeasonRecapView } from '@/components/SeasonRecapView';
 import { PlayerDossierModal } from '@/components/PlayerDossierModal';
+import { MiniAuctionEvaluationView } from '@/components/MiniAuctionEvaluationView';
 import {
   Trophy,
   Award as AwardIcon,
@@ -146,6 +147,18 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     link.href = canvas.toDataURL('image/png');
     link.click();
   };
+
+  if (results.mini_evaluation) {
+    return (
+      <MiniAuctionEvaluationView
+        evaluation={results.mini_evaluation}
+        currentUserId={currentUserId}
+        copiedLink={copiedLink}
+        onShare={handleShare}
+        onPlayAgain={onPlayAgain}
+      />
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto p-3 sm:p-6 space-y-6">

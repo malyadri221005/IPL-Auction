@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { TeamScoreBreakdown, Participant, BoughtPlayer } from '@/shared/types';
+import { TeamScoreBreakdown, BoughtPlayer } from '@/shared/types';
 import { formatCurrency } from '@/shared/constants';
 import {
   Trophy,
@@ -12,10 +12,8 @@ import {
   TrendingUp,
   AlertTriangle,
   CheckCircle,
-  Users,
   ChevronRight,
   BarChart3,
-  ExternalLink,
 } from 'lucide-react';
 
 interface SquadEvaluationViewProps {

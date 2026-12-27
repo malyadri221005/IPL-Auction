@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { HeroSection } from '@/components/HeroSection';
+import { AnnouncementTicker } from '@/components/AnnouncementTicker';
 import { SportsSelectionSection } from '@/components/SportsSelectionSection';
+import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { PlatformFeaturesSection } from '@/components/PlatformFeaturesSection';
 import { PlatformStatsSection } from '@/components/PlatformStatsSection';
 import { FinalCtaSection } from '@/components/FinalCtaSection';
@@ -12,19 +14,36 @@ import { ResumeAuctionModal } from '@/components/ResumeAuctionModal';
 import { CreateRoomModal } from '@/components/CreateRoomModal';
 import { JoinRoomModal } from '@/components/JoinRoomModal';
 import { ALL_PLAYERS } from '@/shared/player-data';
-import { ALL_PKL_PLAYERS } from '@/shared/pkl-player-data';
+import { ALL_PKL_PLAYERS, PKL_FRANCHISES } from '@/shared/pkl-player-data';
+import { OFFICIAL_IPL_FRANCHISES } from '@/shared/constants';
+import { AuctionFormat } from '@/shared/types';
 
 export default function SportsAuctionHomePage() {
   const router = useRouter();
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [joinModalOpen, setJoinModalOpen] = useState(false);
-  const [targetSport, setTargetSport] = useState<'IPL' | 'PKL'>('IPL');
+  const [targetFormat, setTargetFormat] = useState<AuctionFormat>('IPL_2027_MINI');
 
-  const handleOpenCreate = (sport?: 'IPL' | 'PKL') => {
-    if (sport) {
-      setTargetSport(sport);
-      router.push(`/create?sport=${sport.toLowerCase()}`);
+  const navigateToFormat = (format: AuctionFormat) => {
+    setTargetFormat(format);
+    if (format === 'PKL') {
+      router.push('/create?sport=pkl');
+    } else if (format === 'IPL_2027_MINI') {
+      router.push('/create?format=ipl-2027-mini');
     } else {
+      router.push('/create?format=ipl-mega');
+    }
+  };
+
+  const handleOpenCreate = (target?: AuctionFormat | 'IPL' | 'PKL') => {
+    if (target === 'PKL') {
+      navigateToFormat('PKL');
+    } else if (target === 'IPL_2027_MINI') {
+      navigateToFormat('IPL_2027_MINI');
+    } else if (target === 'IPL' || target === 'IPL_MEGA') {
+      navigateToFormat('IPL_MEGA');
+    } else {
+      setTargetFormat('IPL_2027_MINI');
       setCreateModalOpen(true);
     }
   };
@@ -33,58 +52,65 @@ export default function SportsAuctionHomePage() {
     setJoinModalOpen(true);
   };
 
-  const handleEnterArena = (sport: 'IPL' | 'PKL') => {
-    setTargetSport(sport);
-    router.push(`/create?sport=${sport.toLowerCase()}`);
+  const handleEnterArena = (format: AuctionFormat) => {
+    navigateToFormat(format);
   };
 
   return (
-    <div className="relative min-h-screen bg-[#080808] text-floodlight flex flex-col selection:bg-flare selection:text-black">
+    <div className="relative min-h-screen bg-[#07070A] text-floodlight flex flex-col selection:bg-flare selection:text-black">
       {/* Resume Active Auction Session Modal if user had an in-flight auction */}
       <ResumeAuctionModal />
 
-      {/* Quick Interactive Modals */}
+      {/* Start Auction Format Selector & Join Modals */}
       <CreateRoomModal
         isOpen={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        initialSport={targetSport}
+        initialFormat={targetFormat}
       />
       <JoinRoomModal
         isOpen={joinModalOpen}
         onClose={() => setJoinModalOpen(false)}
       />
 
-      {/* Section B: Hero Section */}
+      {/* 1. Continuous Scrolling Auction Strip Immediately Below Header */}
+      <AnnouncementTicker />
+
+      {/* 2. Existing Approved Hero Spotlight — IPL 2027 Mini Auction */}
       <HeroSection
         onCreateRoom={handleOpenCreate}
         onJoinRoom={handleOpenJoin}
       />
 
-      {/* Section C: Sports Selection Section */}
+      {/* 3. Explore Auction Experiences (Interactive Horizontal Carousel) */}
       <SportsSelectionSection
         iplPlayerCount={ALL_PLAYERS.length}
         pklPlayerCount={ALL_PKL_PLAYERS.length}
         onEnterArena={handleEnterArena}
       />
 
-      {/* Section D: Platform Features Section */}
+      {/* 4. How It Works (3-Step Flow) */}
+      <HowItWorksSection />
+
+      {/* 5. Why Sports Auction? (5 Core Capabilities) */}
       <PlatformFeaturesSection />
 
-      {/* Section E: Platform Statistics Section */}
+      {/* 6. Platform Registry & Verified Arena Counts */}
       <PlatformStatsSection
         initialStats={{
           iplPlayers: ALL_PLAYERS.length,
           pklPlayers: ALL_PKL_PLAYERS.length,
+          iplFranchises: OFFICIAL_IPL_FRANCHISES.length,
+          pklFranchises: PKL_FRANCHISES.length,
         }}
       />
 
-      {/* Section F: Final Call to Action */}
+      {/* 7. Final Call to Action */}
       <FinalCtaSection
         onCreateRoom={handleOpenCreate}
         onJoinRoom={handleOpenJoin}
       />
 
-      {/* Section G: Enhanced Comprehensive Footer */}
+      {/* 8. Footer */}
       <FooterSection />
     </div>
   );

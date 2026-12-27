@@ -67,22 +67,26 @@ export const PlayerSpotlight: React.FC<PlayerSpotlightProps> = ({
 
   return (
     <>
-      <div className="scoreboard-panel rounded-2xl border border-night-border/80 p-3 sm:p-5 relative overflow-hidden flex flex-col gap-3 sm:gap-4 shadow-xl bg-night-card/90 backdrop-blur-md">
-        {/* Spotlight Cone Glow Ambiance */}
-        <div
-          className="absolute -top-24 -left-20 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-20"
-          style={{ backgroundColor: roleColor }}
-        />
-        <div className="absolute top-0 right-0 w-48 h-48 bg-flare/5 rounded-full blur-2xl pointer-events-none" />
+      <div className="scoreboard-panel rounded-2xl border border-night-border/90 p-3.5 sm:p-5 relative overflow-hidden flex flex-col gap-3 sm:gap-4 shadow-xl bg-night-card/95">
+        {isPkl && (
+          <>
+            {/* Spotlight Cone Glow Ambiance (PKL) */}
+            <div
+              className="absolute -top-24 -left-20 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-20"
+              style={{ backgroundColor: roleColor }}
+            />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-flare/5 rounded-full blur-2xl pointer-events-none" />
+          </>
+        )}
 
         {/* Top Header: Role, Category & Player Profile Action */}
         <div className="flex flex-wrap items-center justify-between gap-2 z-10 border-b border-night-border/70 pb-2.5">
           <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
             <span
-              className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase text-white shadow-sm flex items-center gap-1"
+              className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase text-white flex items-center gap-1"
               style={{ backgroundColor: roleColor }}
             >
-              <Zap className="w-3 h-3" />
+              {isPkl && <Zap className="w-3 h-3" />}
               {player.role}
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-flare/15 text-flare border border-flare/30 text-[10px] font-extrabold uppercase tracking-wider">

@@ -22,7 +22,8 @@ export function middleware(req: NextRequest) {
 
   if (isProtectedPath && !token) {
     const loginUrl = new URL('/login', req.url);
-    loginUrl.searchParams.set('redirect', path);
+    const redirectPath = `${path}${req.nextUrl.search}`;
+    loginUrl.searchParams.set('redirect', redirectPath);
     return NextResponse.redirect(loginUrl);
   }
 

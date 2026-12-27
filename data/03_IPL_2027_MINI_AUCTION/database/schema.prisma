@@ -1,0 +1,77 @@
+// Isolated Prisma schema for Dataset 03: IPL 2027 Mini Auction (282-player shortlist + V2.2 stats).
+// Expected database: `ipl_2027_mini_auction`
+// STRICTLY SEPARATE from Dataset 04 (`mega_auction_2027`)!
+// NEVER point IPL_2027_MINI_DATABASE_URL at `mega_auction_2027`, `ipl_auction`, or `pkl_auction`.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../scripts/datasets/generated/ipl-2027-mini-client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("IPL_2027_MINI_DATABASE_URL")
+}
+
+model MiniAuctionShortlistPlayer {
+  auction_id                   String                          @id @db.VarChar(16)
+  mini_id                      String                          @unique @db.VarChar(32)
+  list_serial_no               Int?
+  auction_set                  String?                         @db.VarChar(16)
+  auction_set_number           Int?
+  name                         String                          @db.VarChar(120)
+  country                      String                          @db.VarChar(80)
+  is_overseas                  Boolean                         @default(false)
+  role                         String                          @db.VarChar(32)
+  classification               String?                         @db.VarChar(32) // Capped | Uncapped | Associate
+  base_price_lakhs             Int?
+  state_association            String?                         @db.VarChar(32)
+  ipl_2026_team                String?                         @db.VarChar(16)
+  data_status                  String                          @db.VarChar(32)
+  verification_confidence      String                          @db.VarChar(32)
+  is_strict_verified           Boolean                         @default(false)
+  strict_verified_competitions Json
+  high_confidence_competitions Json
+  source_count                 Int                             @default(0)
+  competitions                 Json
+  overall_2026                 Json?
+  last_tournament              Json?
+  partial_reasons              Json
+  dataset_version              String                          @db.VarChar(32)
+  updated_at                   DateTime                        @updatedAt
+
+  competition_records          MiniAuctionCompetitionRecord[]
+
+  @@index([name])
+  @@index([verification_confidence])
+  @@index([data_status])
+  @@map("ipl_2027_mini_player_stats")
+}
+
+model MiniAuctionCompetitionRecord {
+  id               String                     @id @default(cuid())
+  auction_id       String                     @db.VarChar(16)
+  competition      String                     @db.VarChar(120)
+  season           String                     @db.VarChar(32)
+  competition_type String                     @db.VarChar(64)
+  source_type      String                     @db.VarChar(32)
+  confidence       String                     @db.VarChar(32)
+  source_player_id String?                    @db.VarChar(128)
+  source_url       String?                    @db.VarChar(500)
+  source_ref       String?                    @db.VarChar(500)
+  team             String?                    @db.VarChar(120)
+  first_date       String?                    @db.VarChar(16)
+  last_date        String?                    @db.VarChar(16)
+  date_precision   String                     @db.VarChar(32)
+  matches          Int?
+  batting          Json?
+  bowling          Json?
+  fielding         Json?
+
+  player           MiniAuctionShortlistPlayer @relation(fields: [auction_id], references: [auction_id], onDelete: Cascade)
+
+  @@unique([auction_id, competition, season])
+  @@index([auction_id])
+  @@index([confidence])
+  @@map("ipl_2027_mini_competition_records")
+}

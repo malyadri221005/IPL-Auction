@@ -1,0 +1,157 @@
+{
+  "cricsheet_competitions": {
+    "Bangladesh Premier League": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-23",
+      "matches_2026": 28
+    },
+    "Big Bash League": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-25",
+      "matches_2026": 27
+    },
+    "Caribbean Premier League": {
+      "start_date": "2026-08-07",
+      "end_date": "2026-09-20",
+      "matches_2026": 38
+    },
+    "ILT20": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-08",
+      "matches_2026": 26
+    },
+    "IPL 2026": {
+      "start_date": "2026-03-28",
+      "end_date": "2026-05-31",
+      "matches_2026": 74
+    },
+    "Lanka Premier League": {
+      "start_date": "2026-07-17",
+      "end_date": "2026-08-08",
+      "matches_2026": 24
+    },
+    "Pakistan Super League": {
+      "start_date": "2026-03-26",
+      "end_date": "2026-05-03",
+      "matches_2026": 43
+    },
+    "SA20": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-25",
+      "matches_2026": 23
+    },
+    "Super Smash": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-31",
+      "matches_2026": 23
+    },
+    "Syed Mushtaq Ali Trophy": {
+      "start_date": "2026-11-14",
+      "end_date": "2026-12-06",
+      "matches_2026": 133
+    },
+    "T20 Internationals": {
+      "start_date": "2026-01-07",
+      "end_date": "2026-12-08",
+      "matches_2026": 554
+    },
+    "The Hundred": {
+      "start_date": "2026-07-21",
+      "end_date": "2026-08-16",
+      "matches_2026": 34
+    }
+  },
+  "state_league_competitions": {
+    "Andhra Premier League 2026": {
+      "start_date": "2026-06-08",
+      "end_date": "2026-06-29",
+      "source": "ipl.com"
+    },
+    "Baroda Premier League 2026": {
+      "start_date": "2026-05-31",
+      "end_date": "2026-06-13",
+      "source": "ipl.com"
+    },
+    "Bengal Pro T20 League 2026": {
+      "start_date": "2026-06-04",
+      "end_date": "2026-06-20",
+      "source": "ipl.com"
+    },
+    "Delhi Premier League 2026": {
+      "start_date": "2026-07-30",
+      "end_date": "2026-08-29",
+      "source": "ipl.com"
+    },
+    "Jharkhand T20 League 2026": {
+      "start_date": "2026-06-10",
+      "end_date": "2026-06-23",
+      "source": "saved_html"
+    },
+    "Kerala Cricket League 2026": {
+      "start_date": "2026-08-19",
+      "end_date": "2026-09-04",
+      "source": "ipl.com"
+    },
+    "Madhya Pradesh T20 League 2026": {
+      "start_date": "2026-06-02",
+      "end_date": "2026-06-25",
+      "source": "ipl.com"
+    },
+    "Maharaja Trophy KSCA T20 2026": {
+      "start_date": "2026-06-19",
+      "end_date": "2026-07-11",
+      "source": "ipl.com"
+    },
+    "Mumbai T20 League 2026": {
+      "start_date": "2026-05-31",
+      "end_date": "2026-06-12",
+      "source": "ipl.com"
+    },
+    "Odisha Pro T20 League 2026": {
+      "start_date": "2026-09-19",
+      "end_date": "2026-09-29",
+      "source": "ipl.com"
+    },
+    "Pondicherry Premier League 2026": {
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-25",
+      "source": "ipl.com"
+    },
+    "Rajasthan Premier League 2026": {
+      "start_date": null,
+      "end_date": null,
+      "source": "unavailable"
+    },
+    "Sher-E-Punjab T20 2026": {
+      "start_date": "2026-08-29",
+      "end_date": "2026-09-12",
+      "source": "ipl.com"
+    },
+    "TG20 League 2026": {
+      "start_date": null,
+      "end_date": null,
+      "source": "unavailable"
+    },
+    "Tamil Nadu Premier League 2026": {
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-27",
+      "source": "ipl.com"
+    },
+    "UP T20 League 2026": {
+      "start_date": "2026-08-14",
+      "end_date": "2026-09-06",
+      "source": "saved_html"
+    },
+    "Uttarakhand Premier League 2026": {
+      "start_date": "2026-09-21",
+      "end_date": "2026-09-30",
+      "source": "ipl.com"
+    },
+    "Vidarbha Pro T20 League 2026": {
+      "start_date": "2026-05-31",
+      "end_date": "2026-06-13",
+      "source": "ipl.com"
+    }
+  },
+  "duplicate_cricsheet_matches_skipped": 0
+}

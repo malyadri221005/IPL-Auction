@@ -1,0 +1,288 @@
+{
+  "url": "https://www.iplt20.com/auction/2027/teams?team=GT",
+  "headers": [
+    "Rank",
+    "Player",
+    "Status",
+    "Role",
+    "Capped",
+    "Price"
+  ],
+  "rows": [
+    {
+      "rowIndex": 1,
+      "rank": "1",
+      "playerName": "Rashid Khan",
+      "profilePath": "/players/a724ac97-f4c9-4964-9846-c71d606fea0e/rashid-khan",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹18 Cr"
+    },
+    {
+      "rowIndex": 2,
+      "rank": "2",
+      "playerName": "Shubman Gill",
+      "profilePath": "/players/687b3266-5916-46b1-87f1-47547efe2399/shubman-gill",
+      "status": "Retained",
+      "role": "Batter",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹16.5 Cr"
+    },
+    {
+      "rowIndex": 3,
+      "rank": "3",
+      "playerName": "Jos Buttler",
+      "profilePath": "/players/735e4f7d-bff2-4a23-8207-2786040e0a4f/jos-buttler",
+      "status": "Retained",
+      "role": "Wicketkeeper",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹15.75 Cr"
+    },
+    {
+      "rowIndex": 4,
+      "rank": "4",
+      "playerName": "Mohammed Siraj",
+      "profilePath": "/players/f33bb0a9-e600-40c3-b71e-a246fb01134a/mohammed-siraj",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹12.25 Cr"
+    },
+    {
+      "rowIndex": 5,
+      "rank": "5",
+      "playerName": "Kagiso Rabada",
+      "profilePath": "/players/f21cfaa5-df44-40f5-aa73-49b66bd8e934/kagiso-rabada",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹10.75 Cr"
+    },
+    {
+      "rowIndex": 6,
+      "rank": "6",
+      "playerName": "Prasidh Krishna",
+      "profilePath": "/players/9231b458-2a37-46e5-8f0a-0afee38fc97b/prasidh-krishna",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹9.5 Cr"
+    },
+    {
+      "rowIndex": 7,
+      "rank": "7",
+      "playerName": "Sai Sudharsan",
+      "profilePath": "/players/2490cf68-4516-4584-a902-2e6ac93205b6/sai-sudharsan",
+      "status": "Retained",
+      "role": "Batter",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹8.5 Cr"
+    },
+    {
+      "rowIndex": 8,
+      "rank": "8",
+      "playerName": "Jason Holder",
+      "profilePath": "/players/5b6136f8-f26e-459c-b36a-469b0925a61a/jason-holder",
+      "status": "Retained",
+      "role": "All-Rounder",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹7 Cr"
+    },
+    {
+      "rowIndex": 9,
+      "rank": "9",
+      "playerName": "Harshal Patel",
+      "profilePath": "/players/64be54ad-4625-4219-9cd2-83bbee85696d/harshal-patel",
+      "status": "Traded",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹4 Cr"
+    },
+    {
+      "rowIndex": 10,
+      "rank": "10",
+      "playerName": "Rahul Tewatia",
+      "profilePath": "/players/9c8052c8-90e4-47a2-84fe-24987680f25d/rahul-tewatia",
+      "status": "Retained",
+      "role": "Batter",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹4 Cr"
+    },
+    {
+      "rowIndex": 11,
+      "rank": "11",
+      "playerName": "Anrich Nortje",
+      "profilePath": "/players/a66b938f-2cd6-481f-8bef-a3377b02585a/anrich-nortje",
+      "status": "New",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹3.2 Cr"
+    },
+    {
+      "rowIndex": 12,
+      "rank": "12",
+      "playerName": "Washington Sundar",
+      "profilePath": "/players/08f1c873-bfd0-438f-8b78-02286f5e96b1/washington-sundar",
+      "status": "Retained",
+      "role": "All-Rounder",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹3.2 Cr"
+    },
+    {
+      "rowIndex": 13,
+      "rank": "13",
+      "playerName": "Tom Banton",
+      "profilePath": "/players/9a38f9bd-cde9-4a0c-8517-1bcea2fbbf85/tom-banton",
+      "status": "Retained",
+      "role": "Batter",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 14,
+      "rank": "14",
+      "playerName": "Sai Kishore",
+      "profilePath": "/players/72ecc618-a84d-4367-8495-2c2e61dc0a34/sai-kishore",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 15,
+      "rank": "15",
+      "playerName": "Glenn Phillips",
+      "profilePath": "/players/004f9901-2617-4c4e-9631-1920b062ffdf/glenn-phillips",
+      "status": "Retained",
+      "role": "Batter",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 16,
+      "rank": "16",
+      "playerName": "Arshad Khan",
+      "profilePath": "/players/8a2833b0-63de-40e2-b6b9-d155205e232f/arshad-khan",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹1.3 Cr"
+    },
+    {
+      "rowIndex": 17,
+      "rank": "17",
+      "playerName": "Suryansh Shedge",
+      "profilePath": "/players/1d256f2b-20f5-467f-a413-16be0f76f61b/suryansh-shedge",
+      "status": "Traded",
+      "role": "Batter",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 18,
+      "rank": "18",
+      "playerName": "Ashok Sharma",
+      "profilePath": "/players/b1a13f57-99f3-4881-8839-54ef3464151b/ashok-sharma",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹0.9 Cr"
+    },
+    {
+      "rowIndex": 19,
+      "rank": "19",
+      "playerName": "Jayant Yadav",
+      "profilePath": "/players/e2c6e6e9-78b9-480b-a4b5-2de088b74e34/jayant-yadav",
+      "status": "Retained",
+      "role": "All-Rounder",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 20,
+      "rank": "20",
+      "playerName": "Kumar Kushagra",
+      "profilePath": "/players/43bbd0a9-8e3d-427d-8b32-348117b59d4c/kumar-kushagra",
+      "status": "Retained",
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹0.65 Cr"
+    },
+    {
+      "rowIndex": 21,
+      "rank": "21",
+      "playerName": "Md Kounain Quraishi",
+      "profilePath": null,
+      "status": "New",
+      "role": "All-Rounder",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 22,
+      "rank": "22",
+      "playerName": "Yash Rathod",
+      "profilePath": null,
+      "status": "New",
+      "role": "All-Rounder",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 23,
+      "rank": "23",
+      "playerName": "Anuj Rawat",
+      "profilePath": "/players/4395eddf-c4f4-4c26-aa24-1be56d300316/anuj-rawat",
+      "status": "Retained",
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 24,
+      "rank": "24",
+      "playerName": "Nishant Sindhu",
+      "profilePath": "/players/483bfe9a-e492-45b2-a374-0b1224e57f0f/nishant-sindhu",
+      "status": "Retained",
+      "role": "Batter",
+      "isCapped": false,
+      "cappedLabelPresent": false,
+      "priceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 25,
+      "rank": "25",
+      "playerName": "Manav Suthar",
+      "profilePath": "/players/6a13cdfc-c157-4ce2-9364-e2e408e41ceb/manav-suthar",
+      "status": "Retained",
+      "role": "Bowler",
+      "isCapped": true,
+      "cappedLabelPresent": true,
+      "priceDisplay": "₹0.3 Cr"
+    }
+  ]
+}

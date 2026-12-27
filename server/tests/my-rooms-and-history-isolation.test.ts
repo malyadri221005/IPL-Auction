@@ -7,6 +7,24 @@ describe('My Rooms and History Isolation Verification', () => {
   let genuineRoomCode = '';
 
   beforeAll(async () => {
+    // 0. Ensure system-bot-host-id exists cleanly on fresh test DBs
+    const existingBot = await prisma.user.findUnique({
+      where: { email: 'system-bot@auction.internal' },
+    });
+    if (existingBot && existingBot.id !== 'system-bot-host-id') {
+      await prisma.user.delete({ where: { id: existingBot.id } });
+    }
+    await prisma.user.upsert({
+      where: { id: 'system-bot-host-id' },
+      update: {},
+      create: {
+        id: 'system-bot-host-id',
+        name: 'System Auction Bot',
+        email: 'system-bot@auction.internal',
+        password_hash: 'disabled-system-bot-account',
+      },
+    });
+
     // 1. Create a genuine test user
     const user = await prisma.user.create({
       data: {

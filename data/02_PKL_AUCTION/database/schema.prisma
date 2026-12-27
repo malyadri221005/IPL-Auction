@@ -1,0 +1,68 @@
+// Isolated Prisma schema for Dataset 02: PKL (Pro Kabaddi League) Auction.
+// Expected database: `pkl_auction`
+// NEVER point PKL_AUCTION_DATABASE_URL at any IPL database.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../scripts/datasets/generated/pkl-auction-client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("PKL_AUCTION_DATABASE_URL")
+}
+
+model PklTeam {
+  id                  Int          @id @default(autoincrement())
+  team_code           String       @unique @db.VarChar(10)
+  team_name           String       @db.VarChar(100)
+  primary_color       String?      @db.VarChar(16)
+  secondary_color     String?      @db.VarChar(16)
+  season_stats_json   Json?
+  created_at          DateTime     @default(now())
+  updated_at          DateTime     @updatedAt
+  players             PklPlayer[]
+
+  @@map("pkl_teams")
+}
+
+model PklPlayer {
+  id                  String          @id @db.VarChar(64)
+  official_profile_id String?         @unique @db.VarChar(64)
+  player_name         String          @db.VarChar(150)
+  normalized_name     String          @db.VarChar(150)
+  team_id             Int?
+  role                String          @db.VarChar(60)
+  position_detail     String?         @db.VarChar(60)
+  nationality         String?         @db.VarChar(80)
+  is_overseas         Boolean         @default(false)
+  tier                String?         @db.VarChar(16)
+  category            String?         @db.VarChar(32)
+  base_price_inr      BigInt?
+  jersey_number       Int?
+  profile_url         String?         @db.VarChar(500)
+  data_status         String?         @db.VarChar(40)
+  created_at          DateTime        @default(now())
+  updated_at          DateTime        @updatedAt
+
+  team                PklTeam?        @relation(fields: [team_id], references: [id], onDelete: SetNull)
+  stats_records       PklPlayerStats[]
+
+  @@index([normalized_name])
+  @@index([team_id])
+  @@index([role])
+  @@map("pkl_players")
+}
+
+model PklPlayerStats {
+  id         Int       @id @default(autoincrement())
+  player_id  String    @db.VarChar(64)
+  season     String    @db.VarChar(32)
+  stats_json Json
+  updated_at DateTime  @updatedAt
+
+  player     PklPlayer @relation(fields: [player_id], references: [id], onDelete: Cascade)
+
+  @@unique([player_id, season])
+  @@map("pkl_player_stats")
+}

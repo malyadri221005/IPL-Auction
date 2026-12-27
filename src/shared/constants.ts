@@ -1,4 +1,4 @@
-import { FranchiseIdentity, RoomSettings, SportType } from './types';
+import { AuctionFormat, FranchiseIdentity, RoomSettings, SportType } from './types';
 import { PKL_FRANCHISES } from './pkl-player-data';
 
 /**
@@ -24,6 +24,36 @@ export function getMinAuctionParticipants(): number {
 
 export const MIN_AUCTION_PARTICIPANTS: number = getMinAuctionParticipants();
 export const MAX_ROOM_PARTICIPANTS = 30;
+export const MAX_MINI_AUCTION_MANAGERS = 10;
+
+/**
+ * Returns the minimum claimed official franchise managers required to start an
+ * IPL 2027 Mini Auction. Production strictly requires all 10 franchises (10/10).
+ * A non-production environment override or isolated TEST_ONLY fixture may lower the
+ * manager requirement for local testing.
+ */
+export function getRequiredMiniAuctionManagers(
+  miniConfig?: { configOrigin?: string; allowTestPartialLobby?: boolean } | null
+): number {
+  if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
+    const envMin =
+      process.env.NEXT_PUBLIC_MINI_AUCTION_MIN_MANAGERS ||
+      process.env.MINI_AUCTION_MIN_MANAGERS;
+    if (envMin && process.env.NODE_ENV === 'development') {
+      const parsed = parseInt(envMin, 10);
+      if (!isNaN(parsed) && parsed > 0) {
+        return Math.min(parsed, MAX_MINI_AUCTION_MANAGERS);
+      }
+    }
+    if (
+      process.env.MINI_AUCTION_ALLOW_PARTIAL_TEST === 'true' ||
+      (miniConfig?.configOrigin === 'TEST_ONLY' && miniConfig?.allowTestPartialLobby === true)
+    ) {
+      return 2;
+    }
+  }
+  return MAX_MINI_AUCTION_MANAGERS;
+}
 
 export const MIN_RESERVE_PER_SLOT_IPL = 20_00_000; // ₹20 Lakhs (IPL lowest base price)
 export const MIN_RESERVE_PER_SLOT_PKL = 9_00_000; // ₹9 Lakhs (PKL lowest base price)
@@ -99,6 +129,49 @@ export function getFranchisesForSport(sport: SportType = 'IPL'): FranchiseIdenti
 export function getSettingsForSport(sport: SportType = 'IPL'): RoomSettings {
   return sport === 'PKL' ? { ...DEFAULT_PKL_ROOM_SETTINGS } : { ...DEFAULT_ROOM_SETTINGS };
 }
+
+export function resolveAuctionFormat(sport?: SportType, format?: AuctionFormat): AuctionFormat {
+  if (format === 'PKL' || sport === 'PKL') return 'PKL';
+  if (format === 'IPL_2027_MINI') return 'IPL_2027_MINI';
+  return 'IPL_MEGA';
+}
+
+export const AUCTION_FORMAT_METADATA: Record<
+  AuctionFormat,
+  {
+    id: AuctionFormat;
+    label: string;
+    shortLabel: string;
+    sport: SportType;
+    subtitle: string;
+    defaultRoomName: string;
+  }
+> = {
+  IPL_MEGA: {
+    id: 'IPL_MEGA',
+    label: 'IPL Mega Auction',
+    shortLabel: 'IPL Mega',
+    sport: 'IPL',
+    subtitle: 'Full Player Pool • Custom Team Identities',
+    defaultRoomName: 'IPL Mega Auction',
+  },
+  IPL_2027_MINI: {
+    id: 'IPL_2027_MINI',
+    label: 'IPL 2027 Mini Auction',
+    shortLabel: 'IPL 2027 Mini',
+    sport: 'IPL',
+    subtitle: '10 Official Franchises • One Manager Per Team',
+    defaultRoomName: 'IPL 2027 Mini Auction',
+  },
+  PKL: {
+    id: 'PKL',
+    label: 'PKL Auction',
+    shortLabel: 'PKL Kabaddi',
+    sport: 'PKL',
+    subtitle: '12 Kabaddi Franchises • Starting 7 Builder',
+    defaultRoomName: 'PKL Pro Auction',
+  },
+};
 
 /**
  * Formats a currency amount into Indian Crore / Lakh string

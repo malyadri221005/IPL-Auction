@@ -1,0 +1,2055 @@
+{
+  "url": "https://www.iplt20.com/auction/2027/unsold",
+  "headers": [
+    "Rank",
+    "Player",
+    "Role",
+    "Capped",
+    "Base Price"
+  ],
+  "rows": [
+    {
+      "rowIndex": 1,
+      "rank": "1",
+      "playerName": "Jishan Adil",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 2,
+      "rank": "2",
+      "playerName": "Ruchit Ahir",
+      "profilePath": "/players/f4fba21e-0212-4637-8059-38b4d8cae682/ruchit-ahir",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 3,
+      "rank": "3",
+      "playerName": "Musaif Ajaz",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 4,
+      "rank": "4",
+      "playerName": "Pugazhendi Akash",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 5,
+      "rank": "5",
+      "playerName": "Atharva Ankolekar",
+      "profilePath": "/players/5927d16d-7590-4198-b80e-d0a91688826d/atharva-ankolekar",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 6,
+      "rank": "6",
+      "playerName": "Eden Apple Tom",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 7,
+      "rank": "7",
+      "playerName": "KM Asif",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 8,
+      "rank": "8",
+      "playerName": "Arjun Azad",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 9,
+      "rank": "9",
+      "playerName": "Mohammed Azharuddeen",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 10,
+      "rank": "10",
+      "playerName": "Karthik B Nair",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 11,
+      "rank": "11",
+      "playerName": "Tom Balkin",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 12,
+      "rank": "12",
+      "playerName": "Dinesh Bana",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 13,
+      "rank": "13",
+      "playerName": "Siddhant Bansal",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 14,
+      "rank": "14",
+      "playerName": "Aman Bhadoriya",
+      "profilePath": "/players/2490cf68-4516-4584-a902-2e6ac93205b6/sai-sudharsan",
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 15,
+      "rank": "15",
+      "playerName": "Ishant Bhardwaj",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 16,
+      "rank": "16",
+      "playerName": "Sahil Bhaskar",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 17,
+      "rank": "17",
+      "playerName": "Yash Bhatia",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 18,
+      "rank": "18",
+      "playerName": "Nachiket Bhute",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 19,
+      "rank": "19",
+      "playerName": "Rahul Bhutra",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 20,
+      "rank": "20",
+      "playerName": "Rohan Bhutra",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 21,
+      "rank": "21",
+      "playerName": "Varun Bisht",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 22,
+      "rank": "22",
+      "playerName": "Jikku Bright",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 23,
+      "rank": "23",
+      "playerName": "Kunal Chandela",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 24,
+      "rank": "24",
+      "playerName": "Yuvraj Chaudhary",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 25,
+      "rank": "25",
+      "playerName": "Swastik Chhikara",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 26,
+      "rank": "26",
+      "playerName": "Parth Choudhary",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 27,
+      "rank": "27",
+      "playerName": "Ankit Dabas",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 28,
+      "rank": "28",
+      "playerName": "Yash Dabas",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 29,
+      "rank": "29",
+      "playerName": "Yash Dalal",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 30,
+      "rank": "30",
+      "playerName": "Matthew de Villiers",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 31,
+      "rank": "31",
+      "playerName": "Aarya Desai",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 32,
+      "rank": "32",
+      "playerName": "Harvik Desai",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 33,
+      "rank": "33",
+      "playerName": "Satvik Deswal",
+      "profilePath": "/players/7219d20c-4274-4611-8af1-f9af6c104fc4/satvik-deswal",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 34,
+      "rank": "34",
+      "playerName": "Deepesh Devendran",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 35,
+      "rank": "35",
+      "playerName": "Chiragvir Dhindsa",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 36,
+      "rank": "36",
+      "playerName": "Yash Dhull",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 37,
+      "rank": "37",
+      "playerName": "Praveen Dubey",
+      "profilePath": "/players/15281d08-fe87-429d-bb50-52d9032dbdda/praveen-dubey",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 38,
+      "rank": "38",
+      "playerName": "Sammar Gajjar",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 39,
+      "rank": "39",
+      "playerName": "Sayan Ghosh",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 40,
+      "rank": "40",
+      "playerName": "Money Grewal",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 41,
+      "rank": "41",
+      "playerName": "Shubhang Hegde",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 42,
+      "rank": "42",
+      "playerName": "M Hemanth Reddy",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 43,
+      "rank": "43",
+      "playerName": "Anshuman Hooda",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 44,
+      "rank": "44",
+      "playerName": "Sayed Irfan Aftab",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 45,
+      "rank": "45",
+      "playerName": "Mohammed Izhar",
+      "profilePath": "/players/249ba79f-6914-43ea-a573-8df1fbcdb614/mohammed-izhar",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 46,
+      "rank": "46",
+      "playerName": "Jay Jain",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 47,
+      "rank": "47",
+      "playerName": "Manit Jasrotia",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 48,
+      "rank": "48",
+      "playerName": "Aryan Juyal",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 49,
+      "rank": "49",
+      "playerName": "Yash Kadam",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 50,
+      "rank": "50",
+      "playerName": "Kumar Kartikeya",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 51,
+      "rank": "51",
+      "playerName": "Vidwath Kaverappa",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 52,
+      "rank": "52",
+      "playerName": "Shubham Khajuria",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 53,
+      "rank": "53",
+      "playerName": "Ajay Kookana",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 54,
+      "rank": "54",
+      "playerName": "Tanush Kotian",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 55,
+      "rank": "55",
+      "playerName": "Amit Kumar",
+      "profilePath": "/players/b4b4d8e5-714e-4985-8f7b-85a0253637d5/amit-kumar",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 56,
+      "rank": "56",
+      "playerName": "Ankit Kumar",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 57,
+      "rank": "57",
+      "playerName": "Dheeraj Kumar",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 58,
+      "rank": "58",
+      "playerName": "Ramesh Kumar",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 59,
+      "rank": "59",
+      "playerName": "Rohit Kumar",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 60,
+      "rank": "60",
+      "playerName": "Sunil Kumar",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 61,
+      "rank": "61",
+      "playerName": "Vijay Kumar",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 62,
+      "rank": "62",
+      "playerName": "Rohan Kunnummal",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 63,
+      "rank": "63",
+      "playerName": "Dev Lakra",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 64,
+      "rank": "64",
+      "playerName": "Karan Lal",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 65,
+      "rank": "65",
+      "playerName": "Danish Malewar",
+      "profilePath": "/players/573b5a8d-0c09-4d9c-b49f-efc0b34b6c1e/danish-malewar",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 66,
+      "rank": "66",
+      "playerName": "Vihaan Malhotra",
+      "profilePath": "/players/a6a84974-f373-47c0-99d4-66e545c7cff7/vihaan-malhotra",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 67,
+      "rank": "67",
+      "playerName": "Ajay Mandal",
+      "profilePath": "/players/14944865-9494-455c-b339-cff5b8b039eb/ajay-mandal",
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 68,
+      "rank": "68",
+      "playerName": "Parush Mandal",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 69,
+      "rank": "69",
+      "playerName": "Abhinav Manohar",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 70,
+      "rank": "70",
+      "playerName": "Mayank Markande",
+      "profilePath": "/players/d8ef30f9-0585-41b6-9fa1-52446fd5bfb6/mayank-markande",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 71,
+      "rank": "71",
+      "playerName": "Robin Minz",
+      "profilePath": "/players/7ab8ba6e-986e-4fd9-b149-fcfc6c816c36/robin-minz",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 72,
+      "rank": "72",
+      "playerName": "Shikhar Mohan",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 73,
+      "rank": "73",
+      "playerName": "Aman Mokhade",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 74,
+      "rank": "74",
+      "playerName": "Atif Mushtaq",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 75,
+      "rank": "75",
+      "playerName": "M Nidheesh",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 76,
+      "rank": "76",
+      "playerName": "Khairullah Nikmal",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 77,
+      "rank": "77",
+      "playerName": "Vishal Nishad",
+      "profilePath": "/players/3ff99b8d-72f2-49b8-8dad-9270faa16b79/vishal-nishad",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 78,
+      "rank": "78",
+      "playerName": "Salman Nizar",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 79,
+      "rank": "79",
+      "playerName": "Jitender Pal",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 80,
+      "rank": "80",
+      "playerName": "Aryan Pandey",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 81,
+      "rank": "81",
+      "playerName": "Harvansh Pangalia",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 82,
+      "rank": "82",
+      "playerName": "Khilan Patel",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 83,
+      "rank": "83",
+      "playerName": "Mayur Patel",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 84,
+      "rank": "84",
+      "playerName": "Safvan Patel",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 85,
+      "rank": "85",
+      "playerName": "Abhishek Pathak",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 86,
+      "rank": "86",
+      "playerName": "Gideon Peters",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 87,
+      "rank": "87",
+      "playerName": "Vignesh Puthur",
+      "profilePath": "/players/b91c2efe-3c0b-4f84-b5aa-c3f628414481/vignesh-puthur",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 88,
+      "rank": "88",
+      "playerName": "Pranav Ragavendra",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 89,
+      "rank": "89",
+      "playerName": "Aniket Rahal",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 90,
+      "rank": "90",
+      "playerName": "Tushar Raheja",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 91,
+      "rank": "91",
+      "playerName": "Arbind Rai",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 92,
+      "rank": "92",
+      "playerName": "Rahul Raj Namala",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 93,
+      "rank": "93",
+      "playerName": "Harsh Raj",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 94,
+      "rank": "94",
+      "playerName": "R Rajkumar",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 95,
+      "rank": "95",
+      "playerName": "Arjun Rajput",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 96,
+      "rank": "96",
+      "playerName": "Rishabh Rajput",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 97,
+      "rank": "97",
+      "playerName": "Satyanarayana Raju",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 98,
+      "rank": "98",
+      "playerName": "Jitender Rana",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 99,
+      "rank": "99",
+      "playerName": "Mohit Rathee",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 100,
+      "rank": "100",
+      "playerName": "Aditya Raval",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 101,
+      "rank": "101",
+      "playerName": "Mopada Ravikiran",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 102,
+      "rank": "102",
+      "playerName": "Mayank Rawat",
+      "profilePath": "/players/aa897886-742b-4030-9ab3-41758c120eb2/mayank-rawat",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 103,
+      "rank": "103",
+      "playerName": "Rakshan Readdi",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 104,
+      "rank": "104",
+      "playerName": "R S Ambrish",
+      "profilePath": "/players/8bbcc84c-f7cd-43ea-af3b-3ed0b400924d/rs-ambrish",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 105,
+      "rank": "105",
+      "playerName": "Balasubramaniam Sachin",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 106,
+      "rank": "106",
+      "playerName": "Chetan Sakariya",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 107,
+      "rank": "107",
+      "playerName": "Sunny Sandhu",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 108,
+      "rank": "108",
+      "playerName": "Bipin Saurabh",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 109,
+      "rank": "109",
+      "playerName": "Aaryavir Sehwag",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 110,
+      "rank": "110",
+      "playerName": "Pavan Shankar",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 111,
+      "rank": "111",
+      "playerName": "Anmol Sharma",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 112,
+      "rank": "112",
+      "playerName": "Rituraj Sharma",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 113,
+      "rank": "113",
+      "playerName": "Sumit Sharma",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 114,
+      "rank": "114",
+      "playerName": "Vanshaj Sharma",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 115,
+      "rank": "115",
+      "playerName": "Yajas Sharma",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 116,
+      "rank": "116",
+      "playerName": "Atit Sheth",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 117,
+      "rank": "117",
+      "playerName": "Hrithik Shokeen",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 118,
+      "rank": "118",
+      "playerName": "Shivam Shukla",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 119,
+      "rank": "119",
+      "playerName": "Kartik Siddhu",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 120,
+      "rank": "120",
+      "playerName": "Jonty Sidhu",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 121,
+      "rank": "121",
+      "playerName": "Madhav Singh Pathania",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 122,
+      "rank": "122",
+      "playerName": "Kunal Singh Rathore",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 123,
+      "rank": "123",
+      "playerName": "Gurdeep Singh Sodhi",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 124,
+      "rank": "124",
+      "playerName": "Adarsh Singh",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 125,
+      "rank": "125",
+      "playerName": "Anirudh Singh",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 126,
+      "rank": "126",
+      "playerName": "Anmolpreet Singh",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 127,
+      "rank": "127",
+      "playerName": "Himmat Singh",
+      "profilePath": "/players/61761e27-5930-4284-a9b7-502207955b94/himmat-singh",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 128,
+      "rank": "128",
+      "playerName": "Jassinder Singh",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 129,
+      "rank": "129",
+      "playerName": "Rajandeep Singh",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 130,
+      "rank": "130",
+      "playerName": "Sanvir Singh",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 131,
+      "rank": "131",
+      "playerName": "Simarjeet Singh",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 132,
+      "rank": "132",
+      "playerName": "Swapnil Singh",
+      "profilePath": "/players/c1b305ff-79d3-4853-a5b7-5971414b6485/swapnil-singh",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 133,
+      "rank": "133",
+      "playerName": "Tejpreet Singh",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 134,
+      "rank": "134",
+      "playerName": "Tripuresh Singh",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 135,
+      "rank": "135",
+      "playerName": "Utkarsh Singh",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 136,
+      "rank": "136",
+      "playerName": "Ashish Siwach",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 137,
+      "rank": "137",
+      "playerName": "S Sooraj Varma",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 138,
+      "rank": "138",
+      "playerName": "Athish SR",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 139,
+      "rank": "139",
+      "playerName": "Ganesh Suthar",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 140,
+      "rank": "140",
+      "playerName": "Maxwell Swaminathan",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 141,
+      "rank": "141",
+      "playerName": "Ritik Tada",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 142,
+      "rank": "142",
+      "playerName": "Atharva Taide",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 143,
+      "rank": "143",
+      "playerName": "Hardik Tamore",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 144,
+      "rank": "144",
+      "playerName": "Harsh Tanna",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 145,
+      "rank": "145",
+      "playerName": "Abhinav Tejrana",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 146,
+      "rank": "146",
+      "playerName": "Naman Tiwari",
+      "profilePath": "/players/8ab2c3e0-a13a-46ca-805b-81a66912cc6a/naman-tiwari",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 147,
+      "rank": "147",
+      "playerName": "Harsh Tyagi",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 148,
+      "rank": "148",
+      "playerName": "Irfan ul-Haq",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 149,
+      "rank": "149",
+      "playerName": "Mohit Ulva",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 150,
+      "rank": "150",
+      "playerName": "Irfan Umair",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 151,
+      "rank": "151",
+      "playerName": "Luckyraj Vaghela",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 152,
+      "rank": "152",
+      "playerName": "Ashwanth Valthapa",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 153,
+      "rank": "153",
+      "playerName": "Ayush Vartak",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 154,
+      "rank": "154",
+      "playerName": "Manan Vohra",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 155,
+      "rank": "155",
+      "playerName": "Ajay Yadav",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 156,
+      "rank": "156",
+      "playerName": "Kuldip Yadav",
+      "profilePath": "/players/e2295c33-e3b2-4feb-b4d5-47a699903252/kuldip-yadav",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 157,
+      "rank": "157",
+      "playerName": "Lalit Yadav",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 158,
+      "rank": "158",
+      "playerName": "Mangesh Yadav",
+      "profilePath": "/players/9574e55f-de3f-45fe-9417-5ca502876b8c/mangesh-yadav",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 159,
+      "rank": "159",
+      "playerName": "Sachin Yadav",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 160,
+      "rank": "160",
+      "playerName": "Sumeir Zaveri",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.3 Cr"
+    },
+    {
+      "rowIndex": 161,
+      "rank": "161",
+      "playerName": "Joshua Brown",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.4 Cr"
+    },
+    {
+      "rowIndex": 162,
+      "rank": "162",
+      "playerName": "Amshi de Silva",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.4 Cr"
+    },
+    {
+      "rowIndex": 163,
+      "rank": "163",
+      "playerName": "Mahipal Lomror",
+      "profilePath": "/players/bd6945ff-904f-4e4b-af8b-7cb7b3e371a3/mahipal-lomror",
+      "role": "Batter",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.4 Cr"
+    },
+    {
+      "rowIndex": 164,
+      "rank": "164",
+      "playerName": "Jakeem Pollard",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.4 Cr"
+    },
+    {
+      "rowIndex": 165,
+      "rank": "165",
+      "playerName": "Andries Gous",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.5 Cr"
+    },
+    {
+      "rowIndex": 166,
+      "rank": "166",
+      "playerName": "Divansh Rawat",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.5 Cr"
+    },
+    {
+      "rowIndex": 167,
+      "rank": "167",
+      "playerName": "Navdeep Saini",
+      "profilePath": "/players/d1575619-7447-4911-943a-73bf6639e074/navdeep-saini",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.5 Cr"
+    },
+    {
+      "rowIndex": 168,
+      "rank": "168",
+      "playerName": "Ishant Sharma",
+      "profilePath": "/players/970b06bf-2a42-4c1a-8157-93036d0700bf/ishant-sharma",
+      "role": "Bowler",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.5 Cr"
+    },
+    {
+      "rowIndex": 169,
+      "rank": "169",
+      "playerName": "Jordan Thompson",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": false,
+      "basePriceDisplay": "₹0.5 Cr"
+    },
+    {
+      "rowIndex": 170,
+      "rank": "170",
+      "playerName": "Mayank Agarwal",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 171,
+      "rank": "171",
+      "playerName": "Taskin Ahmed",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 172,
+      "rank": "172",
+      "playerName": "Eathan Bosch",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 173,
+      "rank": "173",
+      "playerName": "Roston Chase",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 174,
+      "rank": "174",
+      "playerName": "Connor Esterhuizen",
+      "profilePath": "/players/e47a5a38-7d91-4709-a5bb-f3cb5995c268/connor-esterhuizen",
+      "role": "Wicketkeeper",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 175,
+      "rank": "175",
+      "playerName": "Dian Forrester",
+      "profilePath": "/players/fac47c06-8bae-4838-a576-7f158d52f663/dian-forrester",
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 176,
+      "rank": "176",
+      "playerName": "Chris Green",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 177,
+      "rank": "177",
+      "playerName": "Arab Gul",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 178,
+      "rank": "178",
+      "playerName": "Sam Harper",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 179,
+      "rank": "179",
+      "playerName": "Jordan Hermann",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 180,
+      "rank": "180",
+      "playerName": "Deepak Hooda",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 181,
+      "rank": "181",
+      "playerName": "Shamim Hossain",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 182,
+      "rank": "182",
+      "playerName": "Tawhid Hridoy",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 183,
+      "rank": "183",
+      "playerName": "Sineth Jayawardena",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 184,
+      "rank": "184",
+      "playerName": "Dilshan Madushanka",
+      "profilePath": "/players/70384a8b-3619-40d2-a18b-559bcb991664/dilshan-madushanka",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 185,
+      "rank": "185",
+      "playerName": "Hasan Mahmud",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 186,
+      "rank": "186",
+      "playerName": "Umran Malik",
+      "profilePath": "/players/ae1abc5f-f213-44af-9d0a-04c84b951b50/umran-malik",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 187,
+      "rank": "187",
+      "playerName": "Kwena Maphaka",
+      "profilePath": "/players/d2d60aff-246c-44fa-973f-e036b63071e2/kwena-maphaka",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 188,
+      "rank": "188",
+      "playerName": "Shivam Mavi",
+      "profilePath": "/players/fe31dc03-3e9a-4917-afdb-f62828cc2536/shivam-mavi",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 189,
+      "rank": "189",
+      "playerName": "Nqobani Mokoena",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 190,
+      "rank": "190",
+      "playerName": "Blessing Muzarabani",
+      "profilePath": "/players/c7608f6f-661b-4043-bd43-efdf88e3b79c/blessing-muzarabani",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 191,
+      "rank": "191",
+      "playerName": "Karun Nair",
+      "profilePath": "/players/472104a1-11b0-4f9a-a7d9-bf9685ba880f/karun-nair",
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 192,
+      "rank": "192",
+      "playerName": "Pathum Nissanka",
+      "profilePath": "/players/7f31f192-224c-4d6c-aa27-c11d4a84857c/pathum-nissanka",
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 193,
+      "rank": "193",
+      "playerName": "Matthew Potts",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 194,
+      "rank": "194",
+      "playerName": "Pavan Rathnayake",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 195,
+      "rank": "195",
+      "playerName": "Tim Robinson",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 196,
+      "rank": "196",
+      "playerName": "Kuldeep Sen",
+      "profilePath": "/players/2781c422-4201-4d31-9042-f7f02e6c72bf/kuldeep-sen",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 197,
+      "rank": "197",
+      "playerName": "Jason Smith",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 198,
+      "rank": "198",
+      "playerName": "Shamar Springer",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 199,
+      "rank": "199",
+      "playerName": "Reece Topley",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 200,
+      "rank": "200",
+      "playerName": "Lizaad Williams",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹0.75 Cr"
+    },
+    {
+      "rowIndex": 201,
+      "rank": "201",
+      "playerName": "Ottneil Baartman",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 202,
+      "rank": "202",
+      "playerName": "Matthew Fisher",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 203,
+      "rank": "203",
+      "playerName": "Zak Foulkes",
+      "profilePath": "/players/ca84de69-27d0-4852-9956-0ea88e86f599/zak-foulkes",
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 204,
+      "rank": "204",
+      "playerName": "Duan Jansen",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 205,
+      "rank": "205",
+      "playerName": "Mohammad Nabi",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 206,
+      "rank": "206",
+      "playerName": "Maheesh Theekshana",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 207,
+      "rank": "207",
+      "playerName": "Blair Tickner",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 208,
+      "rank": "208",
+      "playerName": "Dunith Wellalage",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 209,
+      "rank": "209",
+      "playerName": "Umesh Yadav",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1 Cr"
+    },
+    {
+      "rowIndex": 210,
+      "rank": "210",
+      "playerName": "Matthew Forde",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1.25 Cr"
+    },
+    {
+      "rowIndex": 211,
+      "rank": "211",
+      "playerName": "George Linde",
+      "profilePath": "/players/89371fe9-32cb-40b7-ab98-de023186e9ed/george-linde",
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1.25 Cr"
+    },
+    {
+      "rowIndex": 212,
+      "rank": "212",
+      "playerName": "Billy Stanlake",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1.25 Cr"
+    },
+    {
+      "rowIndex": 213,
+      "rank": "213",
+      "playerName": "Allah Mohammad Ghazanfar",
+      "profilePath": "/players/dbdecfdc-6207-42c0-a89d-1f043038ff71/am-ghazanfar",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1.5 Cr"
+    },
+    {
+      "rowIndex": 214,
+      "rank": "214",
+      "playerName": "Keemo Paul",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1.5 Cr"
+    },
+    {
+      "rowIndex": 215,
+      "rank": "215",
+      "playerName": "Daniel Sams",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹1.5 Cr"
+    },
+    {
+      "rowIndex": 216,
+      "rank": "216",
+      "playerName": "Jayden Seales",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹1.5 Cr"
+    },
+    {
+      "rowIndex": 217,
+      "rank": "217",
+      "playerName": "Gerald Coetzee",
+      "profilePath": "/players/5b07d6b6-23e1-4437-840d-f06f5da0c57b/gerald-coetzee",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 218,
+      "rank": "218",
+      "playerName": "Devon Conway",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 219,
+      "rank": "219",
+      "playerName": "Fazalhaq Farooqi",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 220,
+      "rank": "220",
+      "playerName": "Rahmanullah Gurbaz",
+      "profilePath": null,
+      "role": "Wicketkeeper",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 221,
+      "rank": "221",
+      "playerName": "Wanindu Hasaranga",
+      "profilePath": "/players/76d02e46-ac83-4f34-80c3-20c0608e59c3/wanindu-hasaranga",
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 222,
+      "rank": "222",
+      "playerName": "Bevon Jacobs",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 223,
+      "rank": "223",
+      "playerName": "Adam Milne",
+      "profilePath": "/players/13688f33-8fe1-4989-8dff-2124c28547e6/adam-milne",
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 224,
+      "rank": "224",
+      "playerName": "Daryl Mitchell",
+      "profilePath": null,
+      "role": "Batter",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 225,
+      "rank": "225",
+      "playerName": "Wiaan Mulder",
+      "profilePath": null,
+      "role": "All-Rounder",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 226,
+      "rank": "226",
+      "playerName": "Will O'Rourke",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    },
+    {
+      "rowIndex": 227,
+      "rank": "227",
+      "playerName": "Mujeeb Ur Rahman",
+      "profilePath": null,
+      "role": "Bowler",
+      "isCapped": true,
+      "basePriceDisplay": "₹2 Cr"
+    }
+  ]
+}

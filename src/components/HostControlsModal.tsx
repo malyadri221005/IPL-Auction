@@ -18,6 +18,7 @@ interface HostControlsModalProps {
   isPaused: boolean;
   currentStage?: WorkflowStage;
   auctionState?: AuctionState | null;
+  isMiniAuction?: boolean;
   participants: Participant[];
   currentUserId: string;
   onPause: () => void;
@@ -34,6 +35,7 @@ export const HostControlsModal: React.FC<HostControlsModalProps> = ({
   isPaused,
   currentStage = 'main_auction',
   auctionState,
+  isMiniAuction = false,
   participants,
   currentUserId,
   onPause,
@@ -45,15 +47,25 @@ export const HostControlsModal: React.FC<HostControlsModalProps> = ({
   onTransitionStage,
   onClose,
 }) => {
-  const stages: { key: WorkflowStage; label: string; number: string }[] = [
-    { key: 'main_auction', label: '1. Live Main Auction', number: '1' },
-    { key: 'unsold_auction', label: '2. Unsold Player Auction', number: '2' },
-    { key: 'trading_window', label: '3. Player Trading Window', number: '3' },
-    { key: 'squad_evaluation', label: '4. Complete Squad Evaluation', number: '4' },
-    { key: 'playing_xi_selection', label: '5. Playing XI Selection', number: '5' },
-    { key: 'playing_xi_evaluation', label: '6. Statistical Playing XI Rankings', number: '6' },
-    { key: 'championship_recap', label: '7. Final Recap & Awards', number: '7' },
-  ];
+  const stages: { key: WorkflowStage; label: string; number: string }[] = isMiniAuction
+    ? [
+        { key: 'main_auction', label: '1. Round 1 – Main Auction', number: '1' },
+        { key: 'round2_selection', label: '2. Round 2 – Franchise Player Selection', number: '2' },
+        { key: 'unsold_auction', label: '3. Round 2 – Accelerated Auction', number: '3' },
+        { key: 'squad_evaluation', label: '4. Final Evaluation', number: '4' },
+        { key: 'playing_xi_selection', label: '5. Playing XI Selection', number: '5' },
+        { key: 'playing_xi_evaluation', label: '6. Statistical Playing XI Rankings', number: '6' },
+        { key: 'championship_recap', label: '7. Final Recap & Awards', number: '7' },
+      ]
+    : [
+        { key: 'main_auction', label: '1. Live Main Auction', number: '1' },
+        { key: 'unsold_auction', label: '2. Unsold Player Auction', number: '2' },
+        { key: 'trading_window', label: '3. Player Trading Window', number: '3' },
+        { key: 'squad_evaluation', label: '4. Complete Squad Evaluation', number: '4' },
+        { key: 'playing_xi_selection', label: '5. Playing XI Selection', number: '5' },
+        { key: 'playing_xi_evaluation', label: '6. Statistical Playing XI Rankings', number: '6' },
+        { key: 'championship_recap', label: '7. Final Recap & Awards', number: '7' },
+      ];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
@@ -129,6 +141,7 @@ export const HostControlsModal: React.FC<HostControlsModalProps> = ({
               {stages.map(s => {
                 const isActive = currentStage === s.key;
                 const r1Done = Boolean(auctionState?.round1_completed);
+                const r2SelDone = Boolean(auctionState?.round2_selection_completed);
                 const r2Done = Boolean(auctionState?.round2_completed);
                 const tradingDone = Boolean(auctionState?.trading_completed);
                 const tradingStarted = Boolean(auctionState?.trading_started);
@@ -136,14 +149,20 @@ export const HostControlsModal: React.FC<HostControlsModalProps> = ({
                 let isAllowed = !isActive;
                 if (s.key === 'main_auction') {
                   isAllowed = false;
+                } else if (s.key === 'round2_selection') {
+                  isAllowed = isMiniAuction && r1Done && !r2SelDone && !r2Done && !isActive;
                 } else if (s.key === 'unsold_auction') {
-                  isAllowed = r1Done && !r2Done && !isActive;
+                  isAllowed = isMiniAuction
+                    ? r1Done && r2SelDone && !r2Done && !isActive
+                    : r1Done && !r2Done && !isActive;
                 } else if (s.key === 'trading_window') {
-                  isAllowed = r1Done && r2Done && !tradingStarted && !tradingDone && !isActive;
+                  isAllowed = !isMiniAuction && r1Done && r2Done && !tradingStarted && !tradingDone && !isActive;
                 } else if (s.key === 'squad_evaluation') {
                   isAllowed = r1Done && r2Done && (currentStage === 'trading_window' || currentStage === 'unsold_auction' || currentStage === 'main_auction') && !isActive;
                 } else if (s.key === 'playing_xi_selection') {
-                  isAllowed = r1Done && r2Done && (currentStage === 'trading_window' || currentStage === 'squad_evaluation') && !isActive;
+                  isAllowed = isMiniAuction
+                    ? r1Done && r2Done && currentStage === 'squad_evaluation' && !isActive
+                    : r1Done && r2Done && (currentStage === 'trading_window' || currentStage === 'squad_evaluation') && !isActive;
                 } else if (s.key === 'playing_xi_evaluation') {
                   isAllowed = r1Done && r2Done && (currentStage === 'squad_evaluation' || currentStage === 'playing_xi_selection') && !isActive;
                 } else if (s.key === 'championship_recap') {

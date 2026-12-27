@@ -5,11 +5,18 @@ import { useParams, useRouter } from 'next/navigation';
 import { getSocket } from '@/lib/socket';
 import { apiFetch } from '@/lib/api';
 import {
+  getAuthSession,
+  setClientAuthState,
+  clearClientAuthState,
+  clearAuthRedirectGuard,
+} from '@/lib/auth-client';
+import {
   AuctionResults,
   AuctionState,
   AuctionTerminatedPayload,
   ChatMessage,
   FranchiseIdentity,
+  MiniAuctionRoomState,
   Participant,
   Reaction,
   RoomSettings,
@@ -19,9 +26,11 @@ import {
   TradeTransaction,
   PlayingXISubmission,
   CommentaryEvent,
+  EliteBidChallengePublicState,
   Player,
+  Round2SelectionSummary,
 } from '@/shared/types';
-import { DEFAULT_ROOM_SETTINGS, FRANCHISE_PRESETS, OFFICIAL_IPL_FRANCHISES, formatCurrency, getMinAuctionParticipants, MIN_AUCTION_PARTICIPANTS } from '@/shared/constants';
+import { DEFAULT_ROOM_SETTINGS, FRANCHISE_PRESETS, OFFICIAL_IPL_FRANCHISES, formatCurrency, getMinAuctionParticipants, MIN_AUCTION_PARTICIPANTS, resolveAuctionFormat } from '@/shared/constants';
 import { ALL_PLAYERS } from '@/shared/player-data';
 import { ALL_PKL_PLAYERS } from '@/shared/pkl-player-data';
 import { validateAuctionStart } from '@/shared/validation';
@@ -39,16 +48,20 @@ import { HostControlsModal } from '@/components/HostControlsModal';
 import { ResultsView } from '@/components/ResultsView';
 import { FranchiseLogo } from '@/components/FranchiseLogo';
 import { AudioSettingsModal } from '@/components/AudioSettingsModal';
+import { MiniAuctionLobbySetup } from '@/components/MiniAuctionLobbySetup';
+import { MiniAuctionEvaluationView } from '@/components/MiniAuctionEvaluationView';
 
 // Stage & Analytics Components
 import { PlayerSpotlight } from '@/components/PlayerSpotlight';
 import { PlayerDossierModal } from '@/components/PlayerDossierModal';
 import { UnsoldAuctionBoard } from '@/components/UnsoldAuctionBoard';
+import { Round2SelectionBoard } from '@/components/Round2SelectionBoard';
 import { TradingWindowView } from '@/components/TradingWindowView';
 import { SquadEvaluationView } from '@/components/SquadEvaluationView';
 import { ManagerLeaderboardView } from '@/components/ManagerLeaderboardView';
 import { PlayingXIBuilder } from '@/components/PlayingXIBuilder';
 import { PlayingXILeaderboardView } from '@/components/PlayingXILeaderboardView';
+import { EliteBidChallengeModal } from '@/components/EliteBidChallengeModal';
 
 import {
   Copy,
@@ -87,11 +100,14 @@ export default function RoomPage() {
   const [isJoined, setIsJoined] = useState(false);
   const [isConnected, setIsConnected] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [roomFullError, setRoomFullError] = useState<string | null>(null);
 
   // Room State
+  const [roomName, setRoomName] = useState<string>('');
   const [settings, setSettings] = useState<RoomSettings>(DEFAULT_ROOM_SETTINGS);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [auctionState, setAuctionState] = useState<AuctionState | null>(null);
+  const [miniAuctionState, setMiniAuctionState] = useState<MiniAuctionRoomState | null>(null);
   const [results, setResults] = useState<AuctionResults | null>(null);
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [reactions, setReactions] = useState<Reaction[]>([]);
@@ -101,6 +117,8 @@ export default function RoomPage() {
   const [pendingTradeOffers, setPendingTradeOffers] = useState<TradeOffer[]>([]);
   const [playingXISubmissions, setPlayingXISubmissions] = useState<PlayingXISubmission[]>([]);
   const [commentaryEvents, setCommentaryEvents] = useState<CommentaryEvent[]>([]);
+  const [eliteChallenge, setEliteChallenge] = useState<EliteBidChallengePublicState | null>(null);
+  const [eliteRemainingMs, setEliteRemainingMs] = useState<number | null>(null);
 
   // Modals & Drawers
   const [isPoolModalOpen, setIsPoolModalOpen] = useState(false);
@@ -130,6 +148,12 @@ export default function RoomPage() {
 
   const isHost = currentUser?.is_host || false;
   const isSpectator = currentUser?.is_spectator || false;
+  const auctionFormat = useMemo(
+    () => resolveAuctionFormat(settings.sport_type, settings.auction_format),
+    [settings.sport_type, settings.auction_format]
+  );
+  const isMiniAuction = auctionFormat === 'IPL_2027_MINI';
+  const isPkl = auctionFormat === 'PKL';
 
   // Active workflow stage
   const currentStage: WorkflowStage = useMemo(() => {
@@ -146,21 +170,22 @@ export default function RoomPage() {
     const cleanups: Array<() => void> = [];
 
     // Verify user authentication via centralized authenticated api client
-    apiFetch('/api/auth/me')
-      .then(({ ok, data }) => {
+    getAuthSession()
+      .then(({ ok, status, data }) => {
         if (!active) return;
         if (!ok || !data?.authenticated || !data?.user) {
+          if ((ok && data?.authenticated === false) || status === 401) {
+            clearClientAuthState();
+          }
           router.replace(`/login?redirect=/room/${roomCode}`);
           return;
         }
 
         const user = data.user;
+        clearAuthRedirectGuard();
+        setClientAuthState(user, data.socket_token);
         setSessionId(user.id);
         setDisplayName(user.name);
-
-        if (data.socket_token) {
-          try { localStorage.setItem('ipl_session_token', data.socket_token); } catch { }
-        }
 
         const socket = getSocket(data.socket_token);
 
@@ -182,9 +207,19 @@ export default function RoomPage() {
         };
 
         const onStateSync = (payload: any) => {
+          setRoomFullError(null);
+          if (payload.room_name) setRoomName(payload.room_name);
           setSettings(payload.settings);
           setParticipants(payload.participants);
           setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
+          if (payload.mini_auction_state !== undefined) {
+            setMiniAuctionState(payload.mini_auction_state);
+          }
           if (payload.results !== undefined) setResults(payload.results);
           if (payload.trades) setCompletedTrades(payload.trades);
           if (payload.pending_trade_offers) setPendingTradeOffers(payload.pending_trade_offers);
@@ -234,6 +269,11 @@ export default function RoomPage() {
 
         const onBidSuccess = (payload: any) => {
           setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
           soundFX.playBid();
           voiceCommentary.cancelClosingAnnouncement();
           const el = document.getElementById('accessibility-announcer');
@@ -250,6 +290,11 @@ export default function RoomPage() {
 
         const onPlayerSold = (payload: any) => {
           setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
           soundFX.playGavel();
           voiceCommentary.cancelClosingAnnouncement();
           const winningTeam = payload.winner?.team_name || payload.winner?.franchise?.name || 'the winning franchise';
@@ -277,6 +322,11 @@ export default function RoomPage() {
 
         const onPlayerUnsold = (payload: any) => {
           setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
           soundFX.playGavel();
           voiceCommentary.cancelClosingAnnouncement();
           if (payload.player && lastUnsoldPlayerId.current !== payload.player.id) {
@@ -305,6 +355,11 @@ export default function RoomPage() {
           setDismissedResultPlayerId(null);
           if (payload?.auction_state) {
             setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
           } else if (payload?.player) {
             setAuctionState(prev => (prev ? { ...prev, current_player: payload.player, phase: 'announcing' } : prev));
           }
@@ -315,6 +370,11 @@ export default function RoomPage() {
           setDismissedResultPlayerId(null);
           if (payload?.auction_state) {
             setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
           } else if (payload?.player) {
             setAuctionState(prev =>
               prev
@@ -424,6 +484,22 @@ export default function RoomPage() {
 
         const onStageTransitioned = (payload: any) => {
           setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
+        };
+
+        const onRound2SelectionUpdated = (summary: Round2SelectionSummary) => {
+          setAuctionState(prev =>
+            prev
+              ? {
+                ...prev,
+                round2_selection: summary,
+              }
+              : prev
+          );
         };
 
         const onCommentaryBroadcast = (comment: CommentaryEvent) => {
@@ -455,6 +531,48 @@ export default function RoomPage() {
           ]);
         };
 
+        const onEliteChallengeSync = (state: EliteBidChallengePublicState | null) => {
+          setEliteChallenge(state);
+          if (state) {
+            setEliteRemainingMs(Math.max(0, state.deadline_at - state.server_time));
+          } else {
+            setEliteRemainingMs(null);
+          }
+        };
+
+        const onEliteChallengeAck = (payload: { state: EliteBidChallengePublicState }) => {
+          setEliteChallenge(payload.state);
+        };
+
+        const onEliteChallengeStatus = (payload: {
+          challenge_id: string;
+          responded_count: number;
+          total_eligible_count: number;
+        }) => {
+          setEliteChallenge(prev =>
+            prev && prev.challenge_id === payload.challenge_id
+              ? {
+                  ...prev,
+                  responded_count: payload.responded_count,
+                  total_eligible_count: payload.total_eligible_count,
+                }
+              : prev
+          );
+        };
+
+        const onEliteChallengeTick = (payload: { challenge_id: string; remaining_ms: number }) => {
+          setEliteRemainingMs(payload.remaining_ms);
+        };
+
+        const onEliteChallengeResumed = (payload: { auction_state: AuctionState }) => {
+          setAuctionState(payload.auction_state);
+          if (payload.auction_state?.elite_challenge !== undefined) {
+            const ch = payload.auction_state.elite_challenge;
+            setEliteChallenge(ch ?? null);
+            setEliteRemainingMs(ch ? Math.max(0, ch.deadline_at - ch.server_time) : null);
+          }
+        };
+
         const onNewChat = (msg: ChatMessage) => {
           setChatMessages(prev => [...prev.slice(-49), msg]);
         };
@@ -464,6 +582,9 @@ export default function RoomPage() {
         };
 
         const onErrorMessage = (err: { message: string; code?: string }) => {
+          if (err?.code === 'ROOM_FULL') {
+            setRoomFullError(err.message);
+          }
           if (err?.code === 'AUCTION_TERMINATED') {
             setTerminationInfo(prev =>
               prev || {
@@ -503,11 +624,20 @@ export default function RoomPage() {
         socket.on('auction_ended', onAuctionEnded);
         socket.on('auction_terminated', onAuctionTerminated);
         socket.on('stage_transitioned', onStageTransitioned);
+        socket.on('round2_selection_updated', onRound2SelectionUpdated);
         socket.on('commentary_broadcast', onCommentaryBroadcast);
         socket.on('trade_offer_received', onTradeOfferReceived);
         socket.on('trade_offer_updated', onTradeOfferUpdated);
         socket.on('trade_executed', onTradeExecuted);
         socket.on('playing_xi_updated', onPlayingXIUpdated);
+        socket.on('elite_challenge_opened', onEliteChallengeSync);
+        socket.on('elite_challenge_state_sync', onEliteChallengeSync);
+        socket.on('elite_challenge_submission_ack', onEliteChallengeAck);
+        socket.on('elite_challenge_status_updated', onEliteChallengeStatus);
+        socket.on('elite_challenge_tick', onEliteChallengeTick);
+        socket.on('elite_challenge_results', onEliteChallengeSync);
+        socket.on('elite_challenge_tie_breaker', onEliteChallengeSync);
+        socket.on('elite_challenge_resumed', onEliteChallengeResumed);
         socket.on('new_chat', onNewChat);
         socket.on('new_reaction', onNewReaction);
         socket.on('error_message', onErrorMessage);
@@ -533,11 +663,20 @@ export default function RoomPage() {
           socket.off('auction_ended', onAuctionEnded);
           socket.off('auction_terminated', onAuctionTerminated);
           socket.off('stage_transitioned', onStageTransitioned);
+          socket.off('round2_selection_updated', onRound2SelectionUpdated);
           socket.off('commentary_broadcast', onCommentaryBroadcast);
           socket.off('trade_offer_received', onTradeOfferReceived);
           socket.off('trade_offer_updated', onTradeOfferUpdated);
           socket.off('trade_executed', onTradeExecuted);
           socket.off('playing_xi_updated', onPlayingXIUpdated);
+          socket.off('elite_challenge_opened', onEliteChallengeSync);
+          socket.off('elite_challenge_state_sync', onEliteChallengeSync);
+          socket.off('elite_challenge_submission_ack', onEliteChallengeAck);
+          socket.off('elite_challenge_status_updated', onEliteChallengeStatus);
+          socket.off('elite_challenge_tick', onEliteChallengeTick);
+          socket.off('elite_challenge_results', onEliteChallengeSync);
+          socket.off('elite_challenge_tie_breaker', onEliteChallengeSync);
+          socket.off('elite_challenge_resumed', onEliteChallengeResumed);
           socket.off('new_chat', onNewChat);
           socket.off('new_reaction', onNewReaction);
           socket.off('error_message', onErrorMessage);
@@ -791,8 +930,8 @@ export default function RoomPage() {
       : totalSportPoolSize;
 
   const startValidation = useMemo(() => {
-    return validateAuctionStart(currentUser, participants, settings, totalSportPoolSize);
-  }, [currentUser, participants, settings, totalSportPoolSize]);
+    return validateAuctionStart(currentUser, participants, settings, totalSportPoolSize, undefined, miniAuctionState);
+  }, [currentUser, participants, settings, totalSportPoolSize, miniAuctionState]);
 
   const canStart = startValidation.valid;
   const startValidationMessage = startValidation.reason || null;
@@ -978,6 +1117,43 @@ export default function RoomPage() {
     );
   }
 
+  if (roomFullError && !isJoined) {
+    return (
+      <div className="max-w-md mx-auto my-12 p-6 scoreboard-panel rounded-2xl border border-hammer/35 text-center space-y-4">
+        <div className="w-12 h-12 mx-auto rounded-full bg-hammer/15 border border-hammer/30 flex items-center justify-center text-hammer">
+          <Users className="w-6 h-6" />
+        </div>
+        <h2 className="font-display text-2xl font-black text-floodlight">ROOM CAPACITY FULL</h2>
+        <p className="text-xs text-floodlight-muted leading-relaxed">{roomFullError}</p>
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+          <button
+            type="button"
+            onClick={() => {
+              setRoomFullError(null);
+              const socket = getSocket();
+              socket.emit('room_join', {
+                room_code: roomCode,
+                display_name: displayName || 'Spectator',
+                session_id: sessionId,
+                is_spectator: true,
+              });
+            }}
+            className="px-5 py-2.5 rounded-pill bg-night-raised hover:bg-night-border border border-night-border text-floodlight text-xs font-bold transition-colors"
+          >
+            Join as Spectator
+          </button>
+          <button
+            type="button"
+            onClick={() => router.push('/join')}
+            className="px-5 py-2.5 rounded-pill bg-flare hover:bg-flare-hover text-[#17130A] text-xs font-bold transition-colors"
+          >
+            Back to Join
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (!isJoined || !auctionState) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-4">
@@ -1022,20 +1198,36 @@ export default function RoomPage() {
               </button>
             </div>
 
+            <span
+              className={`hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border shrink-0 ${
+                isPkl
+                  ? 'bg-purple-500/15 border-purple-400/40 text-purple-300'
+                  : isMiniAuction
+                    ? 'bg-sky-500/15 border-sky-400/40 text-sky-300'
+                    : 'bg-amber-500/15 border-amber-400/40 text-amber-300'
+              }`}
+            >
+              {isPkl ? 'PKL' : isMiniAuction ? 'IPL 2027 Mini' : 'IPL Mega'}
+            </span>
+
             {auctionState?.phase !== 'lobby' && (
               <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-flare/10 border border-flare/30 text-flare text-[11px] font-bold">
                 <span>
-                  {currentStage === 'trading_window'
-                    ? 'Trade Round'
-                    : currentStage === 'squad_evaluation' ||
-                      currentStage === 'playing_xi_selection' ||
-                      currentStage === 'playing_xi_evaluation' ||
-                      currentStage === 'championship_recap' ||
-                      auctionState?.phase === 'completed'
-                      ? 'Final Results'
-                      : auctionState?.round_number === 2
-                        ? `Round 2 · Player ${(auctionState?.current_player_index ?? 0) + 1} of ${auctionState?.total_pool_count ?? totalSportPoolSize}`
-                        : `Round 1 · Player ${(auctionState?.current_player_index ?? 0) + 1} of ${auctionState?.total_pool_count ?? totalSportPoolSize}`}
+                  {currentStage === 'round2_selection'
+                    ? 'Round 2 · Player Selection'
+                    : !isMiniAuction && currentStage === 'trading_window'
+                      ? 'Trade Round'
+                      : currentStage === 'squad_evaluation' ||
+                        currentStage === 'playing_xi_selection' ||
+                        currentStage === 'playing_xi_evaluation' ||
+                        currentStage === 'championship_recap' ||
+                        auctionState?.phase === 'completed'
+                        ? isMiniAuction
+                          ? 'Final Evaluation'
+                          : 'Final Results'
+                        : auctionState?.round_number === 2
+                          ? `Round 2 · Player ${(auctionState?.current_player_index ?? 0) + 1} of ${auctionState?.total_pool_count ?? totalSportPoolSize}`
+                          : `Round 1 · Player ${(auctionState?.current_player_index ?? 0) + 1} of ${auctionState?.total_pool_count ?? totalSportPoolSize}`}
                 </span>
                 {auctionState?.current_category &&
                   (currentStage === 'main_auction' || currentStage === 'unsold_auction') && (
@@ -1051,14 +1243,24 @@ export default function RoomPage() {
           <div className="flex items-center gap-2 min-w-0">
             {currentUser && !isSpectator && (
               <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-lg bg-night border border-night-border min-w-0">
-                <span
-                  className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full flex-shrink-0"
-                  style={{ backgroundColor: currentUser.team_color || '#DCC477' }}
-                />
+                {isMiniAuction && currentUser.franchise ? (
+                  <FranchiseLogo
+                    shortCode={currentUser.franchise.short_code}
+                    size={20}
+                    color={currentUser.franchise.color}
+                  />
+                ) : (
+                  <span
+                    className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: currentUser.team_color || currentUser.franchise?.color || '#DCC477' }}
+                  />
+                )}
                 <span className="font-bold text-[11px] sm:text-xs text-floodlight truncate max-w-[75px] min-[390px]:max-w-[105px] sm:max-w-[160px]">
-                  {currentUser.team_name || 'Setting Team...'}
+                  {isMiniAuction
+                    ? currentUser.franchise?.short_code || 'Pick Franchise'
+                    : currentUser.team_name || 'Setting Team...'}
                 </span>
-                <span className="text-flare font-mono font-black text-xs hidden sm:inline">
+                <span className="text-flare font-mono font-black text-xs hidden sm:inline tabular-nums">
                   {formatCurrency(currentUser.purse_remaining)}
                 </span>
               </div>
@@ -1120,8 +1322,54 @@ export default function RoomPage() {
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-1 sm:gap-2.5 text-[9px] sm:text-[11px] font-bold tracking-wider uppercase">
             {(() => {
               const r1Done = Boolean(auctionState.round1_completed);
+              const r2SelDone = Boolean(auctionState.round2_selection_completed);
               const r2Done = Boolean(auctionState.round2_completed);
               const tDone = Boolean(auctionState.trading_completed);
+
+              if (isMiniAuction) {
+                const miniActiveKey =
+                  currentStage === 'championship_recap' ||
+                    auctionState.phase === 'completed' ||
+                    currentStage === 'squad_evaluation' ||
+                    currentStage === 'playing_xi_selection' ||
+                    currentStage === 'playing_xi_evaluation'
+                    ? 'final'
+                    : currentStage === 'unsold_auction' || (auctionState.round_number === 2 && r2SelDone)
+                      ? 'round2_auction'
+                      : currentStage === 'round2_selection'
+                        ? 'round2_selection'
+                        : 'round1';
+
+                const miniSteps = [
+                  { key: 'round1', label: 'ROUND 1 · MAIN AUCTION', done: r1Done },
+                  { key: 'round2_selection', label: 'ROUND 2 · PLAYER SELECTION', done: r2SelDone },
+                  { key: 'round2_auction', label: 'ROUND 2 · ACCELERATED AUCTION', done: r2Done },
+                  { key: 'final', label: 'FINAL EVALUATION', done: auctionState.phase === 'completed' },
+                ];
+
+                return miniSteps.map((st, idx) => {
+                  const isActive = miniActiveKey === st.key;
+                  return (
+                    <React.Fragment key={st.key}>
+                      <span
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border transition-colors ${isActive
+                          ? 'bg-sky-500/20 border-sky-400 text-sky-300 shadow-sm'
+                          : st.done
+                            ? 'bg-turf/15 border-turf/40 text-turf'
+                            : 'bg-night border-night-border/60 text-floodlight-subtle'
+                          }`}
+                      >
+                        {st.done && !isActive && <Check className="w-3 h-3" />}
+                        <span>{st.label}</span>
+                      </span>
+                      {idx < miniSteps.length - 1 && (
+                        <span className="text-floodlight-subtle/60">→</span>
+                      )}
+                    </React.Fragment>
+                  );
+                });
+              }
+
               const activeKey =
                 currentStage === 'championship_recap' ||
                   auctionState.phase === 'completed' ||
@@ -1186,7 +1434,30 @@ export default function RoomPage() {
       {/* ============================================================ */}
       {/* 1. LOBBY VIEW                                               */}
       {/* ============================================================ */}
-      {auctionState.phase === 'lobby' && (
+      {auctionState.phase === 'lobby' && isMiniAuction && (
+        <MiniAuctionLobbySetup
+          roomCode={roomCode}
+          roomName={roomName}
+          participants={participants}
+          currentUser={currentUser}
+          currentUserId={sessionId}
+          settings={settings}
+          miniAuctionState={miniAuctionState}
+          isHost={isHost}
+          isSpectator={isSpectator}
+          copiedCode={copiedCode}
+          canStart={canStart}
+          startValidationMessage={startValidationMessage}
+          onCopyCode={handleCopyCode}
+          onShareWhatsApp={handleShareWhatsApp}
+          onToggleSpectator={handleToggleSpectator}
+          onSelectFranchise={handlePickFranchise}
+          onUpdateSettings={handleUpdateSettings}
+          onStartAuction={handleStartAuction}
+        />
+      )}
+
+      {auctionState.phase === 'lobby' && !isMiniAuction && (
         <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6 w-full">
           {/* Room Code & WhatsApp Share Header */}
           <div className="scoreboard-panel rounded-card border border-night-border p-5 text-center relative">
@@ -1585,9 +1856,59 @@ export default function RoomPage() {
       )}
 
       {/* ============================================================ */}
-      {/* 2. UNSOLD AUCTION STAGE (Round 2 Configuration / Break)      */}
+      {/* 2. ROUND 2 FRANCHISE PLAYER SELECTION (IPL 2027 Mini)        */}
       {/* ============================================================ */}
-      {currentStage === 'unsold_auction' &&
+      {isMiniAuction &&
+        currentStage === 'round2_selection' &&
+        auctionState.phase === 'round2_selection' &&
+        auctionState.round2_selection && (
+          <Round2SelectionBoard
+            summary={auctionState.round2_selection}
+            currentUser={currentUser}
+            currentUserId={sessionId}
+            isHost={isHost}
+            isSpectator={isSpectator}
+            defaultOrderType={settings.order_type}
+            onUpdateSelection={playerIds => {
+              const socket = getSocket();
+              socket.emit('round2_selection_update', {
+                room_code: roomCode,
+                session_id: sessionId,
+                player_ids: playerIds,
+              });
+            }}
+            onConfirmSelection={playerIds => {
+              const socket = getSocket();
+              socket.emit('round2_selection_confirm', {
+                room_code: roomCode,
+                session_id: sessionId,
+                player_ids: playerIds,
+              });
+            }}
+            onStartRound2={orderType => {
+              const socket = getSocket();
+              socket.emit('round2_start_accelerated', {
+                room_code: roomCode,
+                session_id: sessionId,
+                order_type: orderType,
+              });
+            }}
+            onProceedToEvaluation={() => {
+              const socket = getSocket();
+              socket.emit('round2_skip_to_evaluation', {
+                room_code: roomCode,
+                session_id: sessionId,
+              });
+            }}
+            onOpenDossier={player => setInspectPlayer(player)}
+          />
+        )}
+
+      {/* ============================================================ */}
+      {/* 2B. UNSOLD AUCTION STAGE (Round 2 Configuration / Break)     */}
+      {/* ============================================================ */}
+      {!isMiniAuction &&
+        currentStage === 'unsold_auction' &&
         (auctionState.phase === 'unsold_round' || auctionState.phase === 'round_break') && (
           <UnsoldAuctionBoard
             unsoldPlayers={auctionState.current_player ? [auctionState.current_player] : []}
@@ -1605,10 +1926,25 @@ export default function RoomPage() {
           />
         )}
 
+      {isMiniAuction &&
+        currentStage === 'unsold_auction' &&
+        auctionState.phase === 'unsold_round' && (
+          <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] text-center p-6 space-y-4">
+            <div className="w-16 h-16 rounded-full border-4 border-sky-400 border-t-transparent animate-spin mx-auto" />
+            <h2 className="font-display text-3xl sm:text-5xl font-black text-sky-300 tracking-wider animate-pulse">
+              ROUND 2 ACCELERATED AUCTION STARTING...
+            </h2>
+            <p className="text-sm font-semibold text-floodlight-muted">
+              Preparing {auctionState.total_pool_count} franchise-nominated unsold player{auctionState.total_pool_count === 1 ? '' : 's'} at original base prices
+            </p>
+          </div>
+        )}
+
       {/* ============================================================ */}
-      {/* 3. TRADING WINDOW STAGE (Strict Round 1 + Round 2 Gate)      */}
+      {/* 3. TRADING WINDOW STAGE (Non-Mini Only)                      */}
       {/* ============================================================ */}
-      {currentStage === 'trading_window' &&
+      {!isMiniAuction &&
+        currentStage === 'trading_window' &&
         auctionState.phase === 'trading' &&
         auctionState.round1_completed === true &&
         auctionState.round2_completed === true &&
@@ -1658,13 +1994,23 @@ export default function RoomPage() {
       {/* 4. POST-AUCTION SQUAD EVALUATION STAGE                       */}
       {/* ============================================================ */}
       {currentStage === 'squad_evaluation' && auctionState.phase !== 'lobby' && (
-        <SquadEvaluationView
-          leaderboard={results?.leaderboard || []}
-          currentUserId={sessionId}
-          isHost={isHost}
-          onProceedToNextStage={() => handleTransitionStage('playing_xi_selection')}
-          nextStageTitle="Proceed to Playing XI Selection"
-        />
+        isMiniAuction && results?.mini_evaluation ? (
+          <MiniAuctionEvaluationView
+            evaluation={results.mini_evaluation}
+            currentUserId={sessionId}
+            isHost={isHost}
+            onProceedToNextStage={() => handleTransitionStage('playing_xi_selection')}
+            nextStageTitle="Proceed to Playing XI Selection"
+          />
+        ) : (
+          <SquadEvaluationView
+            leaderboard={results?.leaderboard || []}
+            currentUserId={sessionId}
+            isHost={isHost}
+            onProceedToNextStage={() => handleTransitionStage('playing_xi_selection')}
+            nextStageTitle="Proceed to Playing XI Selection"
+          />
+        )
       )}
 
       {/* ============================================================ */}
@@ -1793,7 +2139,13 @@ export default function RoomPage() {
 
             {/* Announcing Phase Spotlight Banner */}
             {auctionState.phase === 'announcing' && !auctionState.is_paused && (
-              <div className="bg-gradient-to-r from-flare/20 via-flare/30 to-flare/20 border border-flare rounded-xl px-4 py-2.5 text-center text-flare font-bold text-xs flex items-center justify-center gap-2 animate-pulse shadow-flare">
+              <div
+                className={`rounded-xl px-4 py-2.5 text-center text-flare font-bold text-xs flex items-center justify-center gap-2 border ${
+                  isPkl
+                    ? 'bg-gradient-to-r from-flare/20 via-flare/30 to-flare/20 border-flare animate-pulse shadow-flare'
+                    : 'bg-night-raised border-flare/50'
+                }`}
+              >
                 <span className="w-2 h-2 rounded-full bg-flare shrink-0" />
                 <span>SPOTLIGHT ANNOUNCEMENT IN PROGRESS — BIDDING WILL START AUTOMATICALLY</span>
               </div>
@@ -1819,6 +2171,8 @@ export default function RoomPage() {
                 <SplitFlapNumber
                   amount={auctionState.current_bid}
                   isLeading={auctionState.current_bidder_id === sessionId}
+                  isPkl={isPkl}
+                  isMiniAuction={isMiniAuction}
                   leaderTeamName={
                     participants.find(p => p.id === auctionState.current_bidder_id)?.team_name ||
                     participants.find(p => p.id === auctionState.current_bidder_id)?.franchise?.name
@@ -1854,13 +2208,15 @@ export default function RoomPage() {
                 participant={currentUser}
                 auctionState={auctionState}
                 settings={settings}
+                miniAuctionState={miniAuctionState}
                 onBid={handleBid}
                 onWithdraw={handleWithdraw}
               />
             )}
 
-            {/* Gavel Overlay */}
+            {/* Gavel Overlay (deferred while Elite Bid Challenge reveals sealed bids & winner) */}
             {(auctionState.phase === 'sold' || auctionState.phase === 'unsold') &&
+              !eliteChallenge &&
               dismissedResultPlayerId !== auctionState.current_player?.id && (
                 <GavelOverlay
                   key={`${auctionState.current_player?.id || 'none'}-${auctionState.phase}`}
@@ -1933,6 +2289,7 @@ export default function RoomPage() {
           isPaused={auctionState.is_paused}
           currentStage={currentStage}
           auctionState={auctionState}
+          isMiniAuction={isMiniAuction}
           participants={participants}
           currentUserId={sessionId}
           onPause={() => {
@@ -1987,6 +2344,33 @@ export default function RoomPage() {
         onClose={() => setIsExitModalOpen(false)}
         onConfirmExit={handleConfirmExit}
       />
+
+      {/* Elite Bid Challenge Modal (IPL Mega Auction ONLY) */}
+      {(eliteChallenge || auctionState.elite_challenge) && !isMiniAuction && !isPkl && (
+        <EliteBidChallengeModal
+          challenge={(eliteChallenge || auctionState.elite_challenge)!}
+          currentUser={currentUser}
+          settings={settings}
+          isHost={isHost}
+          isSpectator={isSpectator}
+          remainingMs={eliteRemainingMs}
+          onSubmitOffer={amount => {
+            const socket = getSocket();
+            socket.emit('elite_offer_submit', {
+              room_code: roomCode,
+              session_id: sessionId,
+              amount,
+            });
+          }}
+          onSubmitPass={() => {
+            const socket = getSocket();
+            socket.emit('elite_pass_submit', {
+              room_code: roomCode,
+              session_id: sessionId,
+            });
+          }}
+        />
+      )}
     </div>
   );
 }

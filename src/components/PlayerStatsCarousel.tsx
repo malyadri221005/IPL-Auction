@@ -6,8 +6,20 @@ import { Player, IplCareerStats, IplSeasonStats, PlayerPerformanceStats } from '
 import { getIplCareerStats, getIplSeasonStats } from '../shared/player-career-data';
 import { getPklPlayerStats } from '../shared/pkl-player-data';
 import { PklRawStats } from '../shared/pkl-scoring';
+import { formatCricketDate, getIpl2027PlayerRecord } from '../shared/ipl-2027-stats';
+import {
+  BattingStatsBlock,
+  BowlingStatsBlock,
+  DataStatusBadge,
+  FieldingStatsBlock,
+} from './Ipl2027StatsSections';
 
-export type StatView = 'career' | 'season_2026';
+export type StatView =
+  | 'career'
+  | 'season_2026'
+  | 'overall_2026'
+  | 'last_tournament'
+  | 'last_tournament_perf';
 
 interface PlayerStatsCarouselProps {
   player: Player;
@@ -62,19 +74,36 @@ export const PlayerStatsCarousel: React.FC<PlayerStatsCarouselProps> = ({
   autoRotateInterval = 3000,
   className = '',
 }) => {
-  const [activeView, setActiveView] = useState<StatView>(initialView);
+  const playerId = player?.id;
+  const isPkl = Boolean(
+    player?.id?.startsWith('k-') ||
+      player?.id?.startsWith('pkl-') ||
+      ['Raider', 'Defender', 'All-Rounder', 'RAID', 'DEF'].includes(player?.role)
+  );
+  const careerStats: IplCareerStats = getIplCareerStats(playerId || player) || player?.ipl_career_stats;
+  const seasonStats: IplSeasonStats = getIplSeasonStats(playerId || player) || player?.season_2026_stats;
+  const ipl2027Record = !isPkl ? getIpl2027PlayerRecord(player) : undefined;
+  const use2027Mode =
+    !isPkl &&
+    Boolean(ipl2027Record) &&
+    (Boolean(playerId?.startsWith('mini2027-')) || !careerStats?.has_ipl_career);
+
+  const resolvedInitialView: StatView = use2027Mode
+    ? initialView === 'last_tournament' || initialView === 'last_tournament_perf'
+      ? initialView
+      : 'overall_2026'
+    : initialView === 'season_2026'
+    ? 'season_2026'
+    : 'career';
+
+  const [activeView, setActiveView] = useState<StatView>(resolvedInitialView);
   const [manualCycle, setManualCycle] = useState<number>(0);
   const [isTabHidden, setIsTabHidden] = useState<boolean>(false);
 
-  // Retrieve authoritative datasets directly from registry or player object
-  const playerId = player?.id;
-  const careerStats: IplCareerStats = getIplCareerStats(playerId || player) || player?.ipl_career_stats;
-  const seasonStats: IplSeasonStats = getIplSeasonStats(playerId || player) || player?.season_2026_stats;
-
-  // Reset to Career view whenever active player changes
+  // Reset active view whenever active player changes
   useEffect(() => {
-    setActiveView('career');
-  }, [playerId]);
+    setActiveView(use2027Mode ? 'overall_2026' : 'career');
+  }, [playerId, use2027Mode]);
 
   // Handle document visibility change (pause timer when tab is hidden, resume cleanly)
   useEffect(() => {
@@ -85,22 +114,29 @@ export const PlayerStatsCarousel: React.FC<PlayerStatsCarouselProps> = ({
     return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, []);
 
-  // 3-second automatic rotation loop between Career and 2026
+  // Automatic rotation loop
   // Depends only on stable primitives to prevent socket-event timer teardown/race conditions
   useEffect(() => {
     if (isTabHidden || autoRotateInterval <= 0 || !playerId) return;
 
     const timer = setInterval(() => {
-      setActiveView((current) => (current === 'career' ? 'season_2026' : 'career'));
+      setActiveView(current => {
+        if (use2027Mode) {
+          if (current === 'overall_2026') return 'last_tournament';
+          if (current === 'last_tournament') return 'last_tournament_perf';
+          return 'overall_2026';
+        }
+        return current === 'career' ? 'season_2026' : 'career';
+      });
     }, autoRotateInterval);
 
     return () => clearInterval(timer);
-  }, [playerId, manualCycle, isTabHidden, autoRotateInterval]);
+  }, [playerId, manualCycle, isTabHidden, autoRotateInterval, use2027Mode]);
 
   const handleSelectView = (view: StatView) => {
     if (view === activeView) return;
     setActiveView(view);
-    setManualCycle((c) => c + 1); // Resets the 3-second timer and resumes auto-rotation
+    setManualCycle((c) => c + 1); // Resets the timer and resumes auto-rotation
   };
 
   if (!player) {
@@ -118,12 +154,162 @@ export const PlayerStatsCarousel: React.FC<PlayerStatsCarouselProps> = ({
   const isCareer = activeView === 'career';
   const currentStats: PlayerPerformanceStats = isCareer ? careerStats : seasonStats;
   const roleCategory = normalizeRole(player.role);
-
-  const isPkl =
-    player.id?.startsWith('k-') ||
-    player.id?.startsWith('pkl-') ||
-    ['Raider', 'Defender', 'All-Rounder', 'RAID', 'DEF'].includes(player.role);
   const pklStatsData = isPkl ? getPklPlayerStats(player) || (player as any).pkl_stats : null;
+
+  if (use2027Mode && ipl2027Record) {
+    const overall = ipl2027Record.overall_2026;
+    const lt = ipl2027Record.last_tournament;
+
+    const sectionTitle =
+      activeView === 'overall_2026'
+        ? 'SECTION A – OVERALL 2026 STATS'
+        : activeView === 'last_tournament'
+        ? 'SECTION B – LAST TOURNAMENT'
+        : 'SECTION C – LAST TOURNAMENT PERFORMANCE';
+
+    const dotClass =
+      activeView === 'overall_2026'
+        ? 'bg-flare'
+        : activeView === 'last_tournament'
+        ? 'bg-turf'
+        : 'bg-sky-400';
+
+    return (
+      <div
+        key={player.id}
+        className={`z-10 rounded-xl bg-night-surface/90 border border-night-border/70 p-2.5 sm:p-3 overflow-hidden ${className}`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b border-night-border/50">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dotClass}`} />
+            <span className="text-[10px] font-black uppercase tracking-wider text-floodlight truncate">
+              {sectionTitle}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1 bg-night-raised/90 p-0.5 rounded-lg border border-night-border/60">
+            <button
+              type="button"
+              onClick={() => handleSelectView('overall_2026')}
+              className={`px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] font-bold transition-all duration-200 ${
+                activeView === 'overall_2026'
+                  ? 'bg-flare text-night-bg shadow-sm font-black'
+                  : 'text-floodlight-muted hover:text-floodlight'
+              }`}
+            >
+              Overall 2026
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectView('last_tournament')}
+              className={`px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] font-bold transition-all duration-200 ${
+                activeView === 'last_tournament'
+                  ? 'bg-turf text-night-bg shadow-sm font-black'
+                  : 'text-floodlight-muted hover:text-floodlight'
+              }`}
+            >
+              Last Tour.
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectView('last_tournament_perf')}
+              className={`px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] font-bold transition-all duration-200 ${
+                activeView === 'last_tournament_perf'
+                  ? 'bg-sky-400 text-night-bg shadow-sm font-black'
+                  : 'text-floodlight-muted hover:text-floodlight'
+              }`}
+            >
+              Tour. Stats
+            </button>
+          </div>
+        </div>
+
+        <div className="relative min-h-[78px] flex items-center w-full">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={`${player.id}-${activeView}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, position: 'absolute', top: 0, left: 0, right: 0 }}
+              transition={{ duration: 0.15, ease: 'easeOut' }}
+              className="w-full"
+            >
+              {activeView === 'overall_2026' ? (
+                !overall ? (
+                  <UnavailableStatsState
+                    title="Overall 2026 Statistics Unavailable"
+                    subtitle="No verified 2026 competition records in supplied dataset"
+                  />
+                ) : (
+                  <div className="space-y-2 w-full">
+                    {overall.batting && <BattingStatsBlock batting={overall.batting} variant="overall" compact />}
+                    {overall.bowling && <BowlingStatsBlock bowling={overall.bowling} variant="overall" compact />}
+                    <FieldingStatsBlock fielding={overall.fielding} compact />
+                  </div>
+                )
+              ) : activeView === 'last_tournament' ? (
+                !lt ? (
+                  <UnavailableStatsState
+                    title="Last Tournament Information Unavailable"
+                    subtitle="No verified 2026 tournament participation recorded"
+                  />
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full">
+                    <div className="bg-night-raised/75 rounded-lg p-2 border border-night-border/50 col-span-2 sm:col-span-1">
+                      <div className="text-[8px] text-floodlight-muted uppercase font-bold">Tournament</div>
+                      <div className="text-[11px] sm:text-xs font-black text-floodlight truncate" title={lt.tournament_name}>
+                        {lt.tournament_name}
+                      </div>
+                      <div className="text-[9px] text-floodlight-subtle truncate">{lt.competition_type}</div>
+                    </div>
+                    <div className="bg-night-raised/75 rounded-lg p-2 border border-night-border/50">
+                      <div className="text-[8px] text-floodlight-muted uppercase font-bold">Team</div>
+                      <div className="text-[11px] sm:text-xs font-bold text-flare truncate" title={lt.team}>
+                        {lt.team || 'Unavailable'}
+                      </div>
+                    </div>
+                    <div className="bg-night-raised/75 rounded-lg p-2 border border-night-border/50">
+                      <div className="text-[8px] text-floodlight-muted uppercase font-bold">Season</div>
+                      <div className="text-[11px] sm:text-xs font-bold text-floodlight">{lt.season}</div>
+                    </div>
+                    <div className="bg-night-raised/75 rounded-lg p-2 border border-night-border/50">
+                      <div className="text-[8px] text-floodlight-muted uppercase font-bold">Last Match Date</div>
+                      <div className="text-[11px] sm:text-xs font-bold text-turf">
+                        {formatCricketDate(lt.last_match_date)}
+                      </div>
+                    </div>
+                  </div>
+                )
+              ) : !lt ? (
+                <UnavailableStatsState
+                  title="Last Tournament Performance Unavailable"
+                  subtitle="No verified 2026 tournament statistics recorded"
+                />
+              ) : (
+                <div className="space-y-2 w-full">
+                  <div className="text-[10px] font-bold text-sky-300 truncate">
+                    {lt.tournament_name} ({lt.season}) · {lt.team || 'Team N/A'}
+                  </div>
+                  {lt.batting && <BattingStatsBlock batting={lt.batting} variant="tournament" compact />}
+                  {lt.bowling && <BowlingStatsBlock bowling={lt.bowling} variant="tournament" compact />}
+                  <FieldingStatsBlock fielding={lt.fielding} compact />
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="mt-2 pt-1.5 border-t border-night-border/40 flex items-center justify-between gap-2 text-[9px] text-floodlight-subtle">
+          <span className="truncate">
+            {ipl2027Record.competitions.length > 0
+              ? ipl2027Record.competitions.join(' · ')
+              : 'IPL 2027 Auction Official Dataset'}
+          </span>
+          <DataStatusBadge status={ipl2027Record.data_status} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

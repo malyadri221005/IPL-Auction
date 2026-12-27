@@ -108,6 +108,30 @@ export function isProdEnv(): boolean {
   );
 }
 
+/**
+ * Determines whether Secure + SameSite=None cookies should be used for a given request.
+ * Prevents browsers from rejecting Secure cookies on local HTTP servers (e.g. `next start` on http://localhost:3000).
+ */
+export function shouldUseSecureCookies(req?: {
+  headers?: { get(name: string): string | null };
+  nextUrl?: { protocol?: string };
+}): boolean {
+  if (!isProdEnv()) {
+    return false;
+  }
+  if (!req) {
+    return true;
+  }
+  const forwardedProto = req.headers?.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  if (forwardedProto) {
+    return forwardedProto === 'https';
+  }
+  if (req.nextUrl?.protocol) {
+    return req.nextUrl.protocol === 'https:';
+  }
+  return true;
+}
+
 export function getCookieOptions(isProduction = isProdEnv()) {
   return {
     httpOnly: true,

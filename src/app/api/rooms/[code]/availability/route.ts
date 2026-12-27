@@ -15,10 +15,11 @@ export interface PlayerAvailabilityRecord {
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { code: string } }
+  { params }: { params: Promise<{ code: string }> }
 ) {
   try {
-    const code = (params.code || '').trim().toUpperCase();
+    const { code: rawCode } = await params;
+    const code = (rawCode || '').trim().toUpperCase();
     if (!code) {
       return NextResponse.json({ success: false, error: 'Room code required' }, { status: 400 });
     }

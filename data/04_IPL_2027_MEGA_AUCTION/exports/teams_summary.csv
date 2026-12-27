@@ -1,0 +1,11 @@
+team_code,team_name,extracted_total,official_total,retained_count,auction_purchased_count,official_players_bought,traded_count,unknown_count,extracted_overseas,official_overseas,purse_total_cr,purse_spent_cr,purse_remaining_cr,official_team_url,auction_team_url
+CSK,Chennai Super Kings,25,25,17,7,7,1,0,6,6,130,110.65,19.35,https://www.iplt20.com/teams/chennai-super-kings,https://www.iplt20.com/auction/2027/teams?team=CSK
+DC,Delhi Capitals,25,25,14,9,9,2,0,7,7,130,127.3,2.7,https://www.iplt20.com/teams/delhi-capitals,https://www.iplt20.com/auction/2027/teams?team=DC
+GT,Gujarat Titans,25,25,20,3,3,2,0,7,7,130,124.75,5.25,https://www.iplt20.com/teams/gujarat-titans,https://www.iplt20.com/auction/2027/teams?team=GT
+KKR,Kolkata Knight Riders,25,25,17,8,8,0,0,8,8,130,119.75,10.25,https://www.iplt20.com/teams/kolkata-knight-riders,https://www.iplt20.com/auction/2027/teams?team=KKR
+LSG,Lucknow Super Giants,25,25,15,8,8,2,0,6,6,130,113.2,16.8,https://www.iplt20.com/teams/lucknow-super-giants,https://www.iplt20.com/auction/2027/teams?team=LSG
+MI,Mumbai Indians,24,24,15,8,8,1,0,7,7,130,129.85,0.15,https://www.iplt20.com/teams/mumbai-indians,https://www.iplt20.com/auction/2027/teams?team=MI
+PBKS,Punjab Kings,25,25,16,7,7,2,0,8,8,130,118.05,11.95,https://www.iplt20.com/teams/punjab-kings,https://www.iplt20.com/auction/2027/teams?team=PBKS
+RCB,Royal Challengers Bengaluru,25,25,20,5,5,0,0,8,8,130,120.35,9.65,https://www.iplt20.com/teams/royal-challengers-bengaluru,https://www.iplt20.com/auction/2027/teams?team=RCB
+RR,Rajasthan Royals,25,25,17,6,6,2,0,8,8,130,128.65,1.35,https://www.iplt20.com/teams/rajasthan-royals,https://www.iplt20.com/auction/2027/teams?team=RR
+SRH,Sunrisers Hyderabad,25,25,15,7,7,3,0,8,8,130,119.4,10.6,https://www.iplt20.com/teams/sunrisers-hyderabad,https://www.iplt20.com/auction/2027/teams?team=SRH

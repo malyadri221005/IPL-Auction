@@ -666,6 +666,9 @@ describe('Phase 2A: Database & Persistence Hardening Verification', () => {
   // =========================================================================
   describe('8. Bid idempotency and sequence number enforcement', () => {
     it('records first bid event, rejects duplicate sequence number via DB unique constraint', async () => {
+      // Ensure clean slate for REPLAY test fixtures across repeated DB runs
+      await prisma.bidEvent.deleteMany({ where: { room_code: 'REPLAY' } });
+
       // Ensure host user and test room exist in database
       const hostUser = await prisma.user.upsert({
         where: { email: 'replay_host@test.com' },

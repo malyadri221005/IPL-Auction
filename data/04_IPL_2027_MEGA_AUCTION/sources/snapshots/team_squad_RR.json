@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/rajasthan-royals/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Shubham Dubey",
+      "jerseyNumber": "27",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/8cf71e88-c634-4d40-93cf-0f68c50288f3/shubham-dubey"
+    },
+    {
+      "index": 2,
+      "name": "Donovan Ferreira",
+      "jerseyNumber": "2",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/b43efb1e-d925-45c4-b1b4-1c28b51c377d/donovan-ferreira"
+    },
+    {
+      "index": 3,
+      "name": "Kodimela Himateja",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/f2fad274-1e81-4cd6-a787-25e0e27a5e44/kodimela-himateja"
+    },
+    {
+      "index": 4,
+      "name": "Yashasvi Jaiswal",
+      "jerseyNumber": "64",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/786de32e-4a28-48d0-af87-775b1e4ce987/yashasvi-jaiswal"
+    },
+    {
+      "index": 5,
+      "name": "Pukhraj Mann",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/84e61102-e668-45f5-ac01-74b4b9da4ba7/pukhraj-mann"
+    },
+    {
+      "index": 6,
+      "name": "Aman Rao",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/aab29480-8454-48bf-a16f-12f79228a320/aman-rao"
+    },
+    {
+      "index": 7,
+      "name": "Lhuan-dré Pretorius",
+      "jerseyNumber": "6",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/7095ef19-ef2b-4199-9f28-6beda5fa3792/lhuan-dre-pretorius"
+    },
+    {
+      "index": 8,
+      "name": "Dasun Shanaka",
+      "jerseyNumber": "7",
+      "isOverseas": true,
+      "flagBgPosition": "1.8868% 56.0284%",
+      "profilePath": "/players/04ea76e2-4aa7-46f7-bc3f-dfde523e0374/dasun-shanaka"
+    },
+    {
+      "index": 9,
+      "name": "Vaibhav Sooryavanshi",
+      "jerseyNumber": "12",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/01e5004b-fa01-4450-8903-5009dbf1787b/vaibhav-sooryavanshi"
+    },
+    {
+      "index": 10,
+      "name": "Vikalp Tiwari",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/635cf3c0-3b0b-4697-88d3-0f06dd7e164c/vikalp-tiwari"
+    },
+    {
+      "index": 11,
+      "name": "Jofra Archer",
+      "jerseyNumber": "22",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/748cc426-3e63-409d-8965-2c90e93f73f3/jofra-archer"
+    },
+    {
+      "index": 12,
+      "name": "JJ Basson",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/05226271-e2a4-40e0-8588-965160815324/jj-basson"
+    },
+    {
+      "index": 13,
+      "name": "Ravi Bishnoi",
+      "jerseyNumber": "56",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/8adfc8aa-d61a-4324-abcf-9e07052e1ec9/ravi-bishnoi"
+    },
+    {
+      "index": 14,
+      "name": "Nandre Burger",
+      "jerseyNumber": "17",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/dcf7e515-d327-44d0-b9ba-d88f4fa28653/nandre-burger"
+    },
+    {
+      "index": 15,
+      "name": "Sushant Mishra",
+      "jerseyNumber": "51",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/416c2cf1-335b-4242-8185-e5411ca7980f/sushant-mishra"
+    },
+    {
+      "index": 16,
+      "name": "Yash Punja",
+      "jerseyNumber": "14",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/64cded09-418c-4b39-a1bb-590d66032d45/yash-punja"
+    },
+    {
+      "index": 17,
+      "name": "Nahid Rana",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "27.5472% 7.8014%",
+      "profilePath": "/players/0f9268e3-4365-480b-9bca-620f203eba1a/nahid-rana"
+    },
+    {
+      "index": 18,
+      "name": "Mohammad Shami",
+      "jerseyNumber": "11",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0170bba0-ca72-4022-9351-3556801aed49/mohammed-shami"
+    },
+    {
+      "index": 19,
+      "name": "Brijesh Sharma",
+      "jerseyNumber": "16",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/718b6df9-e6c1-4c48-94e7-fbc4f32584ac/brijesh-sharma"
+    },
+    {
+      "index": 20,
+      "name": "Sandeep Sharma",
+      "jerseyNumber": "20",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/dc7c68d4-19e4-459b-ae08-6f03b1ef8dd0/sandeep-sharma"
+    },
+    {
+      "index": 21,
+      "name": "Manimaran Siddharth",
+      "jerseyNumber": "30",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b5452277-ad26-49f3-965d-43b9631edae3/manimaran-siddharth"
+    },
+    {
+      "index": 22,
+      "name": "James Coles",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/7b7df1d8-432c-4fec-9d90-263e4dd8195f/james-coles"
+    },
+    {
+      "index": 23,
+      "name": "Riyan Parag",
+      "jerseyNumber": "5",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4110ef80-2935-4035-81ba-0e7268f64175/riyan-parag"
+    },
+    {
+      "index": 24,
+      "name": "Ravindra Jadeja",
+      "jerseyNumber": "8",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b2e76c0b-166c-4d7c-97df-a1503726e55c/ravindra-jadeja"
+    },
+    {
+      "index": 25,
+      "name": "Dhruv Jurel",
+      "jerseyNumber": "21",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/9f342aec-ee47-48b1-b500-dc3f9757d28e/dhruv-jurel"
+    }
+  ]
+}

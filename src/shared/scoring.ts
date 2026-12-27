@@ -516,7 +516,7 @@ export function calculateManagerScore(
   }
 
   const squad = participant.squad || [];
-  const totalSpent = squad.reduce((sum, item) => sum + (item.bought_for || item.purchase_price || item.player?.base_price || 0), 0);
+  const totalSpent = squad.reduce((sum, item) => sum + (item.is_retained ? 0 : (item.bought_for || item.purchase_price || item.player?.base_price || 0)), 0);
   const purseRemaining = participant.purse_remaining;
 
   const isPkl = (settings as any).sport_type === 'PKL' || squad.some(
@@ -551,6 +551,7 @@ export function calculateManagerScore(
   const bargainPicks: { player_name: string; paid: number; benchmark: number; surplus: number }[] = [];
 
   for (const item of squad) {
+    if (item.is_retained) continue;
     const base = item.player.base_price;
     const paid = item.bought_for || item.purchase_price || item.player.base_price || 0;
     const tier = item.player.tier;

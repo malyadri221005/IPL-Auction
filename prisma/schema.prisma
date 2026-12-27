@@ -50,6 +50,8 @@ model Room {
   bid_events           BidEvent[]
   participants         RoomParticipant[]
   commentary_logs      CommentaryLog[]
+  round2_selections    Round2FranchiseSelection[]
+  elite_bid_challenges EliteBidChallenge[]
 
   @@index([host_user_id])
   @@index([sport_type])
@@ -144,5 +146,129 @@ model CommentaryLog {
   @@index([room_code, created_at])
   @@map("commentary_logs")
 }
+
+model Round2FranchiseSelection {
+  id                  String    @id @default(cuid())
+  room_code           String    @db.VarChar(6)
+  participant_id      String    @db.VarChar(191)
+  franchise_id        String    @db.VarChar(32)
+  franchise_name      String    @db.VarChar(100)
+  franchise_code      String    @db.VarChar(10)
+  selected_player_ids Json
+  selected_count      Int       @default(0)
+  is_confirmed        Boolean   @default(false)
+  confirmed_at        DateTime?
+  created_at          DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+
+  room                Room      @relation(fields: [room_code], references: [room_code], onDelete: Cascade)
+
+  @@unique([room_code, franchise_id])
+  @@index([room_code])
+  @@map("round2_franchise_selections")
+}
+
+model Ipl2027PlayerStat {
+  auction_id                   String                    @id @db.VarChar(16)
+  mini_id                      String                    @unique @db.VarChar(32)
+  name                         String                    @db.VarChar(120)
+  country                      String                    @db.VarChar(80)
+  role                         String                    @db.VarChar(32)
+  state_association            String?                   @db.VarChar(32)
+  data_status                  String                    @db.VarChar(32)
+  verification_confidence      String                    @db.VarChar(32)
+  is_strict_verified           Boolean                   @default(false)
+  strict_verified_competitions Json
+  high_confidence_competitions Json
+  source_count                 Int                       @default(0)
+  competitions                 Json
+  overall_2026                 Json?
+  last_tournament              Json?
+  partial_reasons              Json
+  dataset_version              String                    @db.VarChar(32)
+  updated_at                   DateTime                  @updatedAt
+  competition_records          Ipl2027CompetitionRecord[]
+
+  @@index([name])
+  @@index([verification_confidence])
+  @@index([data_status])
+  @@map("ipl_2027_player_stats")
+}
+
+model Ipl2027CompetitionRecord {
+  id               String             @id @default(cuid())
+  auction_id       String             @db.VarChar(16)
+  competition      String             @db.VarChar(120)
+  season           String             @db.VarChar(32)
+  competition_type String             @db.VarChar(64)
+  source_type      String             @db.VarChar(32)
+  confidence       String             @db.VarChar(32)
+  source_player_id String?            @db.VarChar(128)
+  source_url       String?            @db.VarChar(500)
+  source_ref       String?            @db.VarChar(500)
+  team             String?            @db.VarChar(120)
+  first_date       String?            @db.VarChar(16)
+  last_date        String?            @db.VarChar(16)
+  date_precision   String             @db.VarChar(32)
+  matches          Int?
+  batting          Json?
+  bowling          Json?
+  fielding         Json?
+  player           Ipl2027PlayerStat  @relation(fields: [auction_id], references: [auction_id], onDelete: Cascade)
+
+  @@unique([auction_id, competition, season])
+  @@index([auction_id])
+  @@index([confidence])
+  @@map("ipl_2027_competition_records")
+}
+
+model EliteBidChallenge {
+  id                    String               @id @default(cuid())
+  challenge_id          String               @unique @db.VarChar(80)
+  room_code             String               @db.VarChar(6)
+  player_id             String               @db.VarChar(64)
+  status                String               @db.VarChar(24) // OPEN | TIE_BREAKER | REVEALED | SETTLED | RESUMED
+  trigger_live_bid      BigInt
+  original_bidder_id    String?              @db.VarChar(191)
+  floor_bid             BigInt
+  tie_breaker_round     Int                  @default(0)
+  started_at            DateTime             @default(now())
+  deadline_at           DateTime
+  winner_participant_id String?              @db.VarChar(191)
+  winner_franchise_code String?              @db.VarChar(16)
+  winning_amount        BigInt?
+  resolved_at           DateTime?
+  updated_at            DateTime             @updatedAt
+  room                  Room                 @relation(fields: [room_code], references: [room_code], onDelete: Cascade)
+  submissions           EliteBidSubmission[]
+
+  @@unique([room_code, player_id])
+  @@index([room_code])
+  @@index([status])
+  @@map("elite_bid_challenges")
+}
+
+model EliteBidSubmission {
+  id              String            @id @default(cuid())
+  challenge_id    String            @db.VarChar(80)
+  room_code       String            @db.VarChar(6)
+  player_id       String            @db.VarChar(64)
+  participant_id  String            @db.VarChar(191)
+  franchise_id    String?           @db.VarChar(64)
+  franchise_name  String            @db.VarChar(100)
+  franchise_code  String            @db.VarChar(16)
+  round_number    Int               @default(0)
+  submission_type String            @db.VarChar(16) // FINAL_OFFER | PASS
+  amount          BigInt?
+  is_valid        Boolean           @default(true)
+  submitted_at    DateTime          @default(now())
+  challenge       EliteBidChallenge @relation(fields: [challenge_id], references: [challenge_id], onDelete: Cascade)
+
+  @@unique([challenge_id, participant_id, round_number], map: "uq_elite_sub_challenge_part_round")
+  @@index([room_code, player_id])
+  @@index([challenge_id])
+  @@map("elite_bid_submissions")
+}
+
 
 

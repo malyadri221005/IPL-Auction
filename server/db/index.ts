@@ -1,7 +1,9 @@
-import { AuctionResults, Participant, Player, RoomSettings, WorkflowStage, TradeOffer, TradeTransaction, PlayingXISubmission, CommentaryEvent, AuctionState } from '../../src/shared/types';
+import { AuctionResults, EliteBidChallengeServerState, MiniAuctionRoomState, Participant, Player, RoomSettings, WorkflowStage, TradeOffer, TradeTransaction, PlayingXISubmission, CommentaryEvent, AuctionState, Round2FranchiseSelectionEntry } from '../../src/shared/types';
 import { db, prisma, checkMySqlConnection, DatabaseConnectionError } from '../../src/lib/db';
 import { ensureMysqlRunning } from '../../scripts/db-manager';
 import { buildFullAuctionResults } from '../../src/shared/auction-results-engine';
+import { resolveRoomAuctionFormat } from '../../src/shared/ipl-2027-mini-backend';
+import { computeMiniAuctionEvaluation } from '../../src/shared/ipl-2027-mini-evaluation';
 
 const memoryResults = new Map<string, AuctionResults>();
 
@@ -21,6 +23,9 @@ export interface SerializedRoomState {
     bids_count: number;
     final_price: number;
     winner_id: string;
+    round_number?: number;
+    sequence_number?: number;
+    timestamp?: number;
   }[];
   results: AuctionResults | null;
   stage: WorkflowStage;
@@ -28,6 +33,11 @@ export interface SerializedRoomState {
   completed_trades: TradeTransaction[];
   playing_xi_submissions: PlayingXISubmission[];
   commentary_events: CommentaryEvent[];
+  mini_auction_state?: MiniAuctionRoomState | null;
+  round2_selections?: Round2FranchiseSelectionEntry[];
+  round2_selection_completed?: boolean;
+  elite_challenge?: EliteBidChallengeServerState | null;
+  elite_challenge_triggered_ids?: string[];
   status?: string;
   termination_reason?: string | null;
   terminated_at?: number | null;
@@ -214,6 +224,7 @@ export async function persistRoomSnapshot(stateData: SerializedRoomState): Promi
           if (!hostUser) {
             hostUser = await tx.user.create({
               data: {
+                id: 'system-bot-host-id',
                 name: 'System Test Host',
                 email: 'system-bot@auction.internal',
                 password_hash: 'system-bot-hash-internal',
@@ -244,6 +255,7 @@ export async function persistRoomSnapshot(stateData: SerializedRoomState): Promi
           if (!fallbackHost) {
             fallbackHost = await tx.user.create({
               data: {
+                id: 'system-bot-host-id',
                 name: 'System Test Host',
                 email: 'system-bot@auction.internal',
                 password_hash: 'system-bot-hash-internal',
@@ -399,30 +411,31 @@ export async function persistResults(results: AuctionResults): Promise<void> {
       throw new DatabaseConnectionError('MySQL is unreachable. Cannot persist results.');
     }
 
-    await db.result.upsert({
-      where: { room_code: results.room_code },
-      create: {
-        room_code: results.room_code,
-        completed_at: BigInt(results.completed_at),
-        awards: results.awards as any,
-        leaderboard: results.leaderboard as any,
-        total_players_auctioned: results.total_players_auctioned,
-        total_money_spent: BigInt(results.total_money_spent),
-      },
-      update: {
-        completed_at: BigInt(results.completed_at),
-        awards: results.awards as any,
-        leaderboard: results.leaderboard as any,
-        total_players_auctioned: results.total_players_auctioned,
-        total_money_spent: BigInt(results.total_money_spent),
-      },
-    });
-
-    // Mark room status as completed in rooms table
-    await db.room.updateMany({
-      where: { room_code: results.room_code },
-      data: { status: 'completed' },
-    });
+    await Promise.all([
+      db.result.upsert({
+        where: { room_code: results.room_code },
+        create: {
+          room_code: results.room_code,
+          completed_at: BigInt(results.completed_at),
+          awards: results.awards as any,
+          leaderboard: results.leaderboard as any,
+          total_players_auctioned: results.total_players_auctioned,
+          total_money_spent: BigInt(results.total_money_spent),
+        },
+        update: {
+          completed_at: BigInt(results.completed_at),
+          awards: results.awards as any,
+          leaderboard: results.leaderboard as any,
+          total_players_auctioned: results.total_players_auctioned,
+          total_money_spent: BigInt(results.total_money_spent),
+        },
+      }),
+      // Mark room status as completed in rooms table concurrently
+      db.room.updateMany({
+        where: { room_code: results.room_code },
+        data: { status: 'completed' },
+      }),
+    ]);
 
     console.log(`[DB] Results for room ${results.room_code} saved to database.`);
   } catch (err: any) {
@@ -451,13 +464,16 @@ export async function getPersistedResults(roomCode: string): Promise<any | null>
 
     if (row || snapshot?.state_data) {
       const stateData = (snapshot?.state_data as any) || {};
-      const sportType: 'IPL' | 'PKL' =
-        room?.sport_type === 'PKL' ||
-        code.startsWith('K') ||
-        stateData.sport === 'pkl' ||
-        stateData.config?.season?.includes('Season')
-          ? 'PKL'
-          : 'IPL';
+      const resolvedFormat = resolveRoomAuctionFormat({
+        roomSportType: room?.sport_type,
+        settingsSportType: stateData.settings?.sport_type,
+        settingsAuctionFormat: stateData.settings?.auction_format,
+        roomCode: code,
+        legacySport: stateData.sport,
+        legacySeason: stateData.config?.season,
+      });
+      const sportType: 'IPL' | 'PKL' = resolvedFormat === 'PKL' ? 'PKL' : 'IPL';
+      const isMini = resolvedFormat === 'IPL_2027_MINI';
 
       const completedAt = row?.completed_at
         ? Number(row.completed_at)
@@ -467,7 +483,7 @@ export async function getPersistedResults(roomCode: string): Promise<any | null>
       const rawAwards = (row?.awards as any[]) || stateData.results?.awards || [];
       const allCompletedBids = stateData.all_completed_bids || [];
       const rawUnsoldPool = stateData.unsold_pool || [];
-      const totalPoolCount = stateData.pool?.length || (sportType === 'PKL' ? 235 : 274);
+      const totalPoolCount = stateData.pool?.length || (sportType === 'PKL' ? 235 : isMini ? 282 : 274);
 
       const fullResults = buildFullAuctionResults(
         code,
@@ -483,14 +499,32 @@ export async function getPersistedResults(roomCode: string): Promise<any | null>
         totalPoolCount
       );
 
+      const miniEvaluation = isMini
+        ? computeMiniAuctionEvaluation({
+            roomCode: code,
+            roomName: room?.name || stateData.name || 'IPL 2027 Mini Auction',
+            status: room?.status || stateData.status || 'completed',
+            participants: stateData.participants || [],
+            miniState: stateData.mini_auction_state || null,
+            settings: stateData.settings || null,
+            allCompletedBids,
+            unsoldPool: rawUnsoldPool,
+            bidEvents,
+            startedAt: stateData.auction_state?.auction_started_at ?? null,
+            completedAt,
+          })
+        : null;
+
       const combinedResults = {
         ...fullResults,
         room_code: code,
+        auction_format: resolvedFormat,
         completed_at: completedAt,
         awards: rawAwards,
         leaderboard: rawLeaderboard,
-        total_players_auctioned: fullResults.overview.total_sold,
-        total_money_spent: fullResults.overview.total_spent,
+        total_players_auctioned: isMini && miniEvaluation ? miniEvaluation.totalPlayersSold : fullResults.overview.total_sold,
+        total_money_spent: isMini && miniEvaluation ? miniEvaluation.totalAuctionExpenditureInr : fullResults.overview.total_spent,
+        ...(isMini ? { mini_evaluation: miniEvaluation } : {}),
       };
 
       memoryResults.set(code, combinedResults as any);

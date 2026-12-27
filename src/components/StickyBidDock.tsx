@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { AuctionState, Participant, RoomSettings } from '@/shared/types';
+import { AuctionState, MiniAuctionRoomState, Participant, RoomSettings } from '@/shared/types';
 import { BID_INCREMENTS, PKL_BID_INCREMENTS, formatCurrency } from '@/shared/constants';
 import { getBidButtonStatus } from '@/shared/validation';
 import { soundManager } from '@/lib/sound';
@@ -10,6 +10,7 @@ interface StickyBidDockProps {
   participant: Participant | null;
   auctionState: AuctionState;
   settings: RoomSettings;
+  miniAuctionState?: MiniAuctionRoomState | null;
   onBid: (incrementOrAmount: number, isExplicitAmount?: boolean) => void;
   onWithdraw: () => void;
 }
@@ -18,6 +19,7 @@ export const StickyBidDock: React.FC<StickyBidDockProps> = ({
   participant,
   auctionState,
   settings,
+  miniAuctionState,
   onBid,
   onWithdraw,
 }) => {
@@ -52,7 +54,7 @@ export const StickyBidDock: React.FC<StickyBidDockProps> = ({
         {/* Buttons Grid - All 4 Controls Always in One Single Horizontal Strip */}
         <div className="grid grid-cols-4 gap-1 sm:gap-3 w-full">
           {increments.map(({ label, amount }) => {
-            const status = getBidButtonStatus(participant, auctionState, settings, amount);
+            const status = getBidButtonStatus(participant, auctionState, settings, amount, miniAuctionState);
             const isDisabled = !isBiddingActive || status.disabled || hasWithdrawn;
 
             return (

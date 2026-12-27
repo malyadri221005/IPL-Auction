@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/punjab-kings/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Priyansh Arya",
+      "jerseyNumber": "18",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0764b948-a2b4-4c82-9455-4fb2665e844b/priyansh-arya"
+    },
+    {
+      "index": 2,
+      "name": "Nikhil Chaudhary",
+      "jerseyNumber": null,
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/9ecadcf5-13ba-4f90-9158-44235f3951b1/nikhil-chaudhary"
+    },
+    {
+      "index": 3,
+      "name": "Cooper Connolly",
+      "jerseyNumber": "9",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/58ad72d3-859f-4b7b-8337-e28c11eb216c/cooper-connolly"
+    },
+    {
+      "index": 4,
+      "name": "Shreyas Iyer",
+      "jerseyNumber": "96",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/cef1971a-977f-4ede-aa47-ea51659d659b/shreyas-iyer"
+    },
+    {
+      "index": 5,
+      "name": "Aman Khan",
+      "jerseyNumber": "23",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/3fe37c1b-923c-48ff-820a-c84bece0ece3/aman-khan"
+    },
+    {
+      "index": 6,
+      "name": "Musheer Khan",
+      "jerseyNumber": "97",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/e25745b8-b4b4-4443-9884-dffd1f1e32e2/musheer-khan"
+    },
+    {
+      "index": 7,
+      "name": "Harnoor Singh",
+      "jerseyNumber": "12",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ad8daa35-4d78-431b-a7bb-b6323d89fcae/harnoor-singh"
+    },
+    {
+      "index": 8,
+      "name": "Shashank Singh",
+      "jerseyNumber": "27",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0b6fb487-d416-4319-aa3e-6d563ce7d996/shashank-singh"
+    },
+    {
+      "index": 9,
+      "name": "Marcus Stoinis",
+      "jerseyNumber": "17",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/e8246a4c-0107-4a3d-91f0-e865826768f1/marcus-stoinis"
+    },
+    {
+      "index": 10,
+      "name": "Vishnu Vinod",
+      "jerseyNumber": "4",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/adc017ee-4c1d-4d49-9d39-c3a3aa55ac80/vishnu-vinod"
+    },
+    {
+      "index": 11,
+      "name": "Xavier Bartlett",
+      "jerseyNumber": "15",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/6196def3-41d8-4e52-867b-a0c8f0d70843/xavier-bartlett"
+    },
+    {
+      "index": 12,
+      "name": "Trent Boult",
+      "jerseyNumber": "18",
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/684afa6e-59c8-4425-bcef-8d95659af6af/trent-boult"
+    },
+    {
+      "index": 13,
+      "name": "Gurnoor Brar",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/d32a4110-c635-4f26-9388-b5391d8577da/gurnoor-brar"
+    },
+    {
+      "index": 14,
+      "name": "Harpreet Brar",
+      "jerseyNumber": "13",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/f949b20c-b97f-4924-8e2d-72befa24a2f4/harpreet-brar"
+    },
+    {
+      "index": 15,
+      "name": "Kartik Chadha",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/7061c4e4-24ff-454f-ae8e-0bf381db21b6/kartik-chadha"
+    },
+    {
+      "index": 16,
+      "name": "Yuzvendra Chahal",
+      "jerseyNumber": "3",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/9731c36a-21dd-4f26-aeb8-b54dbef5b432/yuzvendra-chahal"
+    },
+    {
+      "index": 17,
+      "name": "Akash Deep",
+      "jerseyNumber": "11",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/5bdb8d0b-74d6-498b-860c-b740d36961dc/akash-deep"
+    },
+    {
+      "index": 18,
+      "name": "Ben Dwarshuis",
+      "jerseyNumber": "27",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/d0c9aad5-b333-4e72-a10c-d63eabeddadc/ben-dwarshuis"
+    },
+    {
+      "index": 19,
+      "name": "Richard Gleeson",
+      "jerseyNumber": "11",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/ce91f263-45d7-47fa-be0a-00a29b5ad186/richard-gleeson"
+    },
+    {
+      "index": 20,
+      "name": "Yash Thakur",
+      "jerseyNumber": "28",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0436a792-866d-4bd2-ab3a-14293aca8cf2/yash-thakur"
+    },
+    {
+      "index": 21,
+      "name": "Vijaykumar Vyshak",
+      "jerseyNumber": "31",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/7b863ebe-ec50-4e32-991e-81a38e0c7493/vijaykumar-vyshak"
+    },
+    {
+      "index": 22,
+      "name": "Azmatullah Omarzai",
+      "jerseyNumber": "9",
+      "isOverseas": true,
+      "flagBgPosition": "14.717% 1.773%",
+      "profilePath": "/players/e557dc11-4ef3-4977-b9b4-145377bcab78/azmatullah-omarzai"
+    },
+    {
+      "index": 23,
+      "name": "Hardik Pandya",
+      "jerseyNumber": "33",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/007f3aa9-7d73-43c3-9283-92870cb454c0/hardik-pandya"
+    },
+    {
+      "index": 24,
+      "name": "Tejasvi Dahiya",
+      "jerseyNumber": "21",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/2a9353ee-f76e-445c-ad2f-5fdfc0444c7f/tejasvi-dahiya"
+    },
+    {
+      "index": 25,
+      "name": "Prabhsimran Singh",
+      "jerseyNumber": "84",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/d71ca357-805f-459c-a026-bcb6ecbdcf13/prabhsimran-singh"
+    }
+  ]
+}

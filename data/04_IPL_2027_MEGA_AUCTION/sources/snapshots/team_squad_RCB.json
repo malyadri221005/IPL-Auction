@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/royal-challengers-bengaluru/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Jordan Cox",
+      "jerseyNumber": "22",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/9df2c53f-5eb8-43d3-b5bf-2bd1a7c87010/jordan-cox"
+    },
+    {
+      "index": 2,
+      "name": "Tim David",
+      "jerseyNumber": "8",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/975975b3-d61c-4772-8271-a50be4e607d9/tim-david"
+    },
+    {
+      "index": 3,
+      "name": "Venkatesh Iyer",
+      "jerseyNumber": "25",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b6321bf3-e752-413b-8a63-1a46d5b02153/venkatesh-iyer"
+    },
+    {
+      "index": 4,
+      "name": "Virat Kohli",
+      "jerseyNumber": "18",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/3c2267a5-45fa-4fac-8a29-9b78947f5f6c/virat-kohli"
+    },
+    {
+      "index": 5,
+      "name": "Devdutt Padikkal",
+      "jerseyNumber": "37",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1bd01724-c2b9-403e-8f86-462255d2a34c/devdutt-padikkal"
+    },
+    {
+      "index": 6,
+      "name": "Rajat Patidar",
+      "jerseyNumber": "97",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/7b565a9d-58e7-486d-be5f-5801d9b13b34/rajat-patidar"
+    },
+    {
+      "index": 7,
+      "name": "Phil Salt",
+      "jerseyNumber": "28",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/efe7c777-fac5-494b-ae47-f4f9dbed3e16/phil-salt"
+    },
+    {
+      "index": 8,
+      "name": "Shahrukh Khan",
+      "jerseyNumber": "35",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/78688c2f-c599-4d53-a33d-5019d6c48253/shahrukh-khan"
+    },
+    {
+      "index": 9,
+      "name": "Kanishk Chouhan",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b274321a-626c-42b4-bf21-f629c4a87a6c/kanishk-chouhan"
+    },
+    {
+      "index": 10,
+      "name": "Tom Curran",
+      "jerseyNumber": "59",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/4e8863ef-bad3-4d1e-9525-c7b56769ca32/tom-curran"
+    },
+    {
+      "index": 11,
+      "name": "Rasikh Dar",
+      "jerseyNumber": "42",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/affe5197-6dc4-45b3-8d29-7e8bd069e58a/rasikh-dar"
+    },
+    {
+      "index": 12,
+      "name": "Yash Dayal",
+      "jerseyNumber": "103",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/f072eb5a-5a1e-4204-9b09-9edb25878c1d/yash-dayal"
+    },
+    {
+      "index": 13,
+      "name": "Jacob Duffy",
+      "jerseyNumber": "27",
+      "isOverseas": true,
+      "flagBgPosition": "59.6226% 68.0851%",
+      "profilePath": "/players/e24476ba-e3a9-4ba2-97d6-3728d959253c/jacob-duffy"
+    },
+    {
+      "index": 14,
+      "name": "Josh Hazlewood",
+      "jerseyNumber": "38",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/8c64db01-c49a-45be-9ba9-4e584db0c94b/josh-hazlewood"
+    },
+    {
+      "index": 15,
+      "name": "Pratyush Kumar",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/eba76378-cae5-40b8-8e4a-dd2afba5efe6/pratyush-kumar"
+    },
+    {
+      "index": 16,
+      "name": "Vicky Ostwal",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0ca5d2b3-20df-425b-8cef-45371599c42f/vicky-ostwal"
+    },
+    {
+      "index": 17,
+      "name": "Badal Rawat",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/2a49b6ca-5a72-4226-b2fe-5951d72093b3/badal-rawat"
+    },
+    {
+      "index": 18,
+      "name": "Suyash Sharma",
+      "jerseyNumber": "5",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/4e88a745-d510-4365-9e52-56904d17880a/suyash-sharma"
+    },
+    {
+      "index": 19,
+      "name": "Abhinandan Singh",
+      "jerseyNumber": "14",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0276ae1a-6b27-4485-a630-8a4ecfa31337/abhinandan-singh"
+    },
+    {
+      "index": 20,
+      "name": "Nuwan Thushara",
+      "jerseyNumber": "53",
+      "isOverseas": true,
+      "flagBgPosition": "1.8868% 56.0284%",
+      "profilePath": "/players/f59c67e9-6f83-488a-bca6-3611b16ec6e7/nuwan-thushara"
+    },
+    {
+      "index": 21,
+      "name": "Bhuvneshwar Kumar",
+      "jerseyNumber": "15",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/ee74cd78-7380-41f7-bea9-1b9c448f0cb8/bhuvneshwar-kumar"
+    },
+    {
+      "index": 22,
+      "name": "Manvanth Kumar",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/01712fbe-1d32-45ac-8bb8-d3295506f38b/manvanth-kumar"
+    },
+    {
+      "index": 23,
+      "name": "Krunal Pandya",
+      "jerseyNumber": "6",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/d7c0cca0-4505-4479-911b-6d5f91e016ce/krunal-pandya"
+    },
+    {
+      "index": 24,
+      "name": "Romario Shepherd",
+      "jerseyNumber": "16",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/af866799-ba6c-4277-9918-cd529af96990/romario-shepherd"
+    },
+    {
+      "index": 25,
+      "name": "Jitesh Sharma",
+      "jerseyNumber": "55",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/a2a6b85c-f29c-46e3-9c0d-2e52fd8216b5/jitesh-sharma"
+    }
+  ]
+}

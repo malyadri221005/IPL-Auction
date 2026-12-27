@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatCurrency } from '@/shared/constants';
+import { FranchiseLogo } from '@/components/FranchiseLogo';
 
 interface SplitFlapNumberProps {
   amount: number;
@@ -10,6 +11,8 @@ interface SplitFlapNumberProps {
   leaderTeamName?: string;
   leaderShortCode?: string;
   leaderColor?: string;
+  isPkl?: boolean;
+  isMiniAuction?: boolean;
 }
 
 export const SplitFlapNumber: React.FC<SplitFlapNumberProps> = ({
@@ -17,7 +20,9 @@ export const SplitFlapNumber: React.FC<SplitFlapNumberProps> = ({
   isLeading,
   leaderTeamName,
   leaderShortCode,
-  leaderColor = '#FF7A1A',
+  leaderColor = '#D6B65D',
+  isPkl = false,
+  isMiniAuction = false,
 }) => {
   const [prevAmount, setPrevAmount] = useState(amount);
   const [pulse, setPulse] = useState(false);
@@ -27,7 +32,7 @@ export const SplitFlapNumber: React.FC<SplitFlapNumberProps> = ({
   useEffect(() => {
     if (amount !== prevAmount) {
       setPulse(true);
-      const timer = setTimeout(() => setPulse(false), 800);
+      const timer = setTimeout(() => setPulse(false), 650);
       setPrevAmount(amount);
       return () => clearTimeout(timer);
     }
@@ -35,41 +40,35 @@ export const SplitFlapNumber: React.FC<SplitFlapNumberProps> = ({
 
   return (
     <div
-      className={`scoreboard-panel rounded-card p-4 sm:p-6 text-center transition-all duration-300 relative overflow-hidden ${
-        pulse ? 'shadow-flare ring-2 ring-flare' : ''
-      }`}
-      style={{
-        boxShadow: pulse
-          ? '0 0 35px rgba(255, 122, 26, 0.55), inset 0 2px 4px rgba(0,0,0,0.6)'
+      className={`scoreboard-panel rounded-card p-4 sm:p-5 text-center transition-all duration-200 relative overflow-hidden ${
+        pulse
+          ? 'ring-2 ring-flare border-flare/60'
           : isLeading
-          ? '0 0 25px rgba(31, 163, 107, 0.35)'
-          : undefined,
-      }}
+            ? 'border-turf/60'
+            : ''
+      }`}
     >
-      {/* Background flare sheen */}
-      <div
-        className={`absolute inset-0 bg-gradient-to-b from-flare/10 to-transparent pointer-events-none transition-opacity duration-500 ${
-          pulse ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-
-      <div className="text-xs font-semibold uppercase tracking-wider text-floodlight-muted mb-1 flex items-center justify-center gap-2">
-        <span>CURRENT BID</span>
+      <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-floodlight-muted mb-1 flex items-center justify-center gap-2">
+        <span>CURRENT HIGHEST BID</span>
         {amount > 0 && (
-          <span className="w-2 h-2 rounded-full bg-flare animate-ping inline-block" />
+          <span
+            className={`w-2 h-2 rounded-full inline-block ${
+              isPkl ? 'bg-purple-400 animate-ping' : 'bg-turf'
+            }`}
+          />
         )}
       </div>
 
-      {/* Numerical Display with Big Shoulders font */}
-      <div className="flex items-center justify-center h-20 sm:h-24 overflow-hidden my-1">
+      {/* Numerical Display */}
+      <div className="flex items-center justify-center h-16 sm:h-20 overflow-hidden my-1">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={formatted}
-            initial={{ y: -30, opacity: 0, rotateX: 45 }}
-            animate={{ y: 0, opacity: 1, rotateX: 0 }}
-            exit={{ y: 30, opacity: 0, rotateX: -45 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="font-display text-5xl sm:text-7xl font-black tracking-tight text-floodlight tabular-nums leading-none select-none drop-shadow-md"
+            initial={{ y: -22, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 22, opacity: 0 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="font-display text-4xl sm:text-6xl font-black tracking-tight text-floodlight tabular-nums leading-none select-none"
           >
             {formatted}
           </motion.div>
@@ -79,31 +78,34 @@ export const SplitFlapNumber: React.FC<SplitFlapNumberProps> = ({
       {/* Leader Status Pill */}
       <div className="mt-2 flex items-center justify-center">
         {amount === 0 ? (
-          <span className="inline-flex items-center px-3 py-1 rounded-pill text-xs font-medium bg-night-border text-floodlight-muted border border-night-border">
+          <span className="inline-flex items-center px-3 py-1 rounded-pill text-xs font-medium bg-night-border/70 text-floodlight-muted border border-night-border">
             Awaiting opening bid
           </span>
         ) : isLeading ? (
-          <motion.span
-            initial={{ scale: 0.9 }}
-            animate={{ scale: [1, 1.05, 1] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-xs sm:text-sm font-bold bg-turf/20 text-turf border border-turf shadow-turf"
-          >
-            <span className="w-2 h-2 rounded-full bg-turf animate-pulse" />
-            YOU ARE LEADING
-          </motion.span>
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-pill text-xs sm:text-sm font-bold bg-turf/15 text-turf border border-turf/60">
+            {isMiniAuction && leaderShortCode ? (
+              <FranchiseLogo shortCode={leaderShortCode} size={18} color={leaderColor} />
+            ) : (
+              <span className="w-2 h-2 rounded-full bg-turf" />
+            )}
+            <span>YOU ARE LEADING{leaderShortCode ? ` (${leaderShortCode})` : ''}</span>
+          </span>
         ) : (
           <span
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-pill text-xs sm:text-sm font-semibold text-floodlight border"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-pill text-xs sm:text-sm font-semibold text-floodlight border"
             style={{
-              backgroundColor: `${leaderColor}20`,
-              borderColor: leaderColor,
+              backgroundColor: `${leaderColor}1A`,
+              borderColor: `${leaderColor}80`,
             }}
           >
-            <span
-              className="w-2.5 h-2.5 rounded-full"
-              style={{ backgroundColor: leaderColor }}
-            />
+            {isMiniAuction && leaderShortCode ? (
+              <FranchiseLogo shortCode={leaderShortCode} size={18} color={leaderColor} />
+            ) : (
+              <span
+                className="w-2.5 h-2.5 rounded-full"
+                style={{ backgroundColor: leaderColor }}
+              />
+            )}
             <span>{leaderShortCode || leaderTeamName} leading</span>
           </span>
         )}
@@ -111,4 +113,3 @@ export const SplitFlapNumber: React.FC<SplitFlapNumberProps> = ({
     </div>
   );
 };
-

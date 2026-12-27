@@ -1,12 +1,14 @@
 'use client';
 
-import React from 'react';
-import { Player } from '@/shared/types';
+import React, { useEffect, useState } from 'react';
+import { Ipl2027PlayerStatsRecord, Player } from '@/shared/types';
 import { formatCurrency } from '@/shared/constants';
 import { X, Activity } from 'lucide-react';
 import { PlayerPortrait } from './PlayerPortrait';
 import { PlayerStatsCarousel } from './PlayerStatsCarousel';
+import { Dossier2026Sections } from './Ipl2027StatsSections';
 import { getIplCareerStats } from '@/shared/player-career-data';
+import { getIpl2027PlayerRecord } from '@/shared/ipl-2027-stats';
 
 interface PlayerDossierModalProps {
   player: Player;
@@ -14,13 +16,57 @@ interface PlayerDossierModalProps {
 }
 
 export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({ player, onClose }) => {
-  const stats = player.stats_2026;
   const careerStats = getIplCareerStats(player) || player.ipl_career_stats;
 
   const isPkl =
     player.id?.startsWith('k-') ||
     player.id?.startsWith('pkl-') ||
     ['Raider', 'Defender', 'All-Rounder', 'RAID', 'DEF'].includes(player.role);
+
+  const static2027Record = !isPkl ? getIpl2027PlayerRecord(player) : undefined;
+  const [dynamic2027Record, setDynamic2027Record] = useState<Ipl2027PlayerStatsRecord | undefined>(
+    static2027Record
+  );
+
+  useEffect(() => {
+    setDynamic2027Record(static2027Record);
+    if (isPkl || !static2027Record) return;
+    let active = true;
+    fetch(`/api/players/${encodeURIComponent(player.id)}/stats`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data || !data.auction_id) return;
+        setDynamic2027Record((prev) => ({
+          ...(prev || static2027Record),
+          mini_id: data.player_id || static2027Record.mini_id,
+          auction_id: data.auction_id,
+          name: data.canonical_name || static2027Record.name,
+          country: data.nationality || static2027Record.country,
+          role: data.role || static2027Record.role,
+          state_association: data.state_association ?? static2027Record.state_association,
+          data_status: data.status || static2027Record.data_status,
+          verification_confidence:
+            data.verification_confidence ?? static2027Record.verification_confidence,
+          is_strict_verified:
+            data.is_strict_verified ?? static2027Record.is_strict_verified,
+          strict_verified_competitions:
+            data.strict_verified_competitions ?? static2027Record.strict_verified_competitions,
+          high_confidence_competitions:
+            data.high_confidence_competitions ?? static2027Record.high_confidence_competitions,
+          partial_reasons: data.partial_reasons ?? static2027Record.partial_reasons,
+          overall_2026: data.overall_2026 ?? static2027Record.overall_2026,
+          last_tournament: data.last_tournament ?? static2027Record.last_tournament,
+          by_competition: data.by_competition ?? static2027Record.by_competition,
+          competitions: data.competitions ?? static2027Record.competitions,
+        }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [player.id, isPkl, static2027Record]);
+
+  const ipl2027Record = dynamic2027Record;
 
   const roleColor = (() => {
     const r = (player.role || '').toUpperCase();
@@ -56,6 +102,11 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({ player, 
                 <span className="text-[11px] font-bold text-flare uppercase tracking-wider">
                   {player.category || (isPkl ? 'PKL Talent' : 'IPL Talent')}
                 </span>
+                {ipl2027Record?.auction_id && (
+                  <span className="px-1.5 py-0.5 rounded bg-night-raised border border-turf/40 text-[10px] font-mono font-bold text-turf">
+                    {ipl2027Record.auction_id}
+                  </span>
+                )}
                 {player.jersey_number && (
                   <span className="px-1.5 py-0.5 rounded bg-night-raised border border-night-border text-[10px] font-bold text-floodlight-muted">
                     PLAYER #{player.jersey_number}
@@ -152,8 +203,13 @@ export const PlayerDossierModal: React.FC<PlayerDossierModalProps> = ({ player, 
             </div>
           )}
 
-          {/* Dual Statistics (Career & Season) */}
-          <PlayerStatsCarousel player={player} autoRotateInterval={5000} />
+          {/* IPL 2027 Dataset: Overall 2026, Last Tournament & Tournament Performance */}
+          {ipl2027Record && <Dossier2026Sections record={ipl2027Record} />}
+
+          {/* Dual Historical / Carousel Statistics */}
+          {(!ipl2027Record || careerStats?.has_ipl_career) && (
+            <PlayerStatsCarousel player={player} autoRotateInterval={5000} />
+          )}
 
           {/* Strategic Scouting Assessment */}
           <div className="rounded-xl bg-night-raised p-4 border border-night-border space-y-2">

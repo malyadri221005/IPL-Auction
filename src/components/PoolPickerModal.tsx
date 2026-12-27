@@ -16,6 +16,7 @@ import {
   filterAndSortPoolPlayers,
 } from '@/shared/pool-selection';
 import { Search, X, Check, ArrowUpDown, Filter, RotateCcw, CheckSquare, Square } from 'lucide-react';
+import { PlayerPortrait } from '@/components/PlayerPortrait';
 
 interface PoolPickerModalProps {
   selectedIds: string[];
@@ -501,6 +502,10 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
                       }`}
                     >
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    </div>
+
+                    <div className="w-9 shrink-0">
+                      <PlayerPortrait player={p} aspectRatio="4/5" variant="compact" />
                     </div>
 
                     <div className="truncate min-w-0 flex-1">

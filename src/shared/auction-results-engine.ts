@@ -132,21 +132,24 @@ export interface FullAuctionLeaderboardData {
   player_purchase_history: PlayerPurchaseRecord[];
 }
 
+import { get2026MegaImagePath, PKL_NEUTRAL_SILHOUETTE_PATH } from './image-inventory';
+
 export function getPlayerPhotograph(playerId: string | undefined | null, sport: 'IPL' | 'PKL'): string | null {
   if (!playerId) {
-    return sport === 'PKL' ? '/images/pkl-players/k-001.webp' : '/images/players/placeholder.webp';
+    return sport === 'PKL' ? PKL_NEUTRAL_SILHOUETTE_PATH : null;
   }
   if (sport === 'PKL' || playerId.startsWith('k-') || playerId.startsWith('pkl_')) {
-    const canonicalId = playerId.startsWith('pkl_')
-      ? `k-${playerId.replace('pkl_', '').padStart(3, '0')}`
-      : playerId;
-    return `/images/pkl-players/${canonicalId}.webp`;
+    return PKL_NEUTRAL_SILHOUETTE_PATH;
+  }
+  const mega2026Path = get2026MegaImagePath(playerId);
+  if (mega2026Path) {
+    return mega2026Path;
   }
   const iplPlayer = getPlayerById(playerId);
-  if (iplPlayer?.image_url) {
+  if (iplPlayer?.image_url && !iplPlayer.image_url.startsWith('data:image/svg+xml')) {
     return iplPlayer.image_url;
   }
-  return `/images/players/${playerId}.webp`;
+  return null;
 }
 
 /**

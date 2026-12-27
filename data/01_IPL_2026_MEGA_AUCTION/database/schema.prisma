@@ -1,0 +1,66 @@
+// Isolated Prisma schema for Dataset 01: IPL 2026 Mega Auction.
+// Expected database: `ipl_2026_mega_auction`
+// NEVER point IPL_2026_MEGA_DATABASE_URL at `ipl_auction`, `ipl_auction_test`,
+// `mega_auction_2027`, `pkl_auction`, or `ipl_2027_mini_auction`.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../scripts/datasets/generated/ipl-2026-mega-client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("IPL_2026_MEGA_DATABASE_URL")
+}
+
+model Ipl2026Team {
+  id         Int              @id @default(autoincrement())
+  team_code  String           @unique @db.VarChar(10)
+  team_name  String           @db.VarChar(100)
+  color_hex  String?          @db.VarChar(16)
+  created_at DateTime         @default(now())
+  updated_at DateTime         @updatedAt
+  players    Ipl2026Player[]
+
+  @@map("ipl_2026_teams")
+}
+
+model Ipl2026Player {
+  id               String               @id @db.VarChar(64)
+  player_name      String               @db.VarChar(150)
+  normalized_name  String               @db.VarChar(150)
+  country          String?              @db.VarChar(80)
+  role             String?              @db.VarChar(60)
+  is_overseas      Boolean              @default(false)
+  is_capped        Boolean?
+  tier             String?              @db.VarChar(16)
+  base_price_inr   BigInt?
+  jersey_number    Int?
+  team_id          Int?
+  source_ref       String?              @db.VarChar(255)
+  created_at       DateTime             @default(now())
+  updated_at       DateTime             @updatedAt
+
+  team             Ipl2026Team?         @relation(fields: [team_id], references: [id], onDelete: SetNull)
+  stats_records    Ipl2026PlayerStats[]
+
+  @@index([normalized_name])
+  @@index([team_id])
+  @@map("ipl_2026_players")
+}
+
+model Ipl2026PlayerStats {
+  id            Int           @id @default(autoincrement())
+  player_id     String        @db.VarChar(64)
+  scope         String        @db.VarChar(32) // 'season_2026' | 'career_overall'
+  matches       Int?
+  batting_json  Json?
+  bowling_json  Json?
+  source_file   String?       @db.VarChar(255)
+  updated_at    DateTime      @updatedAt
+
+  player        Ipl2026Player @relation(fields: [player_id], references: [id], onDelete: Cascade)
+
+  @@unique([player_id, scope])
+  @@map("ipl_2026_player_stats")
+}

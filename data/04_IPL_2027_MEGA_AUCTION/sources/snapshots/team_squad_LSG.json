@@ -1,0 +1,206 @@
+{
+  "url": "https://www.iplt20.com/teams/lucknow-super-giants/squad",
+  "count": 25,
+  "cards": [
+    {
+      "index": 1,
+      "name": "Ayush Badoni",
+      "jerseyNumber": "3",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/333fe44e-741f-4249-ace2-5401a6e7ebf7/ayush-badoni"
+    },
+    {
+      "index": 2,
+      "name": "Mukul Choudhary",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/54396700-51d6-44c3-896d-e9356d504507/mukul-choudhary"
+    },
+    {
+      "index": 3,
+      "name": "Arshin Kulkarni",
+      "jerseyNumber": "33",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/fe9c779d-8c1c-4e4d-bd4c-e0bd58f77973/arshin-kulkarni"
+    },
+    {
+      "index": 4,
+      "name": "Aiden Markram",
+      "jerseyNumber": "94",
+      "isOverseas": true,
+      "flagBgPosition": "78.8679% 98.227%",
+      "profilePath": "/players/42c499f0-b69f-4dcb-a365-2f3a859fbbc7/aiden-markram"
+    },
+    {
+      "index": 5,
+      "name": "Akshat Raghuwanshi",
+      "jerseyNumber": "45",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/638eddca-5eae-4973-ad32-350940056933/akshat-raghuwanshi"
+    },
+    {
+      "index": 6,
+      "name": "Rohan Rana",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/6d3fa1fd-f159-4495-b5be-31e5a1af26d3/rohan-rana"
+    },
+    {
+      "index": 7,
+      "name": "Uday Saharan",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/bf7476a6-5d53-4947-a010-da9f2046e451/uday-saharan"
+    },
+    {
+      "index": 8,
+      "name": "Abdul Samad",
+      "jerseyNumber": "1",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/f7f8217f-56b7-43b5-893a-129e45e3d4be/abdul-samad"
+    },
+    {
+      "index": 9,
+      "name": "Deepak Chahar",
+      "jerseyNumber": "56",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1cda4d55-ae58-4bd0-9eef-a689660cb59b/deepak-chahar"
+    },
+    {
+      "index": 10,
+      "name": "Dushmantha Chameera",
+      "jerseyNumber": "79",
+      "isOverseas": true,
+      "flagBgPosition": "1.8868% 56.0284%",
+      "profilePath": "/players/8fcb7dd1-d4ac-4961-b814-64af6b5c28e8/dushmantha-chameera"
+    },
+    {
+      "index": 11,
+      "name": "Spencer Johnson",
+      "jerseyNumber": "45",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/ee2f3969-85c3-44f8-92a7-b66e62d27cc9/spencer-johnson"
+    },
+    {
+      "index": 12,
+      "name": "Raj Limbani",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/b85289d7-79d3-4b11-8cae-d266bf650e14/raj-limbani"
+    },
+    {
+      "index": 13,
+      "name": "Mohsin Khan",
+      "jerseyNumber": "23",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/32cacb25-f20c-4976-9fd4-ba420049932f/mohsin-khan"
+    },
+    {
+      "index": 14,
+      "name": "Digvesh Singh Rathi",
+      "jerseyNumber": "74",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/1384dc42-5d8d-49f2-a4e4-4a545a34afba/digvesh-singh-rathi"
+    },
+    {
+      "index": 15,
+      "name": "Akash Singh",
+      "jerseyNumber": "72",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/0320fecc-1b2b-4db6-b5cc-18f20b5c4193/akash-singh"
+    },
+    {
+      "index": 16,
+      "name": "Arjun Tendulkar",
+      "jerseyNumber": "24",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/65103512-45f3-4a9f-9cfe-4701f701a61d/arjun-tendulkar"
+    },
+    {
+      "index": 17,
+      "name": "Kuldeep Yadav",
+      "jerseyNumber": "23",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/a4d693fd-c189-41df-a59c-544032c2bea6/kuldeep-yadav"
+    },
+    {
+      "index": 18,
+      "name": "Mayank Yadav",
+      "jerseyNumber": "44",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/5a95f834-4626-492f-922a-ef177d4086e3/mayank-yadav"
+    },
+    {
+      "index": 19,
+      "name": "Prince Yadav",
+      "jerseyNumber": "25",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/5856dd1a-f38d-475d-8aa9-0f7727afc469/prince-yadav"
+    },
+    {
+      "index": 20,
+      "name": "Emanjot Singh Chahal",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/02c3d48a-5f7d-4854-94c5-946bd48ea26b/emanjot-singh-chahal"
+    },
+    {
+      "index": 21,
+      "name": "Sam Curran",
+      "jerseyNumber": "58",
+      "isOverseas": true,
+      "flagBgPosition": "40.3774% 31.9149%",
+      "profilePath": "/players/7e05ef83-dbbd-4ad5-80cb-2514984aa0db/sam-curran"
+    },
+    {
+      "index": 22,
+      "name": "Shahbaz Ahmed",
+      "jerseyNumber": "21",
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/d94d9f06-dfbd-4ef8-8a1f-621a32f64a57/shahbaz-ahmed"
+    },
+    {
+      "index": 23,
+      "name": "Josh Inglis",
+      "jerseyNumber": "95",
+      "isOverseas": true,
+      "flagBgPosition": "91.6981% 1.773%",
+      "profilePath": "/players/79dcfed0-7f8d-477f-b8fd-b9b0db68ed06/josh-inglis"
+    },
+    {
+      "index": 24,
+      "name": "Siddharth Joon",
+      "jerseyNumber": null,
+      "isOverseas": false,
+      "flagBgPosition": "46.7925% 43.9716%",
+      "profilePath": "/players/a8fd5ffd-5319-40ad-9ee1-4d7a17998054/siddharth-joon"
+    },
+    {
+      "index": 25,
+      "name": "Nicholas Pooran",
+      "jerseyNumber": "29",
+      "isOverseas": true,
+      "flagBgPosition": "98.1132% 98.227%",
+      "profilePath": "/players/26601efd-f23c-4df8-8083-fa50f40922ea/nicholas-pooran"
+    }
+  ]
+}

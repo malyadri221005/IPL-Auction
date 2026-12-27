@@ -1,5 +1,18 @@
-import { AuctionState, Participant, Player, RoomSettings } from './types';
-import { MIN_RESERVE_PER_SLOT, getMinReservePerSlot, formatCurrency, getMinAuctionParticipants } from './constants';
+import { AuctionState, MiniAuctionRoomState, Participant, Player, RoomSettings } from './types';
+import {
+  MIN_RESERVE_PER_SLOT,
+  getMinReservePerSlot,
+  formatCurrency,
+  getMinAuctionParticipants,
+  MAX_MINI_AUCTION_MANAGERS,
+  getRequiredMiniAuctionManagers,
+} from './constants';
+import {
+  isActiveMiniAuctionManager,
+  isValidMiniAuctionFranchise,
+  validateMiniAuctionBid,
+  validateMiniAuctionConfiguration,
+} from './ipl-2027-mini-backend';
 
 export interface BidValidationResult {
   valid: boolean;
@@ -15,8 +28,18 @@ export function validateBid(
   auctionState: AuctionState,
   settings: RoomSettings,
   requestedIncrementOrAmount: number,
-  isExplicitAmount: boolean = false
+  isExplicitAmount: boolean = false,
+  miniAuctionState?: MiniAuctionRoomState | null
 ): BidValidationResult {
+  if (settings.auction_format === 'IPL_2027_MINI') {
+    return validateMiniAuctionBid(
+      participant,
+      auctionState,
+      miniAuctionState,
+      requestedIncrementOrAmount,
+      isExplicitAmount
+    );
+  }
   // 1. Auction Phase Check
   if (auctionState.phase === 'terminated' || auctionState.status === 'terminated') {
     return { valid: false, reason: 'AUCTION_TERMINATED: This auction has been terminated.' };
@@ -118,7 +141,8 @@ export function getBidButtonStatus(
   participant: Participant | null,
   auctionState: AuctionState,
   settings: RoomSettings,
-  increment: number
+  increment: number,
+  miniAuctionState?: MiniAuctionRoomState | null
 ): { disabled: boolean; reason?: string; targetAmount: number } {
   if (!participant) {
     return { disabled: true, reason: 'Not in room', targetAmount: 0 };
@@ -137,7 +161,7 @@ export function getBidButtonStatus(
     targetAmount = auctionState.current_bid + increment;
   }
 
-  const validation = validateBid(participant, auctionState, settings, targetAmount, true);
+  const validation = validateBid(participant, auctionState, settings, targetAmount, true, miniAuctionState);
 
   return {
     disabled: !validation.valid,
@@ -163,8 +187,61 @@ export function validateAuctionStart(
   participants: Participant[],
   settings: RoomSettings,
   totalAvailablePlayersCount: number = 274,
-  customMinParticipants?: number
+  customMinParticipants?: number,
+  miniAuctionState?: MiniAuctionRoomState | null
 ): AuctionStartValidationResult {
+  if (settings.auction_format === 'IPL_2027_MINI') {
+    if (
+      !hostParticipant ||
+      hostParticipant.is_spectator ||
+      !hostParticipant.franchise ||
+      !isValidMiniAuctionFranchise(hostParticipant.franchise.id || hostParticipant.franchise.short_code)
+    ) {
+      return {
+        valid: false,
+        reason: 'Host must select one of the 10 official IPL franchises to start the Mini Auction.',
+      };
+    }
+
+    const activeManagers = participants.filter(isActiveMiniAuctionManager);
+    const unassignedManager = activeManagers.find(
+      p => !p.franchise || !isValidMiniAuctionFranchise(p.franchise.id || p.franchise.short_code)
+    );
+    if (unassignedManager) {
+      return {
+        valid: false,
+        reason: `Waiting for ${unassignedManager.display_name} to select an official IPL franchise.`,
+      };
+    }
+
+    const activeFranchiseIds = activeManagers.map(p => p.franchise!.id.toLowerCase());
+    const requiredManagers =
+      customMinParticipants ??
+      getRequiredMiniAuctionManagers(miniAuctionState || settings.mini_auction_config);
+
+    if (activeFranchiseIds.length < requiredManagers) {
+      return {
+        valid: false,
+        reason: `All ${requiredManagers} official IPL franchises must be claimed before starting (${activeFranchiseIds.length}/${MAX_MINI_AUCTION_MANAGERS} ready).`,
+      };
+    }
+
+    const configValidation = validateMiniAuctionConfiguration(
+      miniAuctionState || settings.mini_auction_config,
+      activeFranchiseIds
+    );
+    if (!configValidation.valid) {
+      return {
+        valid: false,
+        reason:
+          configValidation.errors[0] ||
+          'Official IPL 2027 retention rosters, purses, and squad rules are pending verification.',
+      };
+    }
+
+    return { valid: true };
+  }
+
   const hostHasTeam = Boolean(hostParticipant?.team_name || hostParticipant?.franchise);
   if (!hostParticipant || !hostHasTeam) {
     return {

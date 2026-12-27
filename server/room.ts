@@ -1,4 +1,5 @@
 import {
+  AuctionFormat,
   AuctionPhase,
   AuctionResults,
   AuctionState,
@@ -6,7 +7,12 @@ import {
   Bid,
   ChatMessage,
   CommentaryEvent,
+  EliteBidChallengePublicState,
+  EliteBidChallengeServerState,
+  EliteBidSubmissionRecord,
   FranchiseIdentity,
+  MiniAuctionRoomConfigInput,
+  MiniAuctionRoomState,
   OrderType,
   Participant,
   Player,
@@ -14,6 +20,8 @@ import {
   PlayingXISubmission,
   Reaction,
   RoomSettings,
+  Round2FranchiseSelectionEntry,
+  Round2SelectionSummary,
   SportType,
   TradeOffer,
   TradeTransaction,
@@ -28,8 +36,47 @@ import {
   PlayerAuctionCategory,
 } from '../src/shared/player-sequence';
 import { buildPlayerIntroduction } from '../src/shared/voice-templates';
-import { DEFAULT_ROOM_SETTINGS, DEFAULT_PKL_ROOM_SETTINGS, MIN_RESERVE_PER_SLOT, formatCurrency, getMinAuctionParticipants, MAX_ROOM_PARTICIPANTS } from '../src/shared/constants';
+import {
+  DEFAULT_ROOM_SETTINGS,
+  DEFAULT_PKL_ROOM_SETTINGS,
+  MIN_RESERVE_PER_SLOT,
+  formatCurrency,
+  getMinAuctionParticipants,
+  MAX_ROOM_PARTICIPANTS,
+  MAX_MINI_AUCTION_MANAGERS,
+  getRequiredMiniAuctionManagers,
+} from '../src/shared/constants';
 import { validateBid, validateAuctionStart } from '../src/shared/validation';
+import {
+  ELITE_CHALLENGE_DEFAULT_DURATION_MS,
+  ELITE_CHALLENGE_MAX_TIE_BREAKER_ROUNDS,
+  ELITE_CHALLENGE_TIE_BREAKER_DURATION_MS,
+  evaluateEliteChallengeRound,
+  isEliteBidChallengeEligible,
+  sanitizeEliteChallengeForViewer,
+  shouldTriggerEliteBidChallenge,
+  validateEliteOfferSubmission,
+} from '../src/shared/elite-bid-challenge';
+import {
+  buildMiniAuctionPool,
+  countActiveMiniAuctionManagers,
+  createInitialMiniAuctionStateForRoom,
+  createPendingMiniAuctionState,
+  getMini2027PlayerById,
+  getMiniAuctionLobbyCapacity,
+  getOfficialMiniFranchise,
+  initializeMiniAuctionState,
+  isValidMiniAuctionFranchise,
+  processMiniAuctionSale,
+  processMiniAuctionUnsold,
+  resolveRoomAuctionFormat,
+  restoreMiniAuctionState,
+  syncParticipantWithMiniFranchise,
+  validateMiniAuctionConfiguration,
+  validateMiniAuctionTradeSwap,
+  executeMiniAuctionTradeSwap,
+} from '../src/shared/ipl-2027-mini-backend';
+import { computeMiniAuctionEvaluation } from '../src/shared/ipl-2027-mini-evaluation';
 import { validateTeamName, deriveTeamShortCode, normalizeTeamName } from '../src/shared/team-validation';
 import {
   calculatePlayingXIScore,
@@ -74,6 +121,9 @@ export interface RoomRecord {
     bids_count: number;
     final_price: number;
     winner_id: string;
+    round_number?: number;
+    sequence_number?: number;
+    timestamp?: number;
   }[];
   results: AuctionResults | null;
   timer_handle: NodeJS.Timeout | null;
@@ -94,6 +144,15 @@ export interface RoomRecord {
   completed_trades: TradeTransaction[];
   playing_xi_submissions: Map<string, PlayingXISubmission>;
   commentary_events: CommentaryEvent[];
+  mini_auction_state?: MiniAuctionRoomState | null;
+  round2_selections: Map<string, Round2FranchiseSelectionEntry>;
+
+  // Elite Bid Challenge (IPL Mega Auction ONLY)
+  elite_challenge: EliteBidChallengeServerState | null;
+  elite_challenge_triggered_ids: Set<string>;
+  elite_challenge_timer_handle: NodeJS.Timeout | null;
+  elite_challenge_reveal_handle: NodeJS.Timeout | null;
+  is_settling_elite_challenge: boolean;
 }
 
 export class RoomManager {
@@ -147,6 +206,14 @@ export class RoomManager {
       clearTimeout(room.stage_deadline_handle);
       room.stage_deadline_handle = null;
     }
+    if (room.elite_challenge_timer_handle) {
+      clearInterval(room.elite_challenge_timer_handle);
+      room.elite_challenge_timer_handle = null;
+    }
+    if (room.elite_challenge_reveal_handle) {
+      clearTimeout(room.elite_challenge_reveal_handle);
+      room.elite_challenge_reveal_handle = null;
+    }
   }
 
   public stopPeriodicSnapshotLoop() {
@@ -165,6 +232,7 @@ export class RoomManager {
   }
 
   public getEligibleBidders(room: RoomRecord): Participant[] {
+    const isMini = room.settings?.auction_format === 'IPL_2027_MINI';
     const squadSize = room.settings?.squad_size ?? 15;
     return Array.from(room.participants.values()).filter(p => {
       const hasTeam = Boolean(p.team_name || p.franchise);
@@ -173,8 +241,14 @@ export class RoomManager {
         !p.has_exited &&
         p.participation_status !== 'EXITED' &&
         p.participation_status !== 'DISQUALIFIED';
-      const hasSquadSlot = (p.squad?.length ?? 0) < squadSize;
-      return hasTeam && notSpectator && notExited && hasSquadSlot;
+      if (!hasTeam || !notSpectator || !notExited) return false;
+      if (isMini && room.mini_auction_state && p.franchise?.id) {
+        const fState = room.mini_auction_state.franchises[p.franchise.id.toLowerCase()];
+        if (fState && fState.availableSquadSlots !== null) {
+          return fState.availableSquadSlots > 0;
+        }
+      }
+      return (p.squad?.length ?? 0) < squadSize;
     });
   }
 
@@ -217,15 +291,46 @@ export class RoomManager {
     this.rooms.delete(code);
   }
 
-  public createRoom(roomCode: string, name: string, hostSessionId: string, hostDisplayName: string, sportType: SportType = 'IPL'): RoomRecord {
+  public createRoom(
+    roomCode: string,
+    name: string,
+    hostSessionId: string,
+    hostDisplayName: string,
+    sportType: SportType = 'IPL',
+    auctionFormat?: AuctionFormat,
+    miniConfig?: MiniAuctionRoomConfigInput
+  ): RoomRecord {
     const code = roomCode.toUpperCase();
-    const isPkl = sportType === 'PKL';
+    const resolvedFormat = resolveRoomAuctionFormat({
+      roomSportType: sportType,
+      settingsSportType: sportType,
+      settingsAuctionFormat: auctionFormat,
+      roomCode: code,
+    });
+    const isPkl = resolvedFormat === 'PKL';
+    const isMini = resolvedFormat === 'IPL_2027_MINI';
     const baseSettings = isPkl ? DEFAULT_PKL_ROOM_SETTINGS : DEFAULT_ROOM_SETTINGS;
-    const pool = isPkl ? ALL_PKL_PLAYERS : ALL_PLAYERS;
+
+    let miniAuctionState: MiniAuctionRoomState | null = null;
+    if (isMini) {
+      miniAuctionState = createInitialMiniAuctionStateForRoom(miniConfig);
+    }
+
+    const pool = isPkl
+      ? ALL_PKL_PLAYERS
+      : isMini
+        ? buildMiniAuctionPool(miniAuctionState)
+        : ALL_PLAYERS;
+
     const settings: RoomSettings = {
       ...baseSettings,
       selected_player_ids: pool.map(p => p.id),
       sport_type: isPkl ? 'PKL' : 'IPL',
+      auction_format: resolvedFormat,
+      ...(isMini && miniAuctionState?.rules.maxSquadSize
+        ? { squad_size: miniAuctionState.rules.maxSquadSize }
+        : {}),
+      ...(isMini && miniConfig ? { mini_auction_config: miniConfig } : {}),
     };
 
     const hostParticipant: Participant = {
@@ -263,6 +368,7 @@ export class RoomManager {
       stage: 'lobby',
       round_number: 1,
       round1_completed: false,
+      round2_selection_completed: false,
       round2_completed: false,
       trading_started: false,
       trading_completed: false,
@@ -323,6 +429,13 @@ export class RoomManager {
       completed_trades: [],
       playing_xi_submissions: new Map(),
       commentary_events: [],
+      mini_auction_state: miniAuctionState,
+      round2_selections: new Map(),
+      elite_challenge: null,
+      elite_challenge_triggered_ids: new Set(),
+      elite_challenge_timer_handle: null,
+      elite_challenge_reveal_handle: null,
+      is_settling_elite_challenge: false,
     };
 
     this.rooms.set(code, record);
@@ -352,9 +465,25 @@ export class RoomManager {
       return null;
     }
 
+    const isMini = room.settings.auction_format === 'IPL_2027_MINI';
     let participant = room.participants.get(sessionId);
     let shouldAutoResumeOnHostReconnect = false;
     if (participant) {
+      if (
+        isMini &&
+        room.auction_state.phase === 'lobby' &&
+        (participant.has_exited || participant.participation_status === 'EXITED') &&
+        !isSpectator &&
+        countActiveMiniAuctionManagers(room.participants.values()) >= MAX_MINI_AUCTION_MANAGERS
+      ) {
+        if (socketId) {
+          this.io.to(socketId).emit('error_message', {
+            code: 'ROOM_FULL',
+            message: `IPL 2027 Mini Auction is full (${MAX_MINI_AUCTION_MANAGERS}/${MAX_MINI_AUCTION_MANAGERS} managers). All 10 official franchise slots are occupied.`,
+          });
+        }
+        return null;
+      }
       participant.is_connected = true;
       participant.socket_id = socketId;
       participant.last_active = Date.now();
@@ -371,6 +500,15 @@ export class RoomManager {
         }
       }
     } else {
+      if (isMini && !isSpectator && countActiveMiniAuctionManagers(room.participants.values()) >= MAX_MINI_AUCTION_MANAGERS) {
+        if (socketId) {
+          this.io.to(socketId).emit('error_message', {
+            code: 'ROOM_FULL',
+            message: `IPL 2027 Mini Auction is full (${MAX_MINI_AUCTION_MANAGERS}/${MAX_MINI_AUCTION_MANAGERS} managers). All 10 official franchise slots are occupied.`,
+          });
+        }
+        return null;
+      }
       if (room.participants.size >= MAX_ROOM_PARTICIPANTS) {
         return null;
       }
@@ -405,6 +543,10 @@ export class RoomManager {
         room.host_session_id = sessionId;
       }
       room.participants.set(sessionId, participant);
+    }
+
+    if (room.settings.auction_format === 'IPL_2027_MINI' && room.mini_auction_state && participant.franchise?.id) {
+      syncParticipantWithMiniFranchise(participant, room.mini_auction_state);
     }
 
     // Persist participant join in MySQL database
@@ -490,12 +632,29 @@ export class RoomManager {
     const participant = room.participants.get(sessionId);
     if (!participant || participant.is_host) return false;
 
+    if (
+      room.settings.auction_format === 'IPL_2027_MINI' &&
+      !isSpectator &&
+      participant.is_spectator &&
+      countActiveMiniAuctionManagers(room.participants.values()) >= MAX_MINI_AUCTION_MANAGERS
+    ) {
+      this.io.to(participant.socket_id || sessionId).emit('error_message', {
+        code: 'ROOM_FULL',
+        message: `IPL 2027 Mini Auction is full (${MAX_MINI_AUCTION_MANAGERS}/${MAX_MINI_AUCTION_MANAGERS} managers). Cannot switch from spectator while all slots are occupied.`,
+      });
+      return false;
+    }
+
     participant.is_spectator = isSpectator;
     participant.role = isSpectator ? 'spectator' : 'manager';
     if (isSpectator) {
       participant.franchise = null;
+      participant.team_name = '';
+      participant.team_name_normalized = '';
+      participant.team_short_code = '';
     }
 
+    this.refreshParticipantMetrics(room);
     this.broadcastState(room);
     this.saveRoomSnapshot(room.room_code, 'stage_transition').catch(() => { });
     return true;
@@ -533,24 +692,60 @@ export class RoomManager {
     const participant = room.participants.get(sessionId);
     if (!participant || participant.is_spectator) return false;
 
+    let normalizedFranchise = franchise;
+    if (room.settings.auction_format === 'IPL_2027_MINI') {
+      const official = getOfficialMiniFranchise(franchise?.id || franchise?.short_code);
+      if (!official) {
+        this.io.to(participant.socket_id || sessionId).emit('error_message', {
+          message: 'IPL 2027 Mini Auction requires selecting one of the 10 official IPL franchises.',
+        });
+        return false;
+      }
+
+      // Enforce one-franchise lock per manager in Mini Auction
+      if (participant.franchise && isValidMiniAuctionFranchise(participant.franchise.id || participant.franchise.short_code)) {
+        const currentOfficial = getOfficialMiniFranchise(participant.franchise.id || participant.franchise.short_code);
+        if (currentOfficial && currentOfficial.franchiseId === official.franchiseId) {
+          return true;
+        }
+        this.io.to(participant.socket_id || sessionId).emit('error_message', {
+          code: 'FRANCHISE_LOCKED',
+          message: `Your franchise is already locked (${currentOfficial?.shortCode || participant.franchise.short_code}). Switching franchises is disabled in IPL 2027 Mini Auction.`,
+        });
+        return false;
+      }
+
+      normalizedFranchise = {
+        id: official.franchiseId,
+        name: official.name,
+        short_code: official.shortCode,
+        color: official.color,
+      };
+    }
+
     // Prevent duplicate franchise selection within the same room
     for (const [id, p] of room.participants.entries()) {
-      if (id !== sessionId && p.franchise) {
+      if (id !== sessionId && p.franchise && !p.is_spectator && !p.has_exited && p.participation_status !== 'EXITED') {
         if (
-          p.franchise.id?.toLowerCase() === franchise.id?.toLowerCase() ||
-          p.franchise.color.toLowerCase() === franchise.color.toLowerCase() ||
-          p.franchise.short_code.toUpperCase() === franchise.short_code.toUpperCase()
+          p.franchise.id?.toLowerCase() === normalizedFranchise.id?.toLowerCase() ||
+          p.franchise.color.toLowerCase() === normalizedFranchise.color.toLowerCase() ||
+          p.franchise.short_code.toUpperCase() === normalizedFranchise.short_code.toUpperCase()
         ) {
           return false;
         }
       }
     }
 
-    participant.franchise = franchise;
-    participant.team_name = franchise.name;
-    participant.team_name_normalized = normalizeTeamName(franchise.name);
-    participant.team_short_code = franchise.short_code;
-    participant.team_color = franchise.color;
+    participant.franchise = normalizedFranchise;
+    participant.team_name = normalizedFranchise.name;
+    participant.team_name_normalized = normalizeTeamName(normalizedFranchise.name);
+    participant.team_short_code = normalizedFranchise.short_code;
+    participant.team_color = normalizedFranchise.color;
+
+    if (room.settings.auction_format === 'IPL_2027_MINI' && room.mini_auction_state) {
+      syncParticipantWithMiniFranchise(participant, room.mini_auction_state);
+    }
+
     this.refreshParticipantMetrics(room);
     this.broadcastState(room);
     this.saveRoomSnapshot(room.room_code, 'franchise_picked').catch(() => { });
@@ -567,26 +762,26 @@ export class RoomManager {
         room_code: room.room_code,
         session_id: sessionId,
         display_name: participant.display_name,
-        team_name: franchise.name,
-        team_name_normalized: normalizeTeamName(franchise.name),
-        team_short_code: franchise.short_code,
-        team_color: franchise.color,
-        franchise_id: franchise.id,
-        franchise_name: franchise.name,
-        franchise_code: franchise.short_code,
-        franchise_color: franchise.color,
+        team_name: normalizedFranchise.name,
+        team_name_normalized: normalizeTeamName(normalizedFranchise.name),
+        team_short_code: normalizedFranchise.short_code,
+        team_color: normalizedFranchise.color,
+        franchise_id: normalizedFranchise.id,
+        franchise_name: normalizedFranchise.name,
+        franchise_code: normalizedFranchise.short_code,
+        franchise_color: normalizedFranchise.color,
         is_host: participant.is_host,
         is_spectator: false,
       },
       update: {
-        team_name: franchise.name,
-        team_name_normalized: normalizeTeamName(franchise.name),
-        team_short_code: franchise.short_code,
-        team_color: franchise.color,
-        franchise_id: franchise.id,
-        franchise_name: franchise.name,
-        franchise_code: franchise.short_code,
-        franchise_color: franchise.color,
+        team_name: normalizedFranchise.name,
+        team_name_normalized: normalizeTeamName(normalizedFranchise.name),
+        team_short_code: normalizedFranchise.short_code,
+        team_color: normalizedFranchise.color,
+        franchise_id: normalizedFranchise.id,
+        franchise_name: normalizedFranchise.name,
+        franchise_code: normalizedFranchise.short_code,
+        franchise_color: normalizedFranchise.color,
         is_spectator: false,
       },
     }).catch(() => { });
@@ -608,6 +803,13 @@ export class RoomManager {
 
     if (room.auction_state.phase !== 'lobby') {
       return { success: false, reason: 'Team name is locked once the auction starts.' };
+    }
+
+    if (room.settings.auction_format === 'IPL_2027_MINI') {
+      return {
+        success: false,
+        reason: 'Custom team names are disabled in IPL 2027 Mini Auction. Please select one of the 10 official IPL franchises.',
+      };
     }
 
     const participant = room.participants.get(sessionId);
@@ -699,14 +901,43 @@ export class RoomManager {
     }
     if (room.auction_state.phase !== 'lobby') return false;
 
-    room.settings = {
-      ...room.settings,
-      ...newSettings,
-    };
-
-    if (newSettings.purse) {
+    const isMini = room.settings.auction_format === 'IPL_2027_MINI';
+    if (isMini && newSettings.mini_auction_config) {
+      const initRes = initializeMiniAuctionState(newSettings.mini_auction_config);
+      if (!initRes.success || !initRes.state) {
+        this.io.to(room.room_code).emit('error_message', {
+          message: initRes.errors?.[0] || 'Invalid IPL 2027 Mini Auction configuration.',
+        });
+        return false;
+      }
+      room.mini_auction_state = initRes.state;
+      const miniPool = buildMiniAuctionPool(
+        room.mini_auction_state,
+        newSettings.selected_player_ids ?? room.settings.selected_player_ids
+      );
+      room.settings = {
+        ...room.settings,
+        ...newSettings,
+        sport_type: 'IPL',
+        auction_format: 'IPL_2027_MINI',
+        squad_size: room.mini_auction_state.rules.maxSquadSize ?? room.settings.squad_size,
+        selected_player_ids: miniPool.map(p => p.id),
+      };
       for (const p of room.participants.values()) {
-        p.purse_remaining = newSettings.purse;
+        syncParticipantWithMiniFranchise(p, room.mini_auction_state);
+      }
+      this.refreshParticipantMetrics(room);
+    } else {
+      room.settings = {
+        ...room.settings,
+        ...newSettings,
+        ...(isMini ? { sport_type: 'IPL' as SportType, auction_format: 'IPL_2027_MINI' as AuctionFormat } : {}),
+      };
+
+      if (newSettings.purse && !isMini) {
+        for (const p of room.participants.values()) {
+          p.purse_remaining = newSettings.purse;
+        }
       }
     }
 
@@ -766,32 +997,100 @@ export class RoomManager {
     }
     if (room.auction_state.phase !== 'lobby') return false;
 
-    const sourcePool = room.settings.sport_type === 'PKL' ? ALL_PKL_PLAYERS : ALL_PLAYERS;
-    const hostParticipant = room.participants.get(sessionId);
-    const startValidation = validateAuctionStart(
-      hostParticipant,
-      Array.from(room.participants.values()),
-      room.settings,
-      sourcePool.length
-    );
+    const isMini = room.settings.auction_format === 'IPL_2027_MINI';
+    let selectedPlayers: Player[];
 
-    if (!startValidation.valid) {
-      this.io.to(room.room_code).emit('error_message', {
-        message: startValidation.reason || 'Cannot start auction.',
-      });
-      return false;
+    if (isMini) {
+      const hostParticipant = room.participants.get(sessionId);
+      const activeParticipants = Array.from(room.participants.values()).filter(
+        p => !p.is_spectator && (p.franchise !== null || Boolean(p.team_name))
+      );
+
+      if (!hostParticipant?.franchise || !isValidMiniAuctionFranchise(hostParticipant.franchise.id)) {
+        this.io.to(room.room_code).emit('error_message', {
+          message: 'Host must select one of the 10 official IPL franchises to start the Mini Auction.',
+        });
+        return false;
+      }
+
+      const requiredManagers = getRequiredMiniAuctionManagers(room.mini_auction_state);
+      if (activeParticipants.length < requiredManagers) {
+        this.io.to(room.room_code).emit('error_message', {
+          message: `All ${requiredManagers} official IPL franchises must be claimed to start the Mini Auction (${activeParticipants.length}/${MAX_MINI_AUCTION_MANAGERS} ready).`,
+        });
+        return false;
+      }
+
+      const activeFranchiseIds: string[] = [];
+      for (const p of activeParticipants) {
+        const fId = p.franchise?.id?.toLowerCase() || '';
+        if (!fId || fId.startsWith('custom_') || !isValidMiniAuctionFranchise(fId)) {
+          this.io.to(room.room_code).emit('error_message', {
+            message: `Participant ${p.display_name} does not hold a valid official IPL franchise.`,
+          });
+          return false;
+        }
+        activeFranchiseIds.push(fId);
+      }
+
+      const configCheck = validateMiniAuctionConfiguration(room.mini_auction_state, activeFranchiseIds);
+      if (!configCheck.valid || !room.mini_auction_state) {
+        this.io.to(room.room_code).emit('error_message', {
+          message: configCheck.errors[0] || 'IPL 2027 Mini Auction configuration is incomplete.',
+        });
+        return false;
+      }
+
+      selectedPlayers = buildMiniAuctionPool(room.mini_auction_state, room.settings.selected_player_ids);
+      const totalAvailableSlots = activeFranchiseIds.reduce((sum, fId) => {
+        const fState = room.mini_auction_state!.franchises[fId];
+        return sum + Math.max(0, fState?.availableSquadSlots ?? room.settings.squad_size);
+      }, 0);
+
+      if (selectedPlayers.length === 0 || (totalAvailableSlots > 0 && selectedPlayers.length < Math.min(totalAvailableSlots, activeFranchiseIds.length))) {
+        this.io.to(room.room_code).emit('error_message', {
+          message: `Mini Auction pool has insufficient available players (${selectedPlayers.length}).`,
+        });
+        return false;
+      }
+
+      for (const p of room.participants.values()) {
+        syncParticipantWithMiniFranchise(p, room.mini_auction_state);
+      }
+      this.refreshParticipantMetrics(room);
+
+      if (room.settings.order_type !== 'auction_list') {
+        this.sortPool(selectedPlayers, room.settings.order_type, 'IPL');
+      }
+    } else {
+      const sourcePool = room.settings.sport_type === 'PKL' ? ALL_PKL_PLAYERS : ALL_PLAYERS;
+      const hostParticipant = room.participants.get(sessionId);
+      const startValidation = validateAuctionStart(
+        hostParticipant,
+        Array.from(room.participants.values()),
+        room.settings,
+        sourcePool.length
+      );
+
+      if (!startValidation.valid) {
+        this.io.to(room.room_code).emit('error_message', {
+          message: startValidation.reason || 'Cannot start auction.',
+        });
+        return false;
+      }
+
+      const selectedIds = new Set(room.settings.selected_player_ids);
+      selectedPlayers = sourcePool.filter(p => selectedIds.has(p.id));
+      if (selectedPlayers.length === 0) {
+        selectedPlayers = [...sourcePool];
+      }
+
+      this.sortPool(selectedPlayers, room.settings.order_type, room.settings.sport_type);
     }
-
-    const selectedIds = new Set(room.settings.selected_player_ids);
-    let selectedPlayers = sourcePool.filter(p => selectedIds.has(p.id));
-    if (selectedPlayers.length === 0) {
-      selectedPlayers = [...sourcePool];
-    }
-
-    this.sortPool(selectedPlayers, room.settings.order_type, room.settings.sport_type);
 
     room.pool = selectedPlayers;
     room.unsold_pool = [];
+    room.round2_selections.clear();
     room.status = 'live';
     room.auction_state.status = 'live';
     room.auction_state.total_pool_count = room.pool.length;
@@ -799,8 +1098,10 @@ export class RoomManager {
     room.auction_state.phase = 'starting';
     room.auction_state.stage = 'main_auction';
     room.stage = 'main_auction';
+    room.auction_state.auction_started_at = room.auction_state.auction_started_at || Date.now();
     room.auction_state.round_number = 1;
     room.auction_state.round1_completed = false;
+    room.auction_state.round2_selection_completed = false;
     room.auction_state.round2_completed = false;
     room.auction_state.trading_started = false;
     room.auction_state.trading_completed = false;
@@ -841,7 +1142,9 @@ export class RoomManager {
   }
 
   private sortPool(pool: Player[], orderType: OrderType, sportType: SportType = 'IPL') {
-    if (orderType === 'role') {
+    if (orderType === 'auction_list') {
+      return;
+    } else if (orderType === 'role') {
       // Authoritative Category Sequence:
       // IPL: 1. BATTERS -> 2. BOWLERS -> 3. ALL-ROUNDERS -> 4. WICKET KEEPERS
       // PKL: 1. RAIDERS -> 2. DEFENDERS -> 3. ALL-ROUNDERS
@@ -856,7 +1159,539 @@ export class RoomManager {
     }
   }
 
+  private isMiniAuctionRoom(room: RoomRecord): boolean {
+    return room.settings?.auction_format === 'IPL_2027_MINI';
+  }
+
+  public getParticipatingFranchises(room: RoomRecord): Participant[] {
+    return Array.from(room.participants.values()).filter(
+      p =>
+        !p.is_spectator &&
+        p.role !== 'spectator' &&
+        !p.has_exited &&
+        p.participation_status !== 'EXITED' &&
+        p.participation_status !== 'DISQUALIFIED' &&
+        Boolean(p.franchise)
+    );
+  }
+
+  public getEligibleRound2UnsoldPlayers(room: RoomRecord): Player[] {
+    const soldIds = new Set<string>(room.mini_auction_state?.soldPlayerIds || []);
+    const retainedIds = new Set<string>(room.mini_auction_state?.retainedPlayerIds || []);
+
+    for (const p of room.participants.values()) {
+      for (const s of p.squad || []) {
+        if (s.player_id) {
+          if (s.is_retained) retainedIds.add(s.player_id);
+          else soldIds.add(s.player_id);
+        }
+      }
+    }
+
+    const seen = new Set<string>();
+    const eligible: Player[] = [];
+    for (const player of room.unsold_pool) {
+      if (!player?.id || seen.has(player.id)) continue;
+      if (soldIds.has(player.id) || retainedIds.has(player.id)) continue;
+      seen.add(player.id);
+      eligible.push(player);
+    }
+    return eligible;
+  }
+
+  public buildRound2SelectionSummary(room: RoomRecord): Round2SelectionSummary {
+    const eligibleUnsoldPlayers = this.getEligibleRound2UnsoldPlayers(room);
+    const eligibleIdSet = new Set(eligibleUnsoldPlayers.map(p => p.id));
+    const participating = this.getParticipatingFranchises(room);
+
+    const selections: Round2FranchiseSelectionEntry[] = participating.map(p => {
+      const f = p.franchise!;
+      const fKey = f.id.toLowerCase();
+      const stored = room.round2_selections.get(fKey);
+      const validIds: string[] = [];
+      const seen = new Set<string>();
+      for (const pid of stored?.selected_player_ids || []) {
+        if (eligibleIdSet.has(pid) && !seen.has(pid)) {
+          seen.add(pid);
+          validIds.push(pid);
+        }
+      }
+      return {
+        participant_id: p.id,
+        franchise_id: fKey,
+        franchise_name: f.name,
+        franchise_short_code: f.short_code,
+        franchise_color: f.color,
+        manager_name: p.display_name,
+        selected_player_ids: validIds,
+        selected_count: validIds.length,
+        is_confirmed: Boolean(stored?.is_confirmed),
+        confirmed_at: stored?.confirmed_at ?? null,
+      };
+    });
+
+    const pendingFranchises = selections
+      .filter(s => !s.is_confirmed)
+      .map(s => ({
+        participant_id: s.participant_id,
+        franchise_id: s.franchise_id,
+        franchise_name: s.franchise_name,
+        franchise_short_code: s.franchise_short_code,
+        manager_name: s.manager_name,
+      }));
+
+    const nominatedSet = new Set<string>();
+    let totalNominations = 0;
+    for (const sel of selections) {
+      totalNominations += sel.selected_count;
+      for (const pid of sel.selected_player_ids) {
+        nominatedSet.add(pid);
+      }
+    }
+
+    const uniqueSelectedPlayerIds = eligibleUnsoldPlayers
+      .filter(p => nominatedSet.has(p.id))
+      .map(p => p.id);
+
+    const confirmedCount = selections.length - pendingFranchises.length;
+    const allConfirmed = selections.length > 0 && pendingFranchises.length === 0;
+    const totalUniquePlayers = uniqueSelectedPlayerIds.length;
+
+    return {
+      is_open: room.stage === 'round2_selection' && room.auction_state.phase === 'round2_selection',
+      eligible_unsold_players: eligibleUnsoldPlayers,
+      selections,
+      total_participating_franchises: selections.length,
+      confirmed_count: confirmedCount,
+      pending_count: pendingFranchises.length,
+      pending_franchises: pendingFranchises,
+      total_nominations: totalNominations,
+      total_unique_players: totalUniquePlayers,
+      unique_selected_player_ids: uniqueSelectedPlayerIds,
+      all_confirmed: allConfirmed,
+      can_start_round2: allConfirmed && totalUniquePlayers > 0,
+      all_zero_selected: allConfirmed && totalUniquePlayers === 0,
+    };
+  }
+
+  private openRound2Selection(room: RoomRecord): void {
+    const participating = this.getParticipatingFranchises(room);
+    for (const p of participating) {
+      const f = p.franchise!;
+      const fKey = f.id.toLowerCase();
+      if (!room.round2_selections.has(fKey)) {
+        room.round2_selections.set(fKey, {
+          participant_id: p.id,
+          franchise_id: fKey,
+          franchise_name: f.name,
+          franchise_short_code: f.short_code,
+          franchise_color: f.color,
+          manager_name: p.display_name,
+          selected_player_ids: [],
+          selected_count: 0,
+          is_confirmed: false,
+          confirmed_at: null,
+        });
+      }
+    }
+
+    room.stage = 'round2_selection';
+    room.auction_state.stage = 'round2_selection';
+    room.auction_state.phase = 'round2_selection';
+    room.auction_state.round_number = 2;
+    room.auction_state.round1_completed = true;
+    room.auction_state.round2_selection_completed = false;
+    room.auction_state.round2_completed = false;
+    room.auction_state.current_player = null;
+    room.auction_state.current_player_index = -1;
+    room.auction_state.total_pool_count = 0;
+    room.auction_state.remaining_pool_count = 0;
+    room.auction_state.bids = [];
+    room.auction_state.current_bid = 0;
+    room.auction_state.current_bidder_id = null;
+
+    const summary = this.buildRound2SelectionSummary(room);
+    this.addCommentary(
+      room,
+      `📋 ROUND 1 COMPLETE! Round 2 Franchise Player Selection is open (${summary.eligible_unsold_players.length} unsold players eligible).`,
+      'stage'
+    );
+    this.io.to(room.room_code).emit('stage_transitioned', {
+      stage: 'round2_selection',
+      auction_state: this.getPublicState(room),
+    });
+    this.io.to(room.room_code).emit('round2_selection_updated', summary);
+    this.broadcastState(room);
+    this.saveRoomSnapshot(room.room_code, 'round2_selection_opened').catch(() => { });
+  }
+
+  public updateRound2Selection(
+    roomCode: string,
+    sessionId: string,
+    playerIds: string[]
+  ): { success: boolean; error?: string; summary?: Round2SelectionSummary } {
+    const room = this.getRoom(roomCode);
+    if (!room) return { success: false, error: 'Room not found.' };
+    if (this.isRoomTerminated(room)) {
+      return { success: false, error: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
+    }
+    if (!this.isMiniAuctionRoom(room)) {
+      return { success: false, error: 'Round 2 franchise player selection is only enabled for IPL 2027 Mini Auction.' };
+    }
+    if (room.stage !== 'round2_selection' || room.auction_state.phase !== 'round2_selection') {
+      return { success: false, error: 'Round 2 player selection phase is not currently active.' };
+    }
+
+    const participant = room.participants.get(sessionId);
+    if (
+      !participant ||
+      participant.is_spectator ||
+      participant.role === 'spectator' ||
+      participant.has_exited ||
+      participant.participation_status === 'EXITED' ||
+      participant.participation_status === 'DISQUALIFIED' ||
+      !participant.franchise
+    ) {
+      return { success: false, error: 'Only active participating franchises can select Round 2 players.' };
+    }
+
+    const fKey = participant.franchise.id.toLowerCase();
+    const existing = room.round2_selections.get(fKey);
+    if (existing?.is_confirmed) {
+      return { success: false, error: 'Your Round 2 selection is confirmed and locked.' };
+    }
+
+    if (!Array.isArray(playerIds)) {
+      return { success: false, error: 'Invalid player selection payload.' };
+    }
+
+    const eligiblePlayers = this.getEligibleRound2UnsoldPlayers(room);
+    const eligibleIdSet = new Set(eligiblePlayers.map(p => p.id));
+    const uniqueValidIds: string[] = [];
+    const seen = new Set<string>();
+
+    for (const rawId of playerIds) {
+      if (typeof rawId !== 'string') {
+        return { success: false, error: 'Invalid player identifier in selection.' };
+      }
+      if (!eligibleIdSet.has(rawId)) {
+        return { success: false, error: `Player ${rawId} is not an eligible unsold player from Round 1.` };
+      }
+      if (!seen.has(rawId)) {
+        seen.add(rawId);
+        uniqueValidIds.push(rawId);
+      }
+    }
+
+    const entry: Round2FranchiseSelectionEntry = {
+      participant_id: participant.id,
+      franchise_id: fKey,
+      franchise_name: participant.franchise.name,
+      franchise_short_code: participant.franchise.short_code,
+      franchise_color: participant.franchise.color,
+      manager_name: participant.display_name,
+      selected_player_ids: uniqueValidIds,
+      selected_count: uniqueValidIds.length,
+      is_confirmed: false,
+      confirmed_at: null,
+    };
+
+    room.round2_selections.set(fKey, entry);
+
+    db.round2FranchiseSelection.upsert({
+      where: {
+        room_code_franchise_id: {
+          room_code: room.room_code,
+          franchise_id: fKey,
+        },
+      },
+      create: {
+        room_code: room.room_code,
+        participant_id: participant.id,
+        franchise_id: fKey,
+        franchise_name: participant.franchise.name,
+        franchise_code: participant.franchise.short_code,
+        selected_player_ids: uniqueValidIds,
+        selected_count: uniqueValidIds.length,
+        is_confirmed: false,
+        confirmed_at: null,
+      },
+      update: {
+        participant_id: participant.id,
+        franchise_name: participant.franchise.name,
+        franchise_code: participant.franchise.short_code,
+        selected_player_ids: uniqueValidIds,
+        selected_count: uniqueValidIds.length,
+        is_confirmed: false,
+        confirmed_at: null,
+      },
+    }).catch(() => { });
+
+    const summary = this.buildRound2SelectionSummary(room);
+    this.io.to(room.room_code).emit('round2_selection_updated', summary);
+    this.broadcastState(room);
+    this.saveRoomSnapshot(room.room_code, 'round2_selection_updated').catch(() => { });
+
+    return { success: true, summary };
+  }
+
+  public async confirmRound2Selection(
+    roomCode: string,
+    sessionId: string,
+    playerIds?: string[]
+  ): Promise<{ success: boolean; error?: string; summary?: Round2SelectionSummary }> {
+    const room = this.getRoom(roomCode);
+    if (!room) return { success: false, error: 'Room not found.' };
+    if (this.isRoomTerminated(room)) {
+      return { success: false, error: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
+    }
+    if (!this.isMiniAuctionRoom(room)) {
+      return { success: false, error: 'Round 2 franchise player selection is only enabled for IPL 2027 Mini Auction.' };
+    }
+    if (room.stage !== 'round2_selection' || room.auction_state.phase !== 'round2_selection') {
+      return { success: false, error: 'Round 2 player selection phase is not currently active.' };
+    }
+
+    const participant = room.participants.get(sessionId);
+    if (
+      !participant ||
+      participant.is_spectator ||
+      participant.role === 'spectator' ||
+      participant.has_exited ||
+      participant.participation_status === 'EXITED' ||
+      participant.participation_status === 'DISQUALIFIED' ||
+      !participant.franchise
+    ) {
+      return { success: false, error: 'Only active participating franchises can confirm Round 2 selections.' };
+    }
+
+    const fKey = participant.franchise.id.toLowerCase();
+    const existing = room.round2_selections.get(fKey);
+    if (existing?.is_confirmed) {
+      return { success: false, error: 'Your Round 2 selection is already confirmed and locked.' };
+    }
+
+    const eligiblePlayers = this.getEligibleRound2UnsoldPlayers(room);
+    const eligibleIdSet = new Set(eligiblePlayers.map(p => p.id));
+    const sourceIds = playerIds !== undefined ? playerIds : (existing?.selected_player_ids || []);
+    if (!Array.isArray(sourceIds)) {
+      return { success: false, error: 'Invalid player selection payload.' };
+    }
+
+    const uniqueValidIds: string[] = [];
+    const seen = new Set<string>();
+    for (const rawId of sourceIds) {
+      if (typeof rawId !== 'string' || !eligibleIdSet.has(rawId)) {
+        return { success: false, error: `Player ${String(rawId)} is not an eligible unsold player from Round 1.` };
+      }
+      if (!seen.has(rawId)) {
+        seen.add(rawId);
+        uniqueValidIds.push(rawId);
+      }
+    }
+
+    const confirmedAt = Date.now();
+    const entry: Round2FranchiseSelectionEntry = {
+      participant_id: participant.id,
+      franchise_id: fKey,
+      franchise_name: participant.franchise.name,
+      franchise_short_code: participant.franchise.short_code,
+      franchise_color: participant.franchise.color,
+      manager_name: participant.display_name,
+      selected_player_ids: uniqueValidIds,
+      selected_count: uniqueValidIds.length,
+      is_confirmed: true,
+      confirmed_at: confirmedAt,
+    };
+
+    room.round2_selections.set(fKey, entry);
+
+    const summary = this.buildRound2SelectionSummary(room);
+    this.addCommentary(
+      room,
+      `✅ ${participant.franchise.short_code} confirmed Round 2 selection (${uniqueValidIds.length} player${uniqueValidIds.length === 1 ? '' : 's'}).`,
+      'stage'
+    );
+
+    // Ensure parent rooms row & updated snapshot exist before writing FK-constrained round2_franchise_selections row
+    await this.saveRoomSnapshot(room.room_code, 'round2_selection_confirmed').catch(() => false);
+
+    try {
+      await db.round2FranchiseSelection.upsert({
+        where: {
+          room_code_franchise_id: {
+            room_code: room.room_code,
+            franchise_id: fKey,
+          },
+        },
+        create: {
+          room_code: room.room_code,
+          participant_id: participant.id,
+          franchise_id: fKey,
+          franchise_name: participant.franchise.name,
+          franchise_code: participant.franchise.short_code,
+          selected_player_ids: uniqueValidIds,
+          selected_count: uniqueValidIds.length,
+          is_confirmed: true,
+          confirmed_at: new Date(confirmedAt),
+        },
+        update: {
+          participant_id: participant.id,
+          franchise_name: participant.franchise.name,
+          franchise_code: participant.franchise.short_code,
+          selected_player_ids: uniqueValidIds,
+          selected_count: uniqueValidIds.length,
+          is_confirmed: true,
+          confirmed_at: new Date(confirmedAt),
+        },
+      });
+    } catch {
+      // Snapshot persistence above ensures resilience even if optional DB row write fails in isolated tests
+    }
+
+    this.io.to(room.room_code).emit('round2_selection_updated', summary);
+    this.broadcastState(room);
+
+    return { success: true, summary };
+  }
+
+  public startRound2AcceleratedAuction(
+    roomCode: string,
+    hostSessionId: string,
+    orderType?: OrderType
+  ): { success: boolean; error?: string; playerCount?: number } {
+    const room = this.getRoom(roomCode);
+    if (!room) return { success: false, error: 'Room not found.' };
+    if (room.host_session_id !== hostSessionId) {
+      return { success: false, error: 'Only the host can start Round 2.' };
+    }
+    if (this.isRoomTerminated(room)) {
+      this.emitTerminatedRejection(room, hostSessionId);
+      return { success: false, error: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
+    }
+    if (!this.isMiniAuctionRoom(room)) {
+      return { success: false, error: 'Use unsold_pool_configure for non-Mini formats.' };
+    }
+    if (room.stage !== 'round2_selection' || room.auction_state.phase !== 'round2_selection') {
+      return { success: false, error: 'Round 2 can only start after Round 2 Player Selection opens.' };
+    }
+
+    const summary = this.buildRound2SelectionSummary(room);
+    if (!summary.all_confirmed) {
+      const pendingCodes = summary.pending_franchises.map(f => f.franchise_short_code).join(', ');
+      return {
+        success: false,
+        error: `Waiting for all franchises to confirm (${summary.confirmed_count}/${summary.total_participating_franchises} confirmed; pending: ${pendingCodes}).`,
+      };
+    }
+
+    if (summary.total_unique_players === 0) {
+      return {
+        success: false,
+        error: 'All franchises selected 0 players. Proceed directly to Final Evaluation instead.',
+      };
+    }
+
+    const uniqueIdSet = new Set(summary.unique_selected_player_ids);
+    const eligibleUnsold = this.getEligibleRound2UnsoldPlayers(room);
+    const seen = new Set<string>();
+    const combinedPool: Player[] = [];
+
+    // Combine deduplicated eligible Round 1 unsold players while preserving original base_price exactly
+    for (const player of eligibleUnsold) {
+      if (!uniqueIdSet.has(player.id) || seen.has(player.id)) continue;
+      seen.add(player.id);
+      combinedPool.push(player);
+    }
+
+    if (combinedPool.length === 0) {
+      return {
+        success: false,
+        error: 'No eligible unsold players remain for Round 2.',
+      };
+    }
+
+    const resolvedOrder = orderType || room.settings.order_type || 'auction_list';
+    if (resolvedOrder !== 'auction_list') {
+      this.sortPool(combinedPool, resolvedOrder, 'IPL');
+    }
+
+    room.pool = combinedPool;
+    room.unsold_pool = room.unsold_pool.filter(p => !uniqueIdSet.has(p.id));
+    room.stage = 'unsold_auction';
+    room.auction_state.stage = 'unsold_auction';
+    room.auction_state.phase = 'unsold_round';
+    room.auction_state.round_number = 2;
+    room.auction_state.round1_completed = true;
+    room.auction_state.round2_selection_completed = true;
+    room.auction_state.round2_completed = false;
+    room.auction_state.total_pool_count = room.pool.length;
+    room.auction_state.remaining_pool_count = room.pool.length;
+    room.auction_state.current_player_index = -1;
+    room.auction_state.current_player = null;
+
+    this.addCommentary(
+      room,
+      `⚡ ROUND 2 ACCELERATED AUCTION STARTING! ${room.pool.length} unique unsold player${room.pool.length === 1 ? '' : 's'} nominated across ${summary.total_nominations} franchise selection${summary.total_nominations === 1 ? '' : 's'}.`,
+      'stage'
+    );
+    this.io.to(room.room_code).emit('stage_transitioned', {
+      stage: 'unsold_auction',
+      auction_state: this.getPublicState(room),
+    });
+    this.broadcastState(room);
+    this.saveRoomSnapshot(room.room_code, 'round2_accelerated_started').catch(() => { });
+
+    this.scheduleNextPlayer(room, 2500);
+    return { success: true, playerCount: room.pool.length };
+  }
+
+  public proceedFromZeroSelectionToEvaluation(
+    roomCode: string,
+    hostSessionId: string
+  ): { success: boolean; error?: string } {
+    const room = this.getRoom(roomCode);
+    if (!room) return { success: false, error: 'Room not found.' };
+    if (room.host_session_id !== hostSessionId) {
+      return { success: false, error: 'Only the host can proceed to Final Evaluation.' };
+    }
+    if (this.isRoomTerminated(room)) {
+      this.emitTerminatedRejection(room, hostSessionId);
+      return { success: false, error: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
+    }
+    if (!this.isMiniAuctionRoom(room)) {
+      return { success: false, error: 'Only available for IPL 2027 Mini Auction.' };
+    }
+    if (room.stage !== 'round2_selection' || room.auction_state.phase !== 'round2_selection') {
+      return { success: false, error: 'Round 2 Player Selection is not currently active.' };
+    }
+
+    const summary = this.buildRound2SelectionSummary(room);
+    if (!summary.all_confirmed) {
+      return { success: false, error: 'All participating franchises must confirm before proceeding.' };
+    }
+    if (summary.total_unique_players > 0) {
+      return { success: false, error: 'Players were nominated for Round 2. Start Round 2 Accelerated Auction instead.' };
+    }
+
+    room.auction_state.round2_selection_completed = true;
+    room.auction_state.round2_completed = true;
+    room.auction_state.remaining_pool_count = 0;
+    room.auction_state.current_player = null;
+
+    this.addCommentary(
+      room,
+      `📊 All franchises confirmed 0 nominations for Round 2. Advancing directly to Final Evaluation.`,
+      'stage'
+    );
+    this.advanceFromRound2(room);
+    return { success: true };
+  }
+
   public isTradingEligible(room: RoomRecord): boolean {
+    if (this.isMiniAuctionRoom(room)) {
+      return false;
+    }
     if (
       room.auction_state.round1_completed !== true ||
       room.auction_state.round2_completed !== true ||
@@ -922,6 +1757,17 @@ export class RoomManager {
       return;
     }
 
+    if (this.isMiniAuctionRoom(room)) {
+      room.auction_state.trading_completed = true;
+      this.addCommentary(
+        room,
+        `📊 Round 2 complete. Advancing directly to IPL 2027 Mini Auction Final Evaluation.`,
+        'stage'
+      );
+      this.transitionStage(room.room_code, room.host_session_id, 'squad_evaluation');
+      return;
+    }
+
     if (this.isTradingEligible(room) && !room.auction_state.trading_started) {
       this.transitionStage(room.room_code, room.host_session_id, 'trading_window', 180);
       return;
@@ -946,6 +1792,7 @@ export class RoomManager {
       this.isRoomTerminated(room) ||
       room.auction_state.phase === 'completed' ||
       room.stage === 'championship_recap' ||
+      room.stage === 'round2_selection' ||
       room.stage === 'trading_window' ||
       room.stage === 'squad_evaluation' ||
       room.stage === 'playing_xi_selection' ||
@@ -962,14 +1809,46 @@ export class RoomManager {
     const activeParticipants = Array.from(room.participants.values()).filter(
       p => !p.is_spectator && (p.franchise !== null || Boolean(p.team_name))
     );
+    const isMini = room.settings?.auction_format === 'IPL_2027_MINI';
     const allSquadsFull =
       activeParticipants.length > 0 &&
-      activeParticipants.every(p => (p.squad?.length ?? 0) >= (room.settings?.squad_size ?? 15));
+      activeParticipants.every(p => {
+        if (isMini && room.mini_auction_state && p.franchise?.id) {
+          const fState = room.mini_auction_state.franchises[p.franchise.id.toLowerCase()];
+          if (fState && fState.availableSquadSlots !== null) {
+            return fState.availableSquadSlots <= 0;
+          }
+        }
+        return (p.squad?.length ?? 0) >= (room.settings?.squad_size ?? 15);
+      });
 
     if (allSquadsFull || room.pool.length === 0) {
       // STAGE 1 -> STAGE 2 TRANSITION (strictly once)
       if (room.auction_state.round_number === 1 && !room.auction_state.round1_completed) {
         room.auction_state.round1_completed = true;
+
+        if (isMini) {
+          const eligibleUnsold = this.getEligibleRound2UnsoldPlayers(room);
+          if (!allSquadsFull && room.settings.accelerated_round !== false && eligibleUnsold.length > 0) {
+            this.openRound2Selection(room);
+            return;
+          }
+
+          // No eligible unsold players remain or all squads full -> advance directly to Final Evaluation
+          room.auction_state.round_number = 2;
+          room.auction_state.round2_selection_completed = true;
+          room.auction_state.round2_completed = true;
+          room.auction_state.remaining_pool_count = 0;
+          room.auction_state.current_player = null;
+          this.addCommentary(
+            room,
+            `✅ Round 1 complete (no eligible unsold players or open squad slots for Round 2). Proceeding directly to Final Evaluation.`,
+            'stage'
+          );
+          this.advanceFromRound2(room);
+          return;
+        }
+
         room.auction_state.round_number = 2;
         room.auction_state.stage = 'unsold_auction';
         room.stage = 'unsold_auction';
@@ -1046,6 +1925,15 @@ export class RoomManager {
     room.current_player_passes.clear();
     room.current_player_bid_count = 0;
     room.is_processing_unsold = false;
+    room.elite_challenge = null;
+    if (room.elite_challenge_timer_handle) {
+      clearInterval(room.elite_challenge_timer_handle);
+      room.elite_challenge_timer_handle = null;
+    }
+    if (room.elite_challenge_reveal_handle) {
+      clearTimeout(room.elite_challenge_reveal_handle);
+      room.elite_challenge_reveal_handle = null;
+    }
 
     for (const p of room.participants.values()) {
       p.has_withdrawn_current = false;
@@ -1228,7 +2116,14 @@ export class RoomManager {
         return false;
       }
 
-      const validation = validateBid(participant, room.auction_state, room.settings, incrementOrAmount, isExplicitAmount);
+      const validation = validateBid(
+        participant,
+        room.auction_state,
+        room.settings,
+        incrementOrAmount,
+        isExplicitAmount,
+        room.mini_auction_state
+      );
       if (!validation.valid || !validation.expectedAmount) {
         this.io.to(recipient).emit('bid_rejected', { reason: validation.reason || 'Invalid bid.' });
         return false;
@@ -1298,6 +2193,21 @@ export class RoomManager {
         bid: bidRecord,
         auction_state: this.getPublicState(room),
       });
+
+      // Trigger Elite Bid Challenge strictly ABOVE ₹18 Cr in IPL Mega Auction ONLY (once per player)
+      if (
+        shouldTriggerEliteBidChallenge({
+          settings: room.settings,
+          liveBidAmount: newBidAmount,
+          playerId: player.id,
+          triggeredPlayerIds: room.elite_challenge_triggered_ids,
+          hasActiveChallenge:
+            Boolean(room.elite_challenge) &&
+            (room.elite_challenge!.status === 'OPEN' || room.elite_challenge!.status === 'TIE_BREAKER'),
+        })
+      ) {
+        this.openEliteBidChallenge(room, player, newBidAmount, participant.id);
+      }
 
       return true;
     } finally {
@@ -1419,10 +2329,16 @@ export class RoomManager {
     return this.withdrawBid(roomCode, sessionId);
   }
 
-  private handleTimerExpired(room: RoomRecord) {
-    if (this.isRoomTerminated(room)) return;
+  private resolveExpiredBiddingPlayer(
+    room: RoomRecord,
+    options: { isRecovery?: boolean; now?: number } = {}
+  ): 'sold' | 'unsold' | 'error' | 'noop' {
+    const isRecovery = options.isRecovery === true;
+    const now = options.now ?? Date.now();
+    if (!isRecovery && this.isRoomTerminated(room)) return 'noop';
+
     const player = room.auction_state.current_player;
-    if (!player) return;
+    if (!player) return 'noop';
 
     const winner = room.auction_state.current_bidder_id
       ? room.participants.get(room.auction_state.current_bidder_id)
@@ -1430,14 +2346,61 @@ export class RoomManager {
 
     if (winner && room.auction_state.current_bid > 0) {
       const finalPrice = room.auction_state.current_bid;
+      const alreadySold =
+        room.all_completed_bids.some(b => b.player_id === player.id) ||
+        (room.settings.auction_format === 'IPL_2027_MINI' &&
+          Boolean(room.mini_auction_state?.soldPlayerIds.includes(player.id))) ||
+        Array.from(room.participants.values()).some(p =>
+          p.squad.some(s => s.player_id === player.id)
+        );
 
-      winner.purse_remaining -= finalPrice;
-      winner.squad.push({
-        player_id: player.id,
-        player,
-        bought_for: finalPrice,
-        timestamp: Date.now(),
-      });
+      if (alreadySold) {
+        if (!isRecovery) {
+          return 'noop';
+        }
+        room.auction_state.phase = 'sold';
+        return 'sold';
+      }
+
+      if (room.settings.auction_format === 'IPL_2027_MINI') {
+        if (!room.mini_auction_state) {
+          if (!isRecovery) {
+            this.io.to(room.room_code).emit('error_message', {
+              message: 'Mini Auction configuration is incomplete. Sale cannot be processed.',
+            });
+          } else {
+            this.addCommentary(
+              room,
+              `Mini Auction configuration is incomplete during recovery; sale for ${player.name} could not be finalized automatically.`,
+              'stage'
+            );
+          }
+          return 'error';
+        }
+        const saleResult = processMiniAuctionSale(room.mini_auction_state, winner, player, finalPrice, now);
+        if (!saleResult.success) {
+          if (!isRecovery) {
+            this.io.to(room.room_code).emit('error_message', {
+              message: saleResult.reason || 'Mini Auction sale validation failed.',
+            });
+          } else {
+            this.addCommentary(
+              room,
+              `Recovery sale validation blocked for ${player.name}: ${saleResult.reason || 'Validation failed.'}`,
+              'stage'
+            );
+          }
+          return 'error';
+        }
+      } else {
+        winner.purse_remaining -= finalPrice;
+        winner.squad.push({
+          player_id: player.id,
+          player,
+          bought_for: finalPrice,
+          timestamp: now,
+        });
+      }
 
       room.auction_state.phase = 'sold';
       room.auction_state.sold_count++;
@@ -1448,57 +2411,85 @@ export class RoomManager {
         bids_count: room.current_player_bid_count || room.auction_state.bids.length,
         final_price: finalPrice,
         winner_id: winner.id,
+        round_number: room.auction_state.round_number || 1,
+        sequence_number: room.all_completed_bids.length + 1,
+        timestamp: now,
       });
 
       this.refreshParticipantMetrics(room);
 
-      const isRecord = room.all_completed_bids.every(b => finalPrice >= b.final_price);
-      if (isRecord && finalPrice >= 15_00_00_000) {
-        this.addCommentary(
-          room,
-          `💰 RECORD SIGNING! ${player.name} signs with ${winner.team_short_code || winner.franchise?.short_code || 'Team'} for ${formatCurrency(finalPrice)}!`,
-          'record'
-        );
-      } else {
-        this.addCommentary(
-          room,
-          `🔨 SOLD! ${player.name} acquired by ${winner.team_name || winner.franchise?.name || 'Team'} for ${formatCurrency(finalPrice)}`,
-          'sold'
-        );
+      if (!isRecovery) {
+        const isRecord = room.all_completed_bids.every(b => finalPrice >= b.final_price);
+        if (isRecord && finalPrice >= 15_00_00_000) {
+          this.addCommentary(
+            room,
+            `💰 RECORD SIGNING! ${player.name} signs with ${winner.team_short_code || winner.franchise?.short_code || 'Team'} for ${formatCurrency(finalPrice)}!`,
+            'record'
+          );
+        } else {
+          this.addCommentary(
+            room,
+            `🔨 SOLD! ${player.name} acquired by ${winner.team_name || winner.franchise?.name || 'Team'} for ${formatCurrency(finalPrice)}`,
+            'sold'
+          );
+        }
+
+        this.io.to(room.room_code).emit('player_sold', {
+          player,
+          winner,
+          price: finalPrice,
+          auction_state: this.getPublicState(room),
+        });
+
+        this.saveRoomSnapshot(room.room_code, 'player_sold').catch(() => { });
+
+        // Allow 5000ms for gavel hammer strike and sold voice announcement to complete before next player
+        this.scheduleNextPlayer(room, 5000);
       }
 
-      this.io.to(room.room_code).emit('player_sold', {
-        player,
-        winner,
-        price: finalPrice,
-        auction_state: this.getPublicState(room),
-      });
-
-      this.saveRoomSnapshot(room.room_code, 'player_sold').catch(() => { });
-
-      // Allow 5000ms for gavel hammer strike and sold voice announcement to complete before next player
-      this.scheduleNextPlayer(room, 5000);
+      return 'sold';
     } else {
+      if (!isRecovery && room.auction_state.phase === 'unsold') {
+        return 'noop';
+      }
+
+      if (room.settings.auction_format === 'IPL_2027_MINI' && room.mini_auction_state) {
+        processMiniAuctionUnsold(room.mini_auction_state, player);
+      }
+
       room.auction_state.phase = 'unsold';
-      room.auction_state.unsold_count++;
-      room.unsold_pool.push(player);
+      const alreadyInUnsoldPool = room.unsold_pool.some(p => p.id === player.id);
+      if (!alreadyInUnsoldPool) {
+        room.unsold_pool.push(player);
+        room.auction_state.unsold_count++;
+      } else if (!isRecovery) {
+        room.auction_state.unsold_count++;
+      }
 
-      this.addCommentary(
-        room,
-        `⚠️ UNSOLD: ${player.name} (${formatCurrency(player.base_price)}) remains unsold and joins the Unsold pool.`,
-        'unsold'
-      );
+      if (!isRecovery) {
+        this.addCommentary(
+          room,
+          `⚠️ UNSOLD: ${player.name} (${formatCurrency(player.base_price)}) remains unsold and joins the Unsold pool.`,
+          'unsold'
+        );
 
-      this.io.to(room.room_code).emit('player_unsold', {
-        player,
-        auction_state: this.getPublicState(room),
-      });
+        this.io.to(room.room_code).emit('player_unsold', {
+          player,
+          auction_state: this.getPublicState(room),
+        });
 
-      this.saveRoomSnapshot(room.room_code, 'player_unsold').catch(() => { });
+        this.saveRoomSnapshot(room.room_code, 'player_unsold').catch(() => { });
 
-      // Allow 4500ms for gavel hammer strike and unsold voice announcement to complete before next player
-      this.scheduleNextPlayer(room, 4500);
+        // Allow 4500ms for gavel hammer strike and unsold voice announcement to complete before next player
+        this.scheduleNextPlayer(room, 4500);
+      }
+
+      return 'unsold';
     }
+  }
+
+  private handleTimerExpired(room: RoomRecord) {
+    this.resolveExpiredBiddingPlayer(room, { isRecovery: false });
   }
 
   public pauseAuction(roomCode: string, sessionId: string, force: boolean = false): boolean {
@@ -1609,7 +2600,12 @@ export class RoomManager {
 
     const player = room.auction_state.current_player;
     if (player) {
-      room.unsold_pool.push(player);
+      if (room.settings.auction_format === 'IPL_2027_MINI' && room.mini_auction_state) {
+        processMiniAuctionUnsold(room.mini_auction_state, player);
+      }
+      if (!room.unsold_pool.some(p => p.id === player.id)) {
+        room.unsold_pool.push(player);
+      }
     }
 
     room.auction_state.phase = 'unsold';
@@ -1668,6 +2664,16 @@ export class RoomManager {
       participant.participation_status = 'EXITED';
     }
 
+    const releasedMiniLobbyFranchise =
+      room.settings.auction_format === 'IPL_2027_MINI' &&
+      room.auction_state.phase === 'lobby';
+    if (releasedMiniLobbyFranchise) {
+      participant.franchise = null;
+      participant.team_name = '';
+      participant.team_name_normalized = '';
+      participant.team_short_code = '';
+    }
+
     // If host leaves, record disconnect time so existing host-absence safety applies,
     // while active managers remain.
     if (participant.id === room.host_session_id) {
@@ -1678,20 +2684,37 @@ export class RoomManager {
       room.auction_state.total_eligible_passers = this.getEligibleBidders(room).length;
     }
 
-    // Persist explicit exit in MySQL participant record
+    const evaluation = this.evaluateActiveParticipantsAndTerminate(room.room_code);
+
+    // Persist explicit exit in MySQL without overwriting DISQUALIFIED if termination triggered
     db.roomParticipant.updateMany({
       where: {
         room_code: room.room_code,
         session_id: sessionId,
       },
-      data: {
-        participation_status: 'EXITED',
-        exited_at: new Date(now),
-      },
+      data: evaluation.terminated
+        ? { exited_at: new Date(now) }
+        : {
+            participation_status: 'EXITED',
+            exited_at: new Date(now),
+            ...(releasedMiniLobbyFranchise
+              ? {
+                  franchise_id: null,
+                  franchise_name: null,
+                  franchise_code: null,
+                  franchise_color: null,
+                  team_name: null,
+                  team_name_normalized: null,
+                  team_short_code: null,
+                }
+              : {}),
+          },
     }).catch(() => { });
 
-    const evaluation = this.evaluateActiveParticipantsAndTerminate(room.room_code);
     if (!evaluation.terminated) {
+      if (room.stage === 'round2_selection' && room.auction_state.phase === 'round2_selection') {
+        this.io.to(room.room_code).emit('round2_selection_updated', this.buildRound2SelectionSummary(room));
+      }
       this.broadcastState(room);
       this.saveRoomSnapshot(room.room_code, 'participant_exited').catch(() => { });
     }
@@ -1793,6 +2816,15 @@ export class RoomManager {
       this.clearRoomTimers(room);
       room.is_processing_bid = false;
       room.is_processing_unsold = false;
+    room.elite_challenge = null;
+    if (room.elite_challenge_timer_handle) {
+      clearInterval(room.elite_challenge_timer_handle);
+      room.elite_challenge_timer_handle = null;
+    }
+    if (room.elite_challenge_reveal_handle) {
+      clearTimeout(room.elite_challenge_reveal_handle);
+      room.elite_challenge_reveal_handle = null;
+    }
 
       const now = Date.now();
       room.status = 'terminated';
@@ -1849,18 +2881,9 @@ export class RoomManager {
       this.io.to(room.room_code).emit('auction_terminated', payload);
       this.broadcastState(room);
 
-      // Persist termination state and disqualifications atomically without deleting history
-      Promise.all([
-        db.room.updateMany({
-          where: { room_code: room.room_code },
-          data: {
-            status: 'terminated',
-            termination_reason: reason,
-            terminated_at: new Date(now),
-            terminated_by_system: true,
-          },
-        }),
-        db.roomParticipant.updateMany({
+      // Persist disqualifications BEFORE marking room terminated so observers never read stale EXITED rows
+      (async () => {
+        await db.roomParticipant.updateMany({
           where: {
             room_code: room.room_code,
             is_spectator: false,
@@ -1870,8 +2893,17 @@ export class RoomManager {
             disqualification_reason: reason,
             disqualified_at: new Date(now),
           },
-        }),
-      ])
+        });
+        await db.room.updateMany({
+          where: { room_code: room.room_code },
+          data: {
+            status: 'terminated',
+            termination_reason: reason,
+            terminated_at: new Date(now),
+            terminated_by_system: true,
+          },
+        });
+      })()
         .catch(err => {
           console.error(`[TERMINATE DB ERROR] Room ${room.room_code}:`, err?.message || err);
         })
@@ -1937,18 +2969,25 @@ export class RoomManager {
     }
 
     const r1Done = Boolean(room.auction_state.round1_completed);
+    const r2SelectionDone = Boolean(room.auction_state.round2_selection_completed);
     const r2Done = Boolean(room.auction_state.round2_completed);
+    const isMini = this.isMiniAuctionRoom(room);
 
     // Enforce strict stage sequence:
-    // ROUND 1 (main_auction) -> ROUND 2 (unsold_auction) -> TRADE ROUND (trading_window) -> FINAL EVALUATION
+    // Non-Mini: ROUND 1 (main_auction) -> ROUND 2 (unsold_auction) -> TRADE ROUND (trading_window) -> FINAL EVALUATION
+    // IPL 2027 Mini: ROUND 1 (main_auction) -> ROUND 2 SELECTION (round2_selection) -> ROUND 2 ACCELERATED (unsold_auction) -> FINAL EVALUATION
     if (newStage === 'lobby') {
       return false;
     } else if (newStage === 'main_auction') {
       if (r1Done || room.stage !== 'lobby') return false;
+    } else if (newStage === 'round2_selection') {
+      if (!isMini || !r1Done || r2SelectionDone || r2Done) return false;
     } else if (newStage === 'unsold_auction') {
       if (!r1Done || r2Done) return false;
+      if (isMini && !r2SelectionDone) return false;
     } else if (newStage === 'trading_window') {
       if (
+        isMini ||
         !r1Done ||
         !r2Done ||
         room.auction_state.trading_started === true ||
@@ -1963,7 +3002,8 @@ export class RoomManager {
       if (room.stage === 'playing_xi_selection' || room.stage === 'playing_xi_evaluation') return false;
     } else if (newStage === 'playing_xi_selection') {
       if (!r1Done || !r2Done) return false;
-      if (room.stage !== 'trading_window' && room.stage !== 'squad_evaluation') return false;
+      if (isMini && room.stage !== 'squad_evaluation') return false;
+      if (!isMini && room.stage !== 'trading_window' && room.stage !== 'squad_evaluation') return false;
     } else if (newStage === 'playing_xi_evaluation') {
       if (!r1Done || !r2Done) return false;
       if (room.stage !== 'squad_evaluation' && room.stage !== 'playing_xi_selection') return false;
@@ -1994,6 +3034,9 @@ export class RoomManager {
         this.sortPool(room.pool, room.settings.order_type, room.settings.sport_type);
       }
       this.scheduleNextPlayer(room, 1000);
+    } else if (newStage === 'round2_selection') {
+      this.openRound2Selection(room);
+      return true;
     } else if (newStage === 'unsold_auction') {
       room.auction_state.round_number = 2;
       room.auction_state.phase = 'unsold_round';
@@ -2031,6 +3074,21 @@ export class RoomManager {
         room.completed_trades,
         Array.from(room.playing_xi_submissions.values())
       );
+      if (room.settings.auction_format === 'IPL_2027_MINI') {
+        room.results.auction_format = 'IPL_2027_MINI';
+        room.results.mini_evaluation = computeMiniAuctionEvaluation({
+          roomCode: room.room_code,
+          roomName: room.name,
+          status: room.status || 'evaluation',
+          participants: Array.from(room.participants.values()),
+          miniState: room.mini_auction_state,
+          settings: room.settings,
+          allCompletedBids: room.all_completed_bids,
+          unsoldPool: room.unsold_pool,
+          startedAt: room.auction_state.auction_started_at ?? null,
+          completedAt: room.results.completed_at,
+        });
+      }
       this.addCommentary(room, `📊 FINAL EVALUATION: Squad composition, purse balances, and 5-pillar rankings complete.`, 'stage');
     } else if (newStage === 'playing_xi_selection') {
       room.auction_state.phase = 'playing_xi';
@@ -2054,6 +3112,21 @@ export class RoomManager {
         room.completed_trades,
         Array.from(room.playing_xi_submissions.values())
       );
+      if (room.settings.auction_format === 'IPL_2027_MINI') {
+        room.results.auction_format = 'IPL_2027_MINI';
+        room.results.mini_evaluation = computeMiniAuctionEvaluation({
+          roomCode: room.room_code,
+          roomName: room.name,
+          status: room.status || 'evaluation',
+          participants: Array.from(room.participants.values()),
+          miniState: room.mini_auction_state,
+          settings: room.settings,
+          allCompletedBids: room.all_completed_bids,
+          unsoldPool: room.unsold_pool,
+          startedAt: room.auction_state.auction_started_at ?? null,
+          completedAt: room.results.completed_at,
+        });
+      }
       this.addCommentary(room, `📋 LINEUP RANKINGS: Matchday lineup evaluation complete.`, 'stage');
     } else if (newStage === 'championship_recap') {
       this.completeAuction(room);
@@ -2084,6 +3157,9 @@ export class RoomManager {
     if (!room || room.host_session_id !== hostSessionId) return false;
     if (this.isRoomTerminated(room)) {
       this.emitTerminatedRejection(room, hostSessionId);
+      return false;
+    }
+    if (this.isMiniAuctionRoom(room)) {
       return false;
     }
     // Block Round 2 configuration while Round 1 pool is active or after Round 2 / Trading already completed
@@ -2138,6 +3214,9 @@ export class RoomManager {
     if (this.isRoomTerminated(room)) {
       return { success: false, error: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
     }
+    if (this.isMiniAuctionRoom(room)) {
+      return { success: false, error: 'Trade Window is disabled for IPL 2027 Mini Auction.' };
+    }
 
     if (
       room.stage !== 'trading_window' ||
@@ -2172,6 +3251,25 @@ export class RoomManager {
     }
     if (!requestedItem) {
       return { success: false, error: 'Target manager does not own the requested player' };
+    }
+
+    const isMiniAuction =
+      resolveRoomAuctionFormat({
+        settingsSportType: room.settings.sport_type,
+        settingsAuctionFormat: room.settings.auction_format,
+        roomCode: room.room_code,
+      }) === 'IPL_2027_MINI' && Boolean(room.mini_auction_state);
+    if (isMiniAuction && room.mini_auction_state) {
+      const miniCheck = validateMiniAuctionTradeSwap(
+        room.mini_auction_state,
+        sender,
+        target,
+        offeredItem.player,
+        requestedItem.player
+      );
+      if (!miniCheck.valid) {
+        return { success: false, error: miniCheck.reason || 'Trade violates Mini Auction squad rules' };
+      }
     }
 
     // Check if either player is already involved in a pending trade
@@ -2231,6 +3329,9 @@ export class RoomManager {
     if (this.isRoomTerminated(room)) {
       return { success: false, error: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
     }
+    if (this.isMiniAuctionRoom(room)) {
+      return { success: false, error: 'Trade Window is disabled for IPL 2027 Mini Auction.' };
+    }
 
     if (
       room.stage !== 'trading_window' ||
@@ -2278,7 +3379,9 @@ export class RoomManager {
       const counterPlayer =
         room.settings.sport_type === 'PKL'
           ? getPklPlayerById(counterPlayerId)
-          : getPlayerById(counterPlayerId);
+          : room.settings.auction_format === 'IPL_2027_MINI'
+            ? getMini2027PlayerById(counterPlayerId)
+            : getPlayerById(counterPlayerId);
       if (!counterPlayer) return { success: false, error: 'Invalid counter player' };
       trade.status = 'countered';
       trade.counter_player = counterPlayer;
@@ -2302,23 +3405,42 @@ export class RoomManager {
         return { success: false, error: 'Player ownership changed; trade invalidated.' };
       }
 
-      // Execute atomic swap
-      const [swappedFromSender] = sender.squad.splice(senderItemIdx, 1);
-      const [swappedFromTarget] = target.squad.splice(targetItemIdx, 1);
+      const isMiniAuction =
+        resolveRoomAuctionFormat({
+          settingsSportType: room.settings.sport_type,
+          settingsAuctionFormat: room.settings.auction_format,
+          roomCode: room.room_code,
+        }) === 'IPL_2027_MINI' && Boolean(room.mini_auction_state);
+      if (isMiniAuction && room.mini_auction_state) {
+        const execResult = executeMiniAuctionTradeSwap(
+          room.mini_auction_state,
+          sender,
+          target,
+          sender.squad[senderItemIdx].player,
+          target.squad[targetItemIdx].player
+        );
+        if (!execResult.success) {
+          return { success: false, error: execResult.reason || 'Trade violates Mini Auction squad rules' };
+        }
+      } else {
+        // Execute atomic swap
+        const [swappedFromSender] = sender.squad.splice(senderItemIdx, 1);
+        const [swappedFromTarget] = target.squad.splice(targetItemIdx, 1);
 
-      sender.squad.push({
-        player_id: swappedFromTarget.player_id,
-        player: swappedFromTarget.player,
-        bought_for: swappedFromSender.bought_for,
-        timestamp: Date.now(),
-      });
+        sender.squad.push({
+          player_id: swappedFromTarget.player_id,
+          player: swappedFromTarget.player,
+          bought_for: swappedFromSender.bought_for,
+          timestamp: Date.now(),
+        });
 
-      target.squad.push({
-        player_id: swappedFromSender.player_id,
-        player: swappedFromSender.player,
-        bought_for: swappedFromTarget.bought_for,
-        timestamp: Date.now(),
-      });
+        target.squad.push({
+          player_id: swappedFromSender.player_id,
+          player: swappedFromSender.player,
+          bought_for: swappedFromTarget.bought_for,
+          timestamp: Date.now(),
+        });
+      }
 
       trade.status = 'accepted';
 
@@ -2364,6 +3486,7 @@ export class RoomManager {
       });
 
       this.broadcastState(room);
+      this.saveRoomSnapshot(room.room_code, 'trade_executed').catch(() => { });
       return { success: true };
     }
 
@@ -2375,6 +3498,9 @@ export class RoomManager {
     if (!room) return false;
     if (this.isRoomTerminated(room)) {
       this.emitTerminatedRejection(room, senderId);
+      return false;
+    }
+    if (this.isMiniAuctionRoom(room)) {
       return false;
     }
 
@@ -2529,6 +3655,24 @@ export class RoomManager {
       room.completed_trades,
       Array.from(room.playing_xi_submissions.values())
     );
+    if (room.settings.auction_format === 'IPL_2027_MINI') {
+      results.auction_format = 'IPL_2027_MINI';
+      const miniEvaluation = computeMiniAuctionEvaluation({
+        roomCode: room.room_code,
+        roomName: room.name,
+        status: 'completed',
+        participants: participantsList,
+        miniState: room.mini_auction_state,
+        settings: room.settings,
+        allCompletedBids: room.all_completed_bids,
+        unsoldPool: room.unsold_pool,
+        startedAt: room.auction_state.auction_started_at ?? null,
+        completedAt: results.completed_at,
+      });
+      results.mini_evaluation = miniEvaluation;
+      results.total_players_auctioned = miniEvaluation.totalPlayersSold;
+      results.total_money_spent = miniEvaluation.totalAuctionExpenditureInr;
+    }
 
     room.results = results;
     // Persist results and completed room status immediately, then write the final snapshot
@@ -2568,6 +3712,7 @@ export class RoomManager {
       this.io.to(target.socket_id).emit('kicked', 'Removed from room by host');
     }
 
+    this.refreshParticipantMetrics(room);
     this.broadcastState(room);
     this.saveRoomSnapshot(room.room_code, 'stage_transition').catch(() => { });
     return true;
@@ -2617,7 +3762,7 @@ export class RoomManager {
     this.io.to(roomCode).emit('new_reaction', reaction);
   }
 
-  public getPublicState(room: RoomRecord): AuctionState {
+  public getPublicState(room: RoomRecord, viewerParticipantId?: string | null): AuctionState {
     const eligibleCount = this.getEligibleBidders(room).length;
     const currentCategory = room.auction_state.current_player
       ? getPlayerCategory(room.auction_state.current_player)
@@ -2631,6 +3776,14 @@ export class RoomManager {
       total_eligible_passers: room.auction_state.total_eligible_passers ?? eligibleCount,
       passed_participant_ids: room.auction_state.passed_participant_ids ?? Array.from(room.current_player_passes || []),
       stage: room.stage,
+      round2_selection_completed: Boolean(room.auction_state.round2_selection_completed),
+      round2_selection:
+        room.stage === 'round2_selection' || room.auction_state.phase === 'round2_selection'
+          ? this.buildRound2SelectionSummary(room)
+          : null,
+      elite_challenge: room.elite_challenge
+        ? sanitizeEliteChallengeForViewer(room.elite_challenge, viewerParticipantId)
+        : null,
       status: room.status || room.auction_state.status,
       termination_reason: room.termination_reason ?? room.auction_state.termination_reason ?? null,
       terminated_at: room.terminated_at ?? room.auction_state.terminated_at ?? null,
@@ -2639,20 +3792,652 @@ export class RoomManager {
     };
   }
 
-  public broadcastState(room: RoomRecord) {
-    const payload = {
+  public getStateSyncPayload(room: RoomRecord, viewerParticipantId?: string | null) {
+    return {
       room_code: room.room_code,
+      room_name: room.name,
       settings: room.settings,
       participants: Array.from(room.participants.values()),
-      auction_state: this.getPublicState(room),
+      auction_state: this.getPublicState(room, viewerParticipantId),
       pool: room.pool,
       results: room.results,
       trades: room.completed_trades,
       pending_trade_offers: Array.from(room.pending_trades.values()),
       playing_xi_submissions: Array.from(room.playing_xi_submissions.values()),
       commentary: room.commentary_events,
+      ...(room.mini_auction_state ? { mini_auction_state: room.mini_auction_state } : {}),
+      ...(room.settings.auction_format === 'IPL_2027_MINI'
+        ? { mini_lobby_capacity: getMiniAuctionLobbyCapacity(room.participants.values()) }
+        : {}),
     };
-    this.io.to(room.room_code).emit('state_sync', payload);
+  }
+
+  public broadcastState(room: RoomRecord) {
+    // When a sealed Elite Bid Challenge is active, emit strictly per-participant sanitized payloads
+    // so NO client can ever inspect another franchise's sealed bid amount or choice.
+    if (
+      room.elite_challenge &&
+      (room.elite_challenge.status === 'OPEN' || room.elite_challenge.status === 'TIE_BREAKER')
+    ) {
+      for (const participant of room.participants.values()) {
+        if (participant.socket_id) {
+          this.io.to(participant.socket_id).emit(
+            'state_sync',
+            this.getStateSyncPayload(room, participant.id)
+          );
+        }
+      }
+      return;
+    }
+    this.io.to(room.room_code).emit('state_sync', this.getStateSyncPayload(room, null));
+  }
+
+  // =========================================================================
+  // ELITE BID CHALLENGE (IPL MEGA AUCTION ONLY — SEALED FINAL-OFFER ROUND)
+  // =========================================================================
+
+  private emitEliteChallengeToAll(
+    room: RoomRecord,
+    eventName: 'elite_challenge_opened' | 'elite_challenge_state_sync' | 'elite_challenge_tie_breaker' | 'elite_challenge_results'
+  ): void {
+    const ch = room.elite_challenge;
+    if (!ch) return;
+    const now = Date.now();
+    for (const participant of room.participants.values()) {
+      if (participant.socket_id) {
+        this.io.to(participant.socket_id).emit(
+          eventName,
+          sanitizeEliteChallengeForViewer(ch, participant.id, now)
+        );
+      }
+    }
+  }
+
+  public sendEliteChallengeSyncToParticipant(roomCode: string, sessionId: string): EliteBidChallengePublicState | null {
+    const room = this.getRoom(roomCode);
+    if (!room) return null;
+    const participant = room.participants.get(sessionId);
+    const payload = room.elite_challenge
+      ? sanitizeEliteChallengeForViewer(room.elite_challenge, sessionId, Date.now())
+      : null;
+    if (participant?.socket_id) {
+      this.io.to(participant.socket_id).emit('elite_challenge_state_sync', payload);
+    }
+    return payload;
+  }
+
+  private persistEliteChallengeRow(challenge: EliteBidChallengeServerState): void {
+    const client = db as any;
+    if (!client?.eliteBidChallenge?.upsert) return;
+    client.eliteBidChallenge
+      .upsert({
+        where: { challenge_id: challenge.challenge_id },
+        create: {
+          challenge_id: challenge.challenge_id,
+          room_code: challenge.room_code,
+          player_id: challenge.player_id,
+          status: challenge.status,
+          trigger_live_bid: BigInt(challenge.trigger_live_bid),
+          original_bidder_id: challenge.original_bidder_id,
+          floor_bid: BigInt(challenge.floor_bid),
+          tie_breaker_round: challenge.tie_breaker_round,
+          started_at: new Date(challenge.started_at),
+          deadline_at: new Date(challenge.deadline_at),
+          winner_participant_id: challenge.winner_participant_id,
+          winner_franchise_code: challenge.winner_franchise_code,
+          winning_amount: challenge.winning_amount !== null ? BigInt(challenge.winning_amount) : null,
+          resolved_at: challenge.resolved_at ? new Date(challenge.resolved_at) : null,
+        },
+        update: {
+          status: challenge.status,
+          floor_bid: BigInt(challenge.floor_bid),
+          tie_breaker_round: challenge.tie_breaker_round,
+          deadline_at: new Date(challenge.deadline_at),
+          winner_participant_id: challenge.winner_participant_id,
+          winner_franchise_code: challenge.winner_franchise_code,
+          winning_amount: challenge.winning_amount !== null ? BigInt(challenge.winning_amount) : null,
+          resolved_at: challenge.resolved_at ? new Date(challenge.resolved_at) : null,
+        },
+      })
+      .catch(() => { });
+  }
+
+  private persistEliteSubmissionRow(
+    challenge: EliteBidChallengeServerState,
+    sub: EliteBidSubmissionRecord
+  ): void {
+    const client = db as any;
+    if (!client?.eliteBidSubmission?.upsert) return;
+    client.eliteBidSubmission
+      .upsert({
+        where: {
+          challenge_id_participant_id_round_number: {
+            challenge_id: challenge.challenge_id,
+            participant_id: sub.participant_id,
+            round_number: sub.round_number,
+          },
+        },
+        create: {
+          challenge_id: challenge.challenge_id,
+          room_code: challenge.room_code,
+          player_id: challenge.player_id,
+          participant_id: sub.participant_id,
+          franchise_id: sub.franchise_id,
+          franchise_name: sub.franchise_name,
+          franchise_code: sub.franchise_code,
+          round_number: sub.round_number,
+          submission_type: sub.submission_type,
+          amount: sub.amount !== null ? BigInt(sub.amount) : null,
+          is_valid: sub.is_valid,
+          submitted_at: new Date(sub.submitted_at),
+        },
+        update: {
+          submission_type: sub.submission_type,
+          amount: sub.amount !== null ? BigInt(sub.amount) : null,
+          is_valid: sub.is_valid,
+          submitted_at: new Date(sub.submitted_at),
+        },
+      })
+      .catch(() => { });
+  }
+
+  private startEliteChallengeTimerLoop(room: RoomRecord): void {
+    if (room.elite_challenge_timer_handle) {
+      clearInterval(room.elite_challenge_timer_handle);
+      room.elite_challenge_timer_handle = null;
+    }
+
+    room.elite_challenge_timer_handle = setInterval(() => {
+      const ch = room.elite_challenge;
+      if (!ch || (ch.status !== 'OPEN' && ch.status !== 'TIE_BREAKER')) {
+        if (room.elite_challenge_timer_handle) {
+          clearInterval(room.elite_challenge_timer_handle);
+          room.elite_challenge_timer_handle = null;
+        }
+        return;
+      }
+
+      const now = Date.now();
+      const remainingMs = Math.max(0, ch.deadline_at - now);
+      const remainingSec = Math.ceil(remainingMs / 1000);
+
+      this.io.to(room.room_code).emit('elite_challenge_tick', {
+        challenge_id: ch.challenge_id,
+        remaining_ms: remainingMs,
+        remaining_seconds: remainingSec,
+        server_time: now,
+      });
+
+      if (remainingMs <= 0) {
+        if (room.elite_challenge_timer_handle) {
+          clearInterval(room.elite_challenge_timer_handle);
+          room.elite_challenge_timer_handle = null;
+        }
+        this.settleEliteChallenge(room.room_code);
+      }
+    }, 250);
+  }
+
+  public openEliteBidChallenge(
+    room: RoomRecord,
+    player: Player,
+    triggerLiveBid: number,
+    originalBidderId: string | null,
+    durationMs: number = ELITE_CHALLENGE_DEFAULT_DURATION_MS
+  ): boolean {
+    if (!isEliteBidChallengeEligible(room.settings)) return false;
+    if (room.elite_challenge_triggered_ids.has(player.id)) return false;
+    if (
+      room.elite_challenge &&
+      (room.elite_challenge.status === 'OPEN' || room.elite_challenge.status === 'TIE_BREAKER')
+    ) {
+      return false;
+    }
+
+    // Pause normal bidding immediately
+    if (room.timer_handle) {
+      clearInterval(room.timer_handle);
+      room.timer_handle = null;
+    }
+
+    const now = Date.now();
+    const eligibleIds = this.getEligibleBidders(room).map(p => p.id);
+    const challenge: EliteBidChallengeServerState = {
+      challenge_id: `elite-${room.room_code}-${player.id}-${now}`,
+      room_code: room.room_code,
+      player_id: player.id,
+      player,
+      status: 'OPEN',
+      trigger_live_bid: triggerLiveBid,
+      original_bidder_id: originalBidderId,
+      floor_bid: triggerLiveBid,
+      tie_breaker_round: 0,
+      started_at: now,
+      deadline_at: now + durationMs,
+      duration_ms: durationMs,
+      eligible_participant_ids: eligibleIds,
+      submissions: {},
+      round_history: [],
+      winner_participant_id: null,
+      winner_franchise_name: null,
+      winner_franchise_code: null,
+      winner_franchise_color: null,
+      winning_amount: null,
+      resolution_reason: null,
+      tied_franchise_codes: [],
+    };
+
+    room.elite_challenge_triggered_ids.add(player.id);
+    room.elite_challenge = challenge;
+    room.auction_state.phase = 'elite_challenge';
+    room.auction_state.timer_ends_at = challenge.deadline_at;
+    room.closing_warning_bid_key = null;
+
+    this.addCommentary(
+      room,
+      `⚡ ELITE BID CHALLENGE! ${player.name} crossed ₹18 Cr (${formatCurrency(triggerLiveBid)}). Sealed final-offer round is open for ${Math.round(durationMs / 1000)}s!`,
+      'bidding_war'
+    );
+
+    this.persistEliteChallengeRow(challenge);
+    this.emitEliteChallengeToAll(room, 'elite_challenge_opened');
+    this.broadcastState(room);
+    this.saveRoomSnapshot(room.room_code, 'elite_challenge_opened').catch(() => { });
+    this.startEliteChallengeTimerLoop(room);
+    return true;
+  }
+
+  public submitEliteOffer(
+    roomCode: string,
+    sessionId: string,
+    rawAmount: number
+  ): { success: boolean; reason?: string; submission?: EliteBidSubmissionRecord } {
+    const room = this.getRoom(roomCode);
+    if (!room) return { success: false, reason: 'Room not found.' };
+    if (this.isRoomTerminated(room)) {
+      return { success: false, reason: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
+    }
+    if (!isEliteBidChallengeEligible(room.settings)) {
+      return { success: false, reason: 'Elite Bid Challenge is only available in IPL Mega Auction.' };
+    }
+    const ch = room.elite_challenge;
+    if (!ch) return { success: false, reason: 'No active Elite Bid Challenge.' };
+
+    const participant = room.participants.get(sessionId);
+    if (!participant) return { success: false, reason: 'Participant not found.' };
+
+    const now = Date.now();
+    const validation = validateEliteOfferSubmission({
+      challenge: ch,
+      participant,
+      settings: room.settings,
+      rawAmount,
+      now,
+      allowEdit: true,
+    });
+
+    if (!validation.valid || !validation.normalizedAmount) {
+      if (participant.socket_id) {
+        this.io.to(participant.socket_id).emit('error_message', {
+          message: validation.reason || 'Invalid Elite Bid offer.',
+          code: 'ELITE_OFFER_REJECTED',
+        });
+      }
+      return { success: false, reason: validation.reason };
+    }
+
+    const teamName = participant.team_name || participant.franchise?.name || participant.display_name;
+    const teamCode = participant.team_short_code || participant.franchise?.short_code || deriveTeamShortCode(teamName);
+    const teamColor = participant.team_color || participant.franchise?.color || '#D6B65D';
+
+    const sub: EliteBidSubmissionRecord = {
+      participant_id: participant.id,
+      franchise_id: participant.franchise?.id || null,
+      franchise_name: teamName,
+      franchise_code: teamCode,
+      franchise_color: teamColor,
+      round_number: ch.tie_breaker_round,
+      submission_type: 'FINAL_OFFER',
+      amount: validation.normalizedAmount,
+      is_valid: true,
+      submitted_at: now,
+    };
+
+    ch.submissions[participant.id] = sub;
+    this.persistEliteSubmissionRow(ch, sub);
+
+    const sanitizedForSubmitter = sanitizeEliteChallengeForViewer(ch, participant.id, now);
+    if (participant.socket_id) {
+      this.io.to(participant.socket_id).emit('elite_challenge_submission_ack', {
+        challenge_id: ch.challenge_id,
+        submission_type: 'FINAL_OFFER',
+        amount: sub.amount,
+        submitted_at: now,
+        state: sanitizedForSubmitter,
+      });
+    }
+
+    // Broadcast ONLY non-sensitive progress counts to room (zero amounts/choices leaked!)
+    this.io.to(room.room_code).emit('elite_challenge_status_updated', {
+      challenge_id: ch.challenge_id,
+      responded_count: sanitizedForSubmitter.responded_count,
+      total_eligible_count: sanitizedForSubmitter.total_eligible_count,
+      server_time: now,
+    });
+
+    this.saveRoomSnapshot(room.room_code, 'elite_offer_submitted').catch(() => { });
+    return { success: true, submission: sub };
+  }
+
+  public submitElitePass(
+    roomCode: string,
+    sessionId: string
+  ): { success: boolean; reason?: string; submission?: EliteBidSubmissionRecord } {
+    const room = this.getRoom(roomCode);
+    if (!room) return { success: false, reason: 'Room not found.' };
+    if (this.isRoomTerminated(room)) {
+      return { success: false, reason: `${AUCTION_TERMINATED_ERROR}: This auction has been terminated.` };
+    }
+    if (!isEliteBidChallengeEligible(room.settings)) {
+      return { success: false, reason: 'Elite Bid Challenge is only available in IPL Mega Auction.' };
+    }
+    const ch = room.elite_challenge;
+    if (!ch || (ch.status !== 'OPEN' && ch.status !== 'TIE_BREAKER')) {
+      return { success: false, reason: 'No active Elite Bid Challenge accepting submissions.' };
+    }
+
+    const now = Date.now();
+    if (now > ch.deadline_at) {
+      return { success: false, reason: 'Submission deadline has expired.' };
+    }
+
+    const participant = room.participants.get(sessionId);
+    if (!participant || participant.is_spectator || participant.role === 'spectator') {
+      return { success: false, reason: 'Spectators cannot pass in Elite Bid Challenge.' };
+    }
+    if (!ch.eligible_participant_ids.includes(participant.id)) {
+      return { success: false, reason: 'Your franchise is not eligible for this challenge round.' };
+    }
+    if (ch.submissions[participant.id]?.submission_type === 'PASS') {
+      return { success: false, reason: 'You have already passed this challenge.' };
+    }
+
+    const teamName = participant.team_name || participant.franchise?.name || participant.display_name;
+    const teamCode = participant.team_short_code || participant.franchise?.short_code || deriveTeamShortCode(teamName);
+    const teamColor = participant.team_color || participant.franchise?.color || '#D6B65D';
+
+    const sub: EliteBidSubmissionRecord = {
+      participant_id: participant.id,
+      franchise_id: participant.franchise?.id || null,
+      franchise_name: teamName,
+      franchise_code: teamCode,
+      franchise_color: teamColor,
+      round_number: ch.tie_breaker_round,
+      submission_type: 'PASS',
+      amount: null,
+      is_valid: true,
+      submitted_at: now,
+    };
+
+    ch.submissions[participant.id] = sub;
+    this.persistEliteSubmissionRow(ch, sub);
+
+    const sanitizedForSubmitter = sanitizeEliteChallengeForViewer(ch, participant.id, now);
+    if (participant.socket_id) {
+      this.io.to(participant.socket_id).emit('elite_challenge_submission_ack', {
+        challenge_id: ch.challenge_id,
+        submission_type: 'PASS',
+        amount: null,
+        submitted_at: now,
+        state: sanitizedForSubmitter,
+      });
+    }
+
+    this.io.to(room.room_code).emit('elite_challenge_status_updated', {
+      challenge_id: ch.challenge_id,
+      responded_count: sanitizedForSubmitter.responded_count,
+      total_eligible_count: sanitizedForSubmitter.total_eligible_count,
+      server_time: now,
+    });
+
+    this.saveRoomSnapshot(room.room_code, 'elite_pass_submitted').catch(() => { });
+    return { success: true, submission: sub };
+  }
+
+  public settleEliteChallenge(
+    roomCode: string,
+    options: { tieBreakerDurationMs?: number; revealDelayMs?: number } = {}
+  ): 'winner' | 'tie_breaker' | 'resumed' | 'noop' {
+    const room = this.getRoom(roomCode);
+    if (!room) return 'noop';
+    const ch = room.elite_challenge;
+    if (!ch || room.is_settling_elite_challenge) return 'noop';
+    if (ch.status !== 'OPEN' && ch.status !== 'TIE_BREAKER') return 'noop';
+
+    room.is_settling_elite_challenge = true;
+    try {
+      if (room.elite_challenge_timer_handle) {
+        clearInterval(room.elite_challenge_timer_handle);
+        room.elite_challenge_timer_handle = null;
+      }
+
+      const now = Date.now();
+      this.io.to(room.room_code).emit('elite_challenge_closed', {
+        challenge_id: ch.challenge_id,
+        player_id: ch.player_id,
+        closed_at: now,
+      });
+
+      const evaluation = evaluateEliteChallengeRound(ch, room.participants, room.settings);
+      ch.round_history.push({
+        round_number: ch.tie_breaker_round,
+        floor_bid: ch.floor_bid,
+        results: evaluation.results,
+        closed_at: now,
+      });
+      ch.results = evaluation.results;
+
+      // CASE 1: TIE — Launch Sudden-Death Tie-Breaker (up to max round cap!)
+      if (evaluation.outcome === 'TIE') {
+        if (ch.tie_breaker_round < ELITE_CHALLENGE_MAX_TIE_BREAKER_ROUNDS) {
+          const tbDuration = options.tieBreakerDurationMs ?? ELITE_CHALLENGE_TIE_BREAKER_DURATION_MS;
+          const tiedCodes = evaluation.tiedParticipantIds.map(id => {
+            const p = room.participants.get(id);
+            return p?.team_short_code || p?.franchise?.short_code || p?.display_name || id;
+          });
+
+          ch.tie_breaker_round += 1;
+          ch.status = 'TIE_BREAKER';
+          ch.floor_bid = evaluation.tiedAmount;
+          ch.eligible_participant_ids = [...evaluation.tiedParticipantIds];
+          ch.submissions = {};
+          ch.started_at = now;
+          ch.deadline_at = now + tbDuration;
+          ch.duration_ms = tbDuration;
+          ch.tied_franchise_codes = tiedCodes;
+
+          this.addCommentary(
+            room,
+            `⚔️ TIE-BREAKER ROUND ${ch.tie_breaker_round}! ${tiedCodes.join(' vs ')} tied at ${formatCurrency(evaluation.tiedAmount)}. New sealed offers open for ${Math.round(tbDuration / 1000)}s!`,
+            'bidding_war'
+          );
+
+          this.persistEliteChallengeRow(ch);
+          this.emitEliteChallengeToAll(room, 'elite_challenge_tie_breaker');
+          this.broadcastState(room);
+          this.saveRoomSnapshot(room.room_code, 'elite_tie_breaker').catch(() => { });
+          this.startEliteChallengeTimerLoop(room);
+          return 'tie_breaker';
+        }
+
+        // Loop breaker reached — safely resume normal bidding from original live state!
+        return this.resumeFromEliteChallenge(
+          room,
+          ch,
+          `Tie-breaker reached maximum ${ELITE_CHALLENGE_MAX_TIE_BREAKER_ROUNDS} rounds without a single winner. Resuming normal live bidding at ${formatCurrency(ch.trigger_live_bid)}.`,
+          now,
+          options.revealDelayMs ?? 3500
+        );
+      }
+
+      // CASE 2: ALL PASS / NO VALID OFFERS — Resume normal bidding without UNSOLD or deduction
+      if (evaluation.outcome === 'ALL_PASS') {
+        const msg =
+          ch.tie_breaker_round > 0
+            ? `All tied franchises passed in tie-breaker round ${ch.tie_breaker_round}. Resuming normal bidding at ${formatCurrency(ch.trigger_live_bid)}.`
+            : `All franchises passed Elite Bid Challenge. Resuming normal bidding at ${formatCurrency(ch.trigger_live_bid)}.`;
+        return this.resumeFromEliteChallenge(room, ch, msg, now, options.revealDelayMs ?? 3500);
+      }
+
+      // CASE 3: SINGLE HIGHEST VALID OFFER — Atomic award & single deduction!
+      const winner = room.participants.get(evaluation.winnerId);
+      const player = ch.player;
+      if (!winner || !player) {
+        return this.resumeFromEliteChallenge(
+          room,
+          ch,
+          `Winning franchise unavailable. Resuming normal live bidding at ${formatCurrency(ch.trigger_live_bid)}.`,
+          now,
+          options.revealDelayMs ?? 3500
+        );
+      }
+
+      // Double-check player not already sold
+      const alreadySold =
+        room.all_completed_bids.some(b => b.player_id === player.id) ||
+        Array.from(room.participants.values()).some(p => p.squad.some(s => s.player_id === player.id));
+      if (alreadySold) {
+        return 'noop';
+      }
+
+      const finalPrice = evaluation.amount;
+      winner.purse_remaining -= finalPrice;
+      winner.squad.push({
+        player_id: player.id,
+        player,
+        bought_for: finalPrice,
+        purchase_price: finalPrice,
+        timestamp: now,
+      });
+
+      const winName = winner.team_name || winner.franchise?.name || winner.display_name;
+      const winCode = winner.team_short_code || winner.franchise?.short_code || deriveTeamShortCode(winName);
+      const winColor = winner.team_color || winner.franchise?.color || '#D6B65D';
+
+      ch.status = 'SETTLED';
+      ch.winner_participant_id = winner.id;
+      ch.winner_franchise_name = winName;
+      ch.winner_franchise_code = winCode;
+      ch.winner_franchise_color = winColor;
+      ch.winning_amount = finalPrice;
+      ch.resolution_reason = `Highest sealed offer wins (${formatCurrency(finalPrice)}).`;
+      ch.resolved_at = now;
+
+      room.auction_state.current_bid = finalPrice;
+      room.auction_state.current_bidder_id = winner.id;
+      room.auction_state.phase = 'sold';
+      room.auction_state.sold_count++;
+      room.all_completed_bids.push({
+        player_id: player.id,
+        player,
+        bids_count: (room.current_player_bid_count || room.auction_state.bids.length) + 1,
+        final_price: finalPrice,
+        winner_id: winner.id,
+        round_number: room.auction_state.round_number || 1,
+        sequence_number: room.all_completed_bids.length + 1,
+        timestamp: now,
+      });
+
+      this.refreshParticipantMetrics(room);
+      this.addCommentary(
+        room,
+        `🏆 ELITE BID CHALLENGE WINNER! ${winName} (${winCode}) wins ${player.name} with sealed offer ${formatCurrency(finalPrice)}!`,
+        'record'
+      );
+
+      this.persistEliteChallengeRow(ch);
+      this.emitEliteChallengeToAll(room, 'elite_challenge_results');
+      this.io.to(room.room_code).emit('elite_challenge_winner', {
+        challenge_id: ch.challenge_id,
+        player,
+        winner,
+        amount: finalPrice,
+        results: evaluation.results,
+      });
+      this.io.to(room.room_code).emit('player_sold', {
+        player,
+        winner,
+        price: finalPrice,
+        auction_state: this.getPublicState(room),
+      });
+      this.broadcastState(room);
+      this.saveRoomSnapshot(room.room_code, 'elite_challenge_settled').catch(() => { });
+
+      const delay = options.revealDelayMs ?? 6000;
+      if (room.elite_challenge_reveal_handle) {
+        clearTimeout(room.elite_challenge_reveal_handle);
+      }
+      room.elite_challenge_reveal_handle = setTimeout(() => {
+        room.elite_challenge_reveal_handle = null;
+        if (room.auction_state.phase === 'sold' && room.elite_challenge?.challenge_id === ch.challenge_id) {
+          room.elite_challenge = null;
+          this.nextPlayer(room);
+        }
+      }, delay);
+
+      return 'winner';
+    } finally {
+      room.is_settling_elite_challenge = false;
+    }
+  }
+
+  private resumeFromEliteChallenge(
+    room: RoomRecord,
+    ch: EliteBidChallengeServerState,
+    reason: string,
+    now: number,
+    revealDelayMs: number
+  ): 'resumed' {
+    ch.status = 'RESUMED';
+    ch.resolution_reason = reason;
+    ch.resolved_at = now;
+
+    this.addCommentary(room, `↩️ ${reason}`, 'stage');
+    this.persistEliteChallengeRow(ch);
+    this.emitEliteChallengeToAll(room, 'elite_challenge_results');
+
+    // Restore original live auction state without UNSOLD or purse deduction
+    room.auction_state.current_bid = ch.trigger_live_bid;
+    room.auction_state.current_bidder_id = ch.original_bidder_id;
+    room.auction_state.phase = 'bidding';
+    const durationMs = room.settings.timer_seconds * 1000;
+    room.auction_state.timer_ends_at = now + durationMs;
+    room.auction_state.is_paused = false;
+
+    this.io.to(room.room_code).emit('elite_challenge_resumed', {
+      challenge_id: ch.challenge_id,
+      player_id: ch.player_id,
+      original_bid: ch.trigger_live_bid,
+      original_bidder_id: ch.original_bidder_id,
+      reason,
+      auction_state: this.getPublicState(room),
+    });
+    this.broadcastState(room);
+    this.saveRoomSnapshot(room.room_code, 'elite_challenge_resumed').catch(() => { });
+    this.startTimerLoop(room);
+
+    if (room.elite_challenge_reveal_handle) {
+      clearTimeout(room.elite_challenge_reveal_handle);
+    }
+    room.elite_challenge_reveal_handle = setTimeout(() => {
+      room.elite_challenge_reveal_handle = null;
+      if (room.elite_challenge?.challenge_id === ch.challenge_id && room.elite_challenge.status === 'RESUMED') {
+        room.elite_challenge = null;
+        this.broadcastState(room);
+      }
+    }, Math.max(0, revealDelayMs));
+
+    return 'resumed';
   }
 
   // =========================================================================
@@ -2700,6 +4485,11 @@ export class RoomManager {
         completed_trades: currentRoom.completed_trades,
         playing_xi_submissions: Array.from(currentRoom.playing_xi_submissions.values()),
         commentary_events: currentRoom.commentary_events.slice(-50),
+        mini_auction_state: currentRoom.mini_auction_state ?? null,
+        round2_selections: Array.from(currentRoom.round2_selections.values()),
+        round2_selection_completed: Boolean(currentRoom.auction_state.round2_selection_completed),
+        elite_challenge: currentRoom.elite_challenge ?? null,
+        elite_challenge_triggered_ids: Array.from(currentRoom.elite_challenge_triggered_ids || []),
         schema_version: 1,
         saved_at: Date.now(),
       };
@@ -2731,18 +4521,32 @@ export class RoomManager {
     const code = snapshot.room_code.toUpperCase();
 
     const rawSettings = (snapshot.settings || (snapshot as any).config || {}) as any;
-    const isPkl =
-      rawSettings.sport_type === 'PKL' ||
-      (snapshot as any).sport === 'pkl' ||
-      (snapshot as any).config?.season?.includes('Season') ||
-      code.startsWith('K');
+    const resolvedFormat = resolveRoomAuctionFormat({
+      settingsSportType: rawSettings.sport_type,
+      settingsAuctionFormat: rawSettings.auction_format,
+      roomCode: code,
+      legacySport: (snapshot as any).sport,
+      legacySeason: (snapshot as any).config?.season,
+    });
+    const isPkl = resolvedFormat === 'PKL';
+    const isMini = resolvedFormat === 'IPL_2027_MINI';
+    const restoredMiniState = isMini
+      ? restoreMiniAuctionState((snapshot as any).mini_auction_state)
+      : null;
     const defaultSettings = isPkl ? DEFAULT_PKL_ROOM_SETTINGS : DEFAULT_ROOM_SETTINGS;
-    const defaultPoolIds = (isPkl ? ALL_PKL_PLAYERS : ALL_PLAYERS).map(p => p.id);
+    const defaultPoolIds = (
+      isPkl
+        ? ALL_PKL_PLAYERS
+        : isMini
+          ? buildMiniAuctionPool(restoredMiniState)
+          : ALL_PLAYERS
+    ).map(p => p.id);
 
     const sanitizedSettings: RoomSettings = {
       ...defaultSettings,
       ...rawSettings,
       sport_type: rawSettings.sport_type || (isPkl ? 'PKL' : 'IPL'),
+      auction_format: resolvedFormat,
       squad_size: Number(rawSettings.squad_size ?? rawSettings.min_squad_size ?? rawSettings.max_squad_size ?? defaultSettings.squad_size),
       purse: Number(rawSettings.purse ?? rawSettings.total_purse ?? defaultSettings.purse),
       timer_seconds: Number(rawSettings.timer_seconds ?? defaultSettings.timer_seconds),
@@ -2754,32 +4558,73 @@ export class RoomManager {
           : defaultPoolIds,
     };
 
-    // Rebuild participants Map
+    // Rebuild participants Map (enforcing Mini Auction 10-manager & unique-franchise invariants)
     const participants = new Map<string, Participant>();
+    const claimedMiniFranchises = new Set<string>();
+    let restoredMiniManagerCount = 0;
     if (Array.isArray(snapshot.participants)) {
       for (const p of snapshot.participants) {
         const id = p.id || (p as any).session_id || (p as any).user_id || '';
         if (!id) continue;
+        let isSpectator = Boolean(p.is_spectator || (p as any).role === 'spectator');
+        let franchise = p.franchise ?? null;
+        let teamName = p.team_name || (p as any).team_name || '';
+        let teamNameNormalized = p.team_name_normalized || (p as any).team_name_normalized || '';
+        let teamShortCode = p.team_short_code || (p as any).team_short_code || (p as any).short_code || '';
+        const hasExited = Boolean(p.has_exited);
+        const partStatus = p.participation_status || 'ACTIVE';
+
+        if (isMini && !isSpectator && !hasExited && partStatus !== 'EXITED' && partStatus !== 'DISQUALIFIED') {
+          if (restoredMiniManagerCount >= MAX_MINI_AUCTION_MANAGERS) {
+            isSpectator = true;
+            franchise = null;
+            teamName = '';
+            teamNameNormalized = '';
+            teamShortCode = '';
+          } else {
+            restoredMiniManagerCount += 1;
+            if (franchise) {
+              const official = getOfficialMiniFranchise(franchise.id || franchise.short_code);
+              if (!official || claimedMiniFranchises.has(official.franchiseId)) {
+                franchise = null;
+                teamName = '';
+                teamNameNormalized = '';
+                teamShortCode = '';
+              } else {
+                claimedMiniFranchises.add(official.franchiseId);
+                franchise = {
+                  id: official.franchiseId,
+                  name: official.name,
+                  short_code: official.shortCode,
+                  color: official.color,
+                };
+                teamName = official.name;
+                teamShortCode = official.shortCode;
+              }
+            }
+          }
+        }
+
         participants.set(id, {
           ...p,
           id,
           room_code: code,
           display_name: (p as any).display_name || (p as any).name || 'Manager',
-          team_name: p.team_name || (p as any).team_name || '',
-          team_name_normalized: p.team_name_normalized || (p as any).team_name_normalized || '',
-          team_short_code: p.team_short_code || (p as any).team_short_code || (p as any).short_code || '',
+          team_name: teamName,
+          team_name_normalized: teamNameNormalized,
+          team_short_code: teamShortCode,
           team_color: p.team_color || (p as any).team_color || '#F7A721',
-          franchise: p.franchise ?? null,
+          franchise,
           purse_remaining: p.purse_remaining ?? (p as any).purse ?? sanitizedSettings.purse,
           squad: Array.isArray(p.squad) ? p.squad : [],
           has_withdrawn_current: Boolean(p.has_withdrawn_current),
           last_active: p.last_active || Date.now(),
           is_host: Boolean(p.is_host),
-          is_spectator: Boolean(p.is_spectator || (p as any).role === 'spectator'),
-          role: p.role || (p.is_spectator ? 'spectator' : (p.is_host ? 'host' : 'manager')),
-          has_exited: Boolean(p.has_exited),
+          is_spectator: isSpectator,
+          role: isSpectator ? 'spectator' : (p.role || (p.is_host ? 'host' : 'manager')),
+          has_exited: hasExited,
           exited_at: p.exited_at ?? null,
-          participation_status: p.participation_status || 'ACTIVE',
+          participation_status: partStatus,
           disqualification_reason: p.disqualification_reason ?? null,
           disqualified_at: p.disqualified_at ?? null,
           is_connected: false,
@@ -2828,10 +4673,12 @@ export class RoomManager {
     const snapUnsold = snapshot.unsold_pool || [];
 
     const hasExplicitR1 = snapshot.auction_state?.round1_completed !== undefined;
+    const hasExplicitR2Selection = snapshot.auction_state?.round2_selection_completed !== undefined || (snapshot as any).round2_selection_completed !== undefined;
     const hasExplicitR2 = snapshot.auction_state?.round2_completed !== undefined;
     const inferredR1Done = hasExplicitR1
       ? Boolean(snapshot.auction_state?.round1_completed)
-      : rawStage === 'unsold_auction' ||
+      : rawStage === 'round2_selection' ||
+      rawStage === 'unsold_auction' ||
       rawStage === 'squad_evaluation' ||
       rawStage === 'playing_xi_selection' ||
       rawStage === 'playing_xi_evaluation' ||
@@ -2845,6 +4692,56 @@ export class RoomManager {
       rawStage === 'playing_xi_evaluation' ||
       rawStage === 'championship_recap' ||
       (rawStage === 'trading_window' && snapPool.length === 0 && snapUnsold.length === 0 && inferredR1Done);
+
+    const inferredR2SelectionDone = hasExplicitR2Selection
+      ? Boolean(snapshot.auction_state?.round2_selection_completed ?? (snapshot as any).round2_selection_completed)
+      : rawStage === 'unsold_auction' || inferredR2Done;
+
+    // Rebuild Round 2 franchise selections Map from snapshot + DB persistence
+    const round2_selections = new Map<string, Round2FranchiseSelectionEntry>();
+    if (Array.isArray(snapshot.round2_selections)) {
+      for (const sel of snapshot.round2_selections) {
+        if (sel?.franchise_id) {
+          round2_selections.set(sel.franchise_id.toLowerCase(), {
+            ...sel,
+            franchise_id: sel.franchise_id.toLowerCase(),
+            selected_player_ids: Array.isArray(sel.selected_player_ids) ? [...sel.selected_player_ids] : [],
+            selected_count: Array.isArray(sel.selected_player_ids) ? sel.selected_player_ids.length : (sel.selected_count || 0),
+            is_confirmed: Boolean(sel.is_confirmed),
+            confirmed_at: sel.confirmed_at ?? null,
+          });
+        }
+      }
+    }
+    if (isMini) {
+      try {
+        const dbSelections: any[] = await db.round2FranchiseSelection.findMany({ where: { room_code: code } });
+        for (const row of dbSelections || []) {
+          const fKey = String(row.franchise_id || '').toLowerCase();
+          if (!fKey) continue;
+          const existing = round2_selections.get(fKey);
+          const dbIds = Array.isArray(row.selected_player_ids) ? row.selected_player_ids.map(String) : [];
+          const dbConfirmed = Boolean(row.is_confirmed);
+          if (!existing || (dbConfirmed && !existing.is_confirmed)) {
+            const pMatch = Array.from(participants.values()).find(
+              p => p.franchise?.id?.toLowerCase() === fKey
+            );
+            round2_selections.set(fKey, {
+              participant_id: row.participant_id || pMatch?.id || existing?.participant_id || '',
+              franchise_id: fKey,
+              franchise_name: row.franchise_name || pMatch?.franchise?.name || existing?.franchise_name || fKey.toUpperCase(),
+              franchise_short_code: row.franchise_code || pMatch?.franchise?.short_code || existing?.franchise_short_code || fKey.toUpperCase(),
+              franchise_color: pMatch?.franchise?.color || existing?.franchise_color || '#F9CD05',
+              manager_name: pMatch?.display_name || existing?.manager_name || 'Manager',
+              selected_player_ids: dbIds,
+              selected_count: dbIds.length,
+              is_confirmed: dbConfirmed,
+              confirmed_at: row.confirmed_at ? new Date(row.confirmed_at).getTime() : existing?.confirmed_at ?? null,
+            });
+          }
+        }
+      } catch { }
+    }
 
     const record: RoomRecord = {
       room_code: code,
@@ -2867,13 +4764,19 @@ export class RoomManager {
         stage: rawStage,
         round_number: rawRoundNumber,
         round1_completed: inferredR1Done,
+        round2_selection_completed: inferredR2SelectionDone,
         round2_completed: inferredR2Done,
         trading_started: snapshot.auction_state?.trading_started ?? (rawStage === 'trading_window' && inferredR1Done && inferredR2Done),
         trading_completed: snapshot.auction_state?.trading_completed ?? (rawStage === 'squad_evaluation' || rawStage === 'playing_xi_selection' || rawStage === 'playing_xi_evaluation' || rawStage === 'championship_recap' || rawPhase === 'completed'),
         current_player_index: snapshot.auction_state?.current_player_index ?? (snapshot as any).current_player_index ?? 0,
         current_player: snapshot.auction_state?.current_player || (
           (snapshot as any).current_player_id
-            ? (getPklPlayerById((snapshot as any).current_player_id) || getPlayerById((snapshot as any).current_player_id) || null)
+            ? (
+                getPklPlayerById((snapshot as any).current_player_id) ||
+                (isMini ? getMini2027PlayerById((snapshot as any).current_player_id) : undefined) ||
+                getPlayerById((snapshot as any).current_player_id) ||
+                null
+              )
             : null
         ),
         current_bid: snapshot.auction_state?.current_bid ?? (snapshot as any).current_bid ?? 0,
@@ -2909,7 +4812,59 @@ export class RoomManager {
       completed_trades: snapshot.completed_trades || [],
       playing_xi_submissions,
       commentary_events: snapshot.commentary_events || [],
+      mini_auction_state: restoredMiniState,
+      round2_selections,
+      elite_challenge: (snapshot as any).elite_challenge ?? null,
+      elite_challenge_triggered_ids: new Set<string>(
+        Array.isArray((snapshot as any).elite_challenge_triggered_ids)
+          ? (snapshot as any).elite_challenge_triggered_ids.map(String)
+          : []
+      ),
+      elite_challenge_timer_handle: null,
+      elite_challenge_reveal_handle: null,
+      is_settling_elite_challenge: false,
     };
+    if (isMini && restoredMiniState) {
+      for (const p of record.participants.values()) {
+        if (p.franchise?.id) {
+          syncParticipantWithMiniFranchise(p, restoredMiniState);
+        }
+      }
+      if (
+        record.results ||
+        record.auction_state.phase === 'completed' ||
+        record.stage === 'squad_evaluation' ||
+        record.stage === 'playing_xi_evaluation'
+      ) {
+        const baseResults =
+          record.results ||
+          computeAuctionResults(
+            code,
+            Array.from(record.participants.values()),
+            record.settings,
+            record.all_completed_bids,
+            record.completed_trades,
+            Array.from(record.playing_xi_submissions.values())
+          );
+        const miniEval = computeMiniAuctionEvaluation({
+          roomCode: code,
+          roomName: record.name,
+          status: record.status || 'completed',
+          participants: Array.from(record.participants.values()),
+          miniState: restoredMiniState,
+          settings: record.settings,
+          allCompletedBids: record.all_completed_bids,
+          unsoldPool: record.unsold_pool,
+          startedAt: record.auction_state.auction_started_at ?? null,
+          completedAt: baseResults.completed_at,
+        });
+        baseResults.auction_format = 'IPL_2027_MINI';
+        baseResults.mini_evaluation = miniEval;
+        baseResults.total_players_auctioned = miniEval.totalPlayersSold;
+        baseResults.total_money_spent = miniEval.totalAuctionExpenditureInr;
+        record.results = baseResults;
+      }
+    }
     record.auction_state.total_eligible_passers = this.getEligibleBidders(record).length;
 
     const now = Date.now();
@@ -3005,6 +4960,21 @@ export class RoomManager {
           record.completed_trades,
           Array.from(record.playing_xi_submissions.values())
         );
+        if (isMini && restoredMiniState) {
+          record.results.auction_format = 'IPL_2027_MINI';
+          record.results.mini_evaluation = computeMiniAuctionEvaluation({
+            roomCode: code,
+            roomName: record.name,
+            status: record.status || 'evaluation',
+            participants: Array.from(record.participants.values()),
+            miniState: restoredMiniState,
+            settings: record.settings,
+            allCompletedBids: record.all_completed_bids,
+            unsoldPool: record.unsold_pool,
+            startedAt: record.auction_state.auction_started_at ?? null,
+            completedAt: record.results.completed_at,
+          });
+        }
         recoveredLifecycleState = true;
         this.addCommentary(record, `Room recovered: trading session concluded cleanly into Final Evaluation.`, 'stage');
       } else {
@@ -3020,10 +4990,6 @@ export class RoomManager {
 
     this.rooms.set(code, record);
 
-    if (recoveredLifecycleState) {
-      this.saveRoomSnapshot(code, 'recovered_lifecycle_state').catch(() => { });
-    }
-
     // Timer & lifecycle rehydration
     if (record.auction_state.phase === 'announcing' && record.auction_state.current_player) {
       const announceEndsAt = record.auction_state.announcement_ends_at || 0;
@@ -3034,9 +5000,11 @@ export class RoomManager {
         record.auction_state.is_paused = true;
         record.auction_state.pause_remaining_ms = remainingAnnounceMs;
         record.auto_paused_reason = 'server_restart';
+        recoveredLifecycleState = true;
       } else if (!record.auction_state.pause_remaining_ms || record.auction_state.pause_remaining_ms <= 500) {
         record.auction_state.pause_remaining_ms = remainingAnnounceMs;
         record.auto_paused_reason = 'server_restart';
+        recoveredLifecycleState = true;
       }
     } else if (record.auction_state.phase === 'bidding' && record.auction_state.current_player) {
       const endsAt = record.auction_state.timer_ends_at || 0;
@@ -3045,46 +5013,18 @@ export class RoomManager {
         (record.auction_state.pause_remaining_ms === undefined || record.auction_state.pause_remaining_ms <= 0);
 
       if (now >= endsAt && !wasPausedWithoutRemaining && !record.auction_state.is_paused) {
-        // Timer expired during downtime while actively running -> resolve deterministically
-        if (record.auction_state.current_bidder_id && record.auction_state.current_bid > 0) {
-          const alreadySold = record.all_completed_bids.some(
-            b => b.player_id === record.auction_state.current_player?.id
-          );
-          if (!alreadySold) {
-            const winner = record.participants.get(record.auction_state.current_bidder_id);
-            if (winner) {
-              winner.purse_remaining -= record.auction_state.current_bid;
-              winner.squad.push({
-                player_id: record.auction_state.current_player.id,
-                player: record.auction_state.current_player,
-                bought_for: record.auction_state.current_bid,
-                timestamp: now,
-              });
-              record.all_completed_bids.push({
-                player_id: record.auction_state.current_player.id,
-                player: record.auction_state.current_player,
-                bids_count: record.auction_state.bids.length,
-                final_price: record.auction_state.current_bid,
-                winner_id: winner.id,
-              });
-              record.auction_state.sold_count++;
-              this.refreshParticipantMetrics(record);
-            }
-          }
-          record.auction_state.phase = 'sold';
-        } else {
-          const alreadyUnsold = record.unsold_pool.some(
-            p => p.id === record.auction_state.current_player?.id
-          );
-          if (!alreadyUnsold) {
-            record.unsold_pool.push(record.auction_state.current_player);
-            record.auction_state.unsold_count++;
-          }
-          record.auction_state.phase = 'unsold';
-        }
+        // Timer expired during downtime while actively running -> resolve via authoritative sale/unsold logic without emitting live socket gavel events
+        const outcome = this.resolveExpiredBiddingPlayer(record, { isRecovery: true, now });
         record.auction_state.is_paused = true;
         record.auto_paused_reason = 'server_restart';
-        this.addCommentary(record, `Room recovered after restart. Previous player auction deterministically resolved.`, 'stage');
+        recoveredLifecycleState = true;
+        if (outcome === 'sold' || outcome === 'unsold') {
+          this.addCommentary(
+            record,
+            `Room recovered after restart. Previous player auction deterministically resolved (${record.auction_state.current_player.name}: ${outcome.toUpperCase()}).`,
+            'stage'
+          );
+        }
       } else {
         // Time remains OR room was stranded paused with no saved pause_remaining_ms -> recover cleanly & auto-resume on host reconnect
         const remainingMs =
@@ -3104,11 +5044,28 @@ export class RoomManager {
     }
 
     if (
+      record.elite_challenge &&
+      (record.elite_challenge.status === 'OPEN' || record.elite_challenge.status === 'TIE_BREAKER')
+    ) {
+      if (now >= record.elite_challenge.deadline_at) {
+        this.settleEliteChallenge(record.room_code);
+        recoveredLifecycleState = true;
+      } else {
+        // Restore exact server deadline without resetting timer!
+        this.startEliteChallengeTimerLoop(record);
+      }
+    }
+
+    if (
       (record.auction_state.phase === 'unsold' || record.auction_state.phase === 'sold') &&
       !record.auction_state.is_paused &&
       !record.next_player_handle
     ) {
       this.scheduleNextPlayer(record, 2500);
+    }
+
+    if (recoveredLifecycleState) {
+      await this.saveRoomSnapshot(code, 'recovered_lifecycle_state').catch(() => { });
     }
 
     console.log(`[RESTORE] Room ${code} successfully restored from database (Phase: ${record.auction_state.phase}, Stage: ${record.stage}).`);

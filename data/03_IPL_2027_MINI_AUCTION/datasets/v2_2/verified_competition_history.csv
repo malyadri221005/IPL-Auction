@@ -1,0 +1,500 @@
+﻿auction_id,player_name,competition,season,scope,team,first_date,last_date,source_type,source_player_id,confidence,matches,bat_runs,bowl_wickets,flags
+A001,Bevon Jacobs,T20 Internationals,2026,SEASON_2026,New Zealand,2026-01-31,2026-11-01,cricsheet,972f217b,VERIFIED,12,255,,
+A001,Bevon Jacobs,Pakistan Super League,2026,SEASON_2026,Quetta Gladiators,2026-04-02,2026-04-21,cricsheet,972f217b,VERIFIED,6,102,,
+A001,Bevon Jacobs,Super Smash,2025/26,SEASON_2026,Auckland,2025-12-26,2026-01-16,cricsheet,972f217b,VERIFIED,7,361,,
+A002,Daryl Mitchell,T20 Internationals,2026,SEASON_2026,New Zealand,2026-01-21,2026-11-01,cricsheet,eade4650,VERIFIED,17,356,0,
+A002,Daryl Mitchell,Pakistan Super League,2026,SEASON_2026,Rawalpindiz,2026-03-28,2026-04-23,cricsheet,eade4650,VERIFIED,9,255,4,
+A003,Jake Fraser-McGurk,T20 Internationals,2026,SEASON_2026,Australia,2026-11-21,2026-11-29,cricsheet,9b6e1b3f,VERIFIED,4,50,,
+A003,Jake Fraser-McGurk,Big Bash League,2025/26,SEASON_2026,Melbourne Renegades,2025-12-15,2026-01-17,cricsheet,9b6e1b3f,VERIFIED,10,163,,
+A004,Karun Nair,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Karnataka,2026-11-14,2026-11-26,cricsheet,944533a5,VERIFIED,6,194,1,
+A004,Karun Nair,IPL 2026,2026,SEASON_2026,Delhi Capitals,2026-04-18,2026-05-05,cricsheet,944533a5,VERIFIED,2,18,,
+A004,Karun Nair,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Mangaluru Dragons,,,state_league,https://www.ipl.com/player/karun-nair,VERIFIED,12,337,,dismissals_derived_from_rounded_average
+A005,Pathum Nissanka,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-01-07,2026-09-19,cricsheet,8ee36b18,VERIFIED,18,439,,
+A005,Pathum Nissanka,IPL 2026,2026,SEASON_2026,Delhi Capitals,2026-04-01,2026-05-08,cricsheet,8ee36b18,VERIFIED,10,278,,
+A005,Pathum Nissanka,ILT20 (2025/26),2025/26,SEASON_2026,Gulf Giants,2025-12-04,2025-12-18,cricsheet,8ee36b18,VERIFIED,6,243,,
+A006,Shimron Hetmyer,ILT20 (2026/27),2026/27,SEASON_2026,Desert Vipers,2026-11-21,2026-12-06,cricsheet,48a1d7b7,VERIFIED,8,146,,
+A006,Shimron Hetmyer,T20 Internationals,2026,SEASON_2026,West Indies,2026-01-27,2026-10-17,cricsheet,48a1d7b7,VERIFIED,18,585,,
+A006,Shimron Hetmyer,Caribbean Premier League,2026,SEASON_2026,Guyana Amazon Warriors,2026-08-13,2026-09-18,cricsheet,48a1d7b7,VERIFIED,12,367,,
+A006,Shimron Hetmyer,Major League Cricket,calendar_2026,SEASON_2026,Seattle Orcas,2026-06-18,2026-07-11,cricsheet,48a1d7b7,VERIFIED,10,164,,
+A006,Shimron Hetmyer,IPL 2026,2026,SEASON_2026,Rajasthan Royals,2026-03-30,2026-05-09,cricsheet,48a1d7b7,VERIFIED,8,78,,
+A006,Shimron Hetmyer,ILT20 (2025/26),2025/26,SEASON_2026,Desert Vipers,2025-12-02,2025-12-16,cricsheet,48a1d7b7,VERIFIED,7,111,,
+A007,Sineth Jayawardena,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-10-01,2026-10-13,cricsheet,e4bf3570,VERIFIED,4,63,,
+A009,Deepak Hooda,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Baroda,2026-11-14,2026-12-02,cricsheet,73ad96ed,VERIFIED,9,46,2,
+A009,Deepak Hooda,Rajasthan Premier League 2026,2026,SEASON_2026,JKC,,,state_league,Rajasthan Premier League 2026:deepak hooda,VERIFIED,5,174,,balls_faced_derived_from_rounded_strike_rate;sanitized_rank_column_from_not_outs
+A010,Dian Forrester,Major League Cricket,calendar_2026,SEASON_2026,Texas Super Kings,2026-07-03,2026-07-12,cricsheet,23393635,VERIFIED,4,52,4,
+A010,Dian Forrester,Vitality Blast,calendar_2026,SEASON_2026,Kent,2026-05-25,2026-05-31,cricsheet,23393635,VERIFIED,3,69,3,
+A010,Dian Forrester,Pakistan Super League,2026,SEASON_2026,Rawalpindiz,2026-04-04,2026-04-26,cricsheet,23393635,VERIFIED,6,132,2,
+A010,Dian Forrester,T20 Internationals,2026,SEASON_2026,South Africa,2026-03-15,2026-03-25,cricsheet,23393635,VERIFIED,5,83,0,
+A010,Dian Forrester,SA20,2025/26,SEASON_2026,Joburg Super Kings,2025-12-27,2026-01-22,cricsheet,23393635,VERIFIED,10,175,0,
+A011,Duan Jansen,T20 Internationals,2026,SEASON_2026,South Africa,2026-08-28,2026-09-06,cricsheet,8dc152d1,VERIFIED,4,51,11,
+A011,Duan Jansen,Vitality Blast,calendar_2026,SEASON_2026,Gloucestershire,2026-05-22,2026-07-15,cricsheet,8dc152d1,VERIFIED,7,34,16,
+A011,Duan Jansen,SA20,2025/26,SEASON_2026,Joburg Super Kings,2025-12-27,2026-01-22,cricsheet,8dc152d1,VERIFIED,5,33,7,
+A012,Nathan Smith,T20 Internationals,2026,SEASON_2026,New Zealand,2026-04-27,2026-11-01,cricsheet,05b1aef8,VERIFIED,6,8,6,
+A013,Rachin Ravindra,The Hundred,2026,SEASON_2026,Welsh Fire,2026-07-22,2026-08-12,cricsheet,ba5e1069,VERIFIED,8,170,6,
+A013,Rachin Ravindra,Major League Cricket,calendar_2026,SEASON_2026,Washington Freedom,2026-07-09,2026-07-18,cricsheet,ba5e1069,VERIFIED,6,129,11,
+A013,Rachin Ravindra,T20 Internationals,2026,SEASON_2026,New Zealand,2026-01-21,2026-03-08,cricsheet,ba5e1069,VERIFIED,12,210,11,
+A013,Rachin Ravindra,Super Smash,2025/26,SEASON_2026,Wellington,2026-01-07,2026-01-11,cricsheet,ba5e1069,VERIFIED,3,46,2,
+A014,Shamar Springer,T20 Internationals,2026,SEASON_2026,West Indies,2026-06-13,2026-10-17,cricsheet,4175d211,VERIFIED,6,45,8,
+A014,Shamar Springer,Caribbean Premier League,2026,SEASON_2026,Antigua and Barbuda Falcons,2026-08-07,2026-09-20,cricsheet,4175d211,VERIFIED,10,50,12,
+A015,Wanindu Hasaranga,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-01-07,2026-09-19,cricsheet,a97c8ec2,VERIFIED,11,96,17,
+A015,Wanindu Hasaranga,Caribbean Premier League,2026,SEASON_2026,St Kitts and Nevis Patriots,2026-08-12,2026-09-10,cricsheet,a97c8ec2,VERIFIED,8,104,8,
+A015,Wanindu Hasaranga,Lanka Premier League,2026,SEASON_2026,Kandy Royals,2026-07-18,2026-08-05,cricsheet,a97c8ec2,VERIFIED,9,119,6,
+A016,Connor Esterhuizen,T20 Internationals,2026,SEASON_2026,South Africa,2026-03-15,2026-09-06,cricsheet,ef9acbcc,VERIFIED,10,326,,
+A016,Connor Esterhuizen,Major League Cricket,calendar_2026,SEASON_2026,San Francisco Unicorns,2026-06-20,2026-06-24,cricsheet,ef9acbcc,VERIFIED,2,24,,
+A016,Connor Esterhuizen,SA20,2025/26,SEASON_2026,Pretoria Capitals,2025-12-27,2026-01-25,cricsheet,ef9acbcc,VERIFIED,11,166,,
+A017,Kusal Mendis,ILT20 (2026/27),2026/27,SEASON_2026,Sharjah Warriorz,2026-12-01,2026-12-01,cricsheet,5d1e7582,VERIFIED,1,4,,
+A017,Kusal Mendis,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-01-07,2026-10-13,cricsheet,5d1e7582,VERIFIED,17,505,,
+A017,Kusal Mendis,Lanka Premier League,2026,SEASON_2026,Colombo Kaps,2026-07-18,2026-07-19,cricsheet,5d1e7582,VERIFIED,2,81,,
+A017,Kusal Mendis,Pakistan Super League,2026,SEASON_2026,Peshawar Zalmi,2026-03-28,2026-05-03,cricsheet,5d1e7582,VERIFIED,11,550,,
+A017,Kusal Mendis,ILT20 (2025/26),2025/26,SEASON_2026,Sharjah Warriorz,2025-12-10,2025-12-10,cricsheet,5d1e7582,VERIFIED,1,23,,
+A018,Rahul Tripathi,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Maharashtra,2026-11-14,2026-11-16,cricsheet,77255a9e,VERIFIED,2,39,,
+A019,Shai Hope,T20 Internationals,2026,SEASON_2026,West Indies,2026-01-29,2026-10-17,cricsheet,1fc6ef83,VERIFIED,17,601,,
+A019,Shai Hope,Caribbean Premier League,2026,SEASON_2026,Guyana Amazon Warriors,2026-08-13,2026-09-18,cricsheet,1fc6ef83,VERIFIED,12,332,,
+A019,Shai Hope,SA20,2025/26,SEASON_2026,Pretoria Capitals,2025-12-27,2026-01-25,cricsheet,1fc6ef83,VERIFIED,11,276,,
+A021,Anrich Nortje,IPL 2026,2026,SEASON_2026,Lucknow Super Giants,2026-04-01,2026-04-01,cricsheet,acdc62f5,VERIFIED,1,0,0,
+A021,Anrich Nortje,T20 Internationals,2026,SEASON_2026,South Africa,2026-01-29,2026-03-01,cricsheet,acdc62f5,VERIFIED,3,,3,
+A021,Anrich Nortje,SA20,2025/26,SEASON_2026,Sunrisers Eastern Cape,2025-12-27,2026-01-25,cricsheet,acdc62f5,VERIFIED,11,8,18,
+A022,Avesh Khan,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Madhya Pradesh,2026-11-14,2026-11-26,cricsheet,eef2536f,VERIFIED,7,3,9,
+A022,Avesh Khan,IPL 2026,2026,SEASON_2026,Lucknow Super Giants,2026-04-05,2026-05-10,cricsheet,eef2536f,VERIFIED,7,6,6,
+A022,Avesh Khan,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Chamble Ghariyals,,,state_league,https://www.ipl.com/player/avesh-khan,VERIFIED,7,17,13,dismissals_derived_from_rounded_average
+A023,Deepak Chahar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Rajasthan,2026-11-14,2026-12-02,cricsheet,23eeb873,VERIFIED,9,25,12,
+A023,Deepak Chahar,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-04-04,2026-05-24,cricsheet,23eeb873,VERIFIED,8,25,8,
+A024,Jaydev Unadkat,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Saurashtra,2026-11-14,2026-11-26,cricsheet,1e66c162,VERIFIED,7,48,10,
+A024,Jaydev Unadkat,IPL 2026,2026,SEASON_2026,Sunrisers Hyderabad,2026-03-28,2026-04-11,cricsheet,1e66c162,VERIFIED,4,4,4,
+A025,Matheesha Pathirana,IPL 2026,2026,SEASON_2026,Kolkata Knight Riders,2026-05-16,2026-05-16,cricsheet,64839cb3,VERIFIED,1,,0,
+A025,Matheesha Pathirana,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-01-11,2026-02-16,cricsheet,64839cb3,VERIFIED,7,2,9,
+A025,Matheesha Pathirana,ILT20 (2025/26),2025/26,SEASON_2026,Sharjah Warriorz,2025-12-14,2025-12-19,cricsheet,64839cb3,VERIFIED,3,1,5,
+A026,Trent Boult,The Hundred,2026,SEASON_2026,MI London,2026-07-21,2026-08-12,cricsheet,a818c1be,VERIFIED,8,1,9,
+A026,Trent Boult,Major League Cricket,calendar_2026,SEASON_2026,MI New York,2026-06-20,2026-07-15,cricsheet,a818c1be,VERIFIED,10,57,8,
+A026,Trent Boult,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-03-29,2026-05-02,cricsheet,a818c1be,VERIFIED,5,8,2,
+A026,Trent Boult,SA20,2025/26,SEASON_2026,MI Cape Town,2025-12-26,2026-01-18,cricsheet,a818c1be,VERIFIED,10,1,8,
+A027,Tushar Deshpande,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Mumbai,2026-11-14,2026-12-04,cricsheet,46a9bea1,VERIFIED,9,20,11,
+A027,Tushar Deshpande,IPL 2026,2026,SEASON_2026,Rajasthan Royals,2026-04-04,2026-05-29,cricsheet,46a9bea1,VERIFIED,7,26,4,
+A027,Tushar Deshpande,Mumbai T20 League 2026,2026,SEASON_2026,MSC Maratha Royals,,,state_league,https://www.ipl.com/player/tushar-deshpand,HIGH,7,126,12,dismissals_derived_from_rounded_average
+A028,Allah Mohammad Ghazanfar,ILT20 (2026/27),2026/27,SEASON_2026,MI Emirates,2026-11-26,2026-12-06,cricsheet,9ca68676,VERIFIED,5,,3,
+A028,Allah Mohammad Ghazanfar,Caribbean Premier League,2026,SEASON_2026,Barbados Tridents,2026-09-10,2026-09-16,cricsheet,9ca68676,VERIFIED,4,3,4,
+A028,Allah Mohammad Ghazanfar,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-03-29,2026-05-24,cricsheet,9ca68676,VERIFIED,11,2,15,
+A028,Allah Mohammad Ghazanfar,ILT20 (2025/26),2025/26,SEASON_2026,MI Emirates,2025-12-04,2026-01-04,cricsheet,9ca68676,VERIFIED,13,7,15,
+A029,Arab Gul,ILT20 (2026/27),2026/27,SEASON_2026,Abu Dhabi Knight Riders,2026-11-22,2026-11-22,cricsheet,aed2b202,VERIFIED,1,,0,
+A029,Arab Gul,ILT20 (2025/26),2025/26,SEASON_2026,MI Emirates,2025-12-20,2026-01-04,cricsheet,aed2b202,VERIFIED,7,5,6,
+A030,Maheesh Theekshana,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-01-07,2026-10-11,cricsheet,f24c6701,VERIFIED,17,56,18,
+A030,Maheesh Theekshana,Caribbean Premier League,2026,SEASON_2026,St Lucia Kings,2026-08-09,2026-09-09,cricsheet,f24c6701,VERIFIED,10,12,9,
+A030,Maheesh Theekshana,Lanka Premier League,2026,SEASON_2026,Dambulla Sixers,2026-07-18,2026-08-02,cricsheet,f24c6701,VERIFIED,7,45,4,
+A030,Maheesh Theekshana,Pakistan Super League,2026,SEASON_2026,Hyderabad Kingsmen,2026-03-29,2026-04-08,cricsheet,f24c6701,VERIFIED,3,2,4,
+A030,Maheesh Theekshana,ILT20 (2025/26),2025/26,SEASON_2026,Sharjah Warriorz,2025-12-07,2025-12-14,cricsheet,f24c6701,VERIFIED,3,,1,
+A031,Mujeeb Ur Rahman,ILT20 (2026/27),2026/27,SEASON_2026,Desert Vipers,2026-11-21,2026-12-06,cricsheet,7d92277a,VERIFIED,8,8,5,
+A031,Mujeeb Ur Rahman,Caribbean Premier League,2026,SEASON_2026,Barbados Tridents,2026-08-11,2026-09-06,cricsheet,7d92277a,VERIFIED,7,12,11,
+A031,Mujeeb Ur Rahman,Lanka Premier League,2026,SEASON_2026,Colombo Kaps,2026-07-18,2026-08-07,cricsheet,7d92277a,VERIFIED,10,4,13,
+A031,Mujeeb Ur Rahman,SA20,2025/26,SEASON_2026,Paarl Royals,2025-12-27,2026-01-13,cricsheet,7d92277a,VERIFIED,7,0,5,
+A032,Himmat Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Delhi,2026-11-14,2026-12-04,cricsheet,ebcfef83,VERIFIED,10,164,,
+A032,Himmat Singh,IPL 2026,2026,SEASON_2026,Lucknow Super Giants,2026-04-19,2026-05-10,cricsheet,ebcfef83,VERIFIED,6,92,,
+A032,Himmat Singh,Delhi Premier League 2026,2026,SEASON_2026,New Delhi Tigers,,,state_league,https://www.ipl.com/player/himmat-singh,VERIFIED,10,323,2,dismissals_derived_from_rounded_average
+A033,Mahipal Lomror,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Rajasthan,2026-11-14,2026-12-04,cricsheet,da934ee8,VERIFIED,10,320,1,
+A033,Mahipal Lomror,Rajasthan Premier League 2026,2026,SEASON_2026,SSS,,,state_league,Rajasthan Premier League 2026:mahipal lomror,VERIFIED,5,225,,balls_faced_derived_from_rounded_strike_rate;sanitized_rank_column_from_not_outs
+A034,Nitish Rana,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Delhi,2026-11-16,2026-12-02,cricsheet,fb2d1dda,VERIFIED,8,170,1,
+A034,Nitish Rana,IPL 2026,2026,SEASON_2026,Delhi Capitals,2026-04-01,2026-05-08,cricsheet,fb2d1dda,VERIFIED,9,225,0,
+A034,Nitish Rana,Delhi Premier League 2026,2026,SEASON_2026,West Delhi Lions,,,state_league,https://www.ipl.com/player/nitish-rana,VERIFIED,7,220,2,dismissals_derived_from_rounded_average
+A035,Pukhraj Mann,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Himachal Pradesh,2026-11-14,2026-11-26,cricsheet,4a9a8c3d,VERIFIED,7,210,,
+A036,Sahil Parakh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Maharashtra,2026-11-14,2026-11-26,cricsheet,926c7443,VERIFIED,7,254,,
+A036,Sahil Parakh,IPL 2026,2026,SEASON_2026,Delhi Capitals,2026-04-27,2026-05-24,cricsheet,926c7443,VERIFIED,4,46,,
+A037,Shahrukh Khan,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Tamil Nadu,2026-11-14,2026-11-24,cricsheet,7dcb9bc9,VERIFIED,6,118,1,
+A037,Shahrukh Khan,IPL 2026,2026,SEASON_2026,Gujarat Titans,2026-03-31,2026-04-30,cricsheet,7dcb9bc9,VERIFIED,9,43,,
+A037,Shahrukh Khan,Tamil Nadu Premier League 2026,2026,SEASON_2026,VIDA Kovai Kings,,,state_league,https://www.ipl.com/player/shahrukh-khan,VERIFIED,6,118,0,dismissals_derived_from_rounded_average
+A038,Uday Saharan,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-14,2026-12-04,cricsheet,09919b95,VERIFIED,10,231,,
+A038,Uday Saharan,Sher-E-Punjab T20 2026,2026,SEASON_2026,Bathinda Royals,,,state_league,https://www.ipl.com/player/uday-saharan,VERIFIED,6,351,0,dismissals_derived_from_rounded_average
+A039,Yash Dhull,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Delhi,2026-11-14,2026-12-04,cricsheet,dd7e9b3b,VERIFIED,10,447,,
+A039,Yash Dhull,Delhi Premier League 2026,2026,SEASON_2026,Central Delhi Kings,,,state_league,https://www.ipl.com/player/yash-dhull,VERIFIED,9,410,,dismissals_derived_from_rounded_average
+A040,Khilan Patel,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Gujarat,2026-11-14,2026-11-24,cricsheet,de85a35e,VERIFIED,4,124,0,
+A041,Krish Bhagat,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-18,2026-12-02,cricsheet,e48a4814,VERIFIED,7,53,9,
+A041,Krish Bhagat,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-04-20,2026-05-02,cricsheet,e48a4814,VERIFIED,3,10,0,
+A041,Krish Bhagat,Sher-E-Punjab T20 2026,2026,SEASON_2026,Ludhiana Lions,,,state_league,https://www.ipl.com/player/krish-bhagat,VERIFIED,8,117,10,dismissals_derived_from_rounded_average
+A042,M Hemanth Reddy,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Andhra,2026-11-14,2026-12-06,cricsheet,82eb91c3,VERIFIED,11,296,0,
+A042,M Hemanth Reddy,Andhra Premier League 2026,2026,SEASON_2026,Bhimavaram Bulls,,,state_league,Andhra Premier League 2026:m hemanth reddy,VERIFIED,10,338,4,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A043,Manvanth Kumar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Karnataka,2026-11-14,2026-11-26,cricsheet,73aee6dd,VERIFIED,7,91,10,
+A043,Manvanth Kumar,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Hubli Tigers,,,state_league,https://www.ipl.com/player/manvanth-kumar-l,VERIFIED,10,147,2,dismissals_derived_from_rounded_average
+A044,Nehal Wadhera,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Himachal Pradesh,2026-11-14,2026-11-26,cricsheet,d1a60072,VERIFIED,7,82,2,
+A044,Nehal Wadhera,IPL 2026,2026,SEASON_2026,Punjab Kings,2026-03-31,2026-05-03,cricsheet,d1a60072,VERIFIED,8,65,,
+A045,Prashant Veer,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttar Pradesh,2026-11-14,2026-11-26,cricsheet,e148e6bd,VERIFIED,7,75,6,
+A045,Prashant Veer,IPL 2026,2026,SEASON_2026,Chennai Super Kings,2026-04-03,2026-05-18,cricsheet,e148e6bd,VERIFIED,6,90,0,
+A045,Prashant Veer,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/prashant-veer/120434/,VERIFIED,12,245,11,source_table_capped_at_80
+A046,Sukhdeep Singh Bajwa,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-14,2026-12-04,cricsheet,889e817b,VERIFIED,10,48,17,
+A046,Sukhdeep Singh Bajwa,Sher-E-Punjab T20 2026,2026,SEASON_2026,Jalandhar Warriors,,,state_league,Sher-E-Punjab T20 2026:sukhdeep singh bajwa,VERIFIED,9,60,9,dismissals_derived_from_rounded_average
+A047,Vikalp Tiwari,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Chhattisgarh,2026-11-14,2026-11-26,cricsheet,16e94e65,VERIFIED,6,237,0,
+A048,Abishek Porel,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Bengal,2026-11-14,2026-11-26,cricsheet,ad3b6e95,VERIFIED,7,252,,
+A048,Abishek Porel,IPL 2026,2026,SEASON_2026,Delhi Capitals,2026-04-27,2026-05-24,cricsheet,ad3b6e95,VERIFIED,4,108,,
+A048,Abishek Porel,Bengal Pro T20 League 2026,2026,SEASON_2026,Kolkata Royal Tigers,,,state_league,https://www.ipl.com/player/abishek-porel,VERIFIED,6,275,0,dismissals_derived_from_rounded_average
+A049,Bipin Saurabh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Bihar,2026-11-18,2026-11-26,cricsheet,4cb5e3d1,VERIFIED,5,157,,
+A050,Mohammed Azharuddeen,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Keralam,2026-11-14,2026-12-04,cricsheet,4ae89f36,VERIFIED,8,448,,
+A050,Mohammed Azharuddeen,Kerala Cricket League 2026,2026,SEASON_2026,Alleppey Ripples,,,state_league,https://www.ipl.com/player/mohammed-azharuddeen,VERIFIED,11,596,,dismissals_derived_from_rounded_average
+A051,Ravi Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Railways,2026-11-14,2026-11-26,cricsheet,548516a6,VERIFIED,7,308,,
+A051,Ravi Singh,IPL 2026,2026,SEASON_2026,Rajasthan Royals,2026-05-17,2026-05-17,cricsheet,548516a6,VERIFIED,1,4,,
+A052,SDNV Prasad,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Andhra,2026-11-14,2026-12-06,cricsheet,5b7c8d40,VERIFIED,11,231,,
+A053,Siddharth Joon,Delhi Premier League 2026,2026,SEASON_2026,Central Delhi Kings,,,state_league,https://www.ipl.com/player/siddharth-joon,VERIFIED,13,327,,dismissals_derived_from_rounded_average
+A054,Tejasvi Dahiya,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Delhi,2026-11-14,2026-12-04,cricsheet,f12fe2a1,VERIFIED,10,342,,
+A054,Tejasvi Dahiya,IPL 2026,2026,SEASON_2026,Kolkata Knight Riders,2026-05-20,2026-05-24,cricsheet,f12fe2a1,VERIFIED,2,12,,
+A054,Tejasvi Dahiya,Delhi Premier League 2026,2026,SEASON_2026,South Delhi Superstarz,,,state_league,https://www.ipl.com/player/tejasvi-dahiya,VERIFIED,11,291,,dismissals_derived_from_rounded_average
+A055,Yash Dalal,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Haryana,2026-11-14,2026-11-26,cricsheet,0dc5fa25,HIGH,7,308,,
+A056,Abhilash Shetty,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Karnataka,2026-11-14,2026-11-22,cricsheet,6b3fb8f8,VERIFIED,5,2,6,
+A056,Abhilash Shetty,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Shivamogga Yodhas,,,state_league,https://www.ipl.com/player/abhilash-shetty,VERIFIED,11,7,18,dismissals_derived_from_rounded_average
+A057,Mohammed Izhar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Bihar,2026-11-14,2026-11-16,cricsheet,6a0fd443,VERIFIED,2,1,2,
+A058,Money Grewal,Delhi Premier League 2026,2026,SEASON_2026,Central Delhi Kings,,,state_league,https://www.ipl.com/player/money-grewal,VERIFIED,13,97,18,dismissals_derived_from_rounded_average
+A059,Naman Tiwari,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/naman-tiwari/111001/,VERIFIED,11,9,13,source_table_capped_at_80
+A060,Onkar Tarmale,Mumbai T20 League 2026,2026,SEASON_2026,Eagle Thane Strikers,,,state_league,https://www.ipl.com/player/onkar-tukaram-tarmale,VERIFIED,5,4,7,dismissals_derived_from_rounded_average
+A061,Pratyush Kumar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jharkhand,2026-11-20,2026-11-24,cricsheet,87657dc6,VERIFIED,3,1,3,
+A061,Pratyush Kumar,Jharkhand T20 League 2026,2026,SEASON_2026,SS,,,state_league,Jharkhand T20 League 2026:pratyush kumar,VERIFIED,8,,12,sanitized_rank_column_from_not_outs
+A062,Raj Limbani,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Baroda,2026-11-14,2026-12-06,cricsheet,04d1cdd2,VERIFIED,11,17,14,
+A062,Raj Limbani,Baroda Premier League 2026,2026,SEASON_2026,Pruthvi Panthers,,,state_league,https://www.ipl.com/player/raj-limbani,VERIFIED,1,11,1,dismissals_derived_from_rounded_average
+A063,Satyanarayana Raju,Andhra Premier League 2026,2026,SEASON_2026,Bhimavaram Bulls,,,state_league,https://www.ipl.com/player/satyanarayana-raju,VERIFIED,10,5,15,dismissals_derived_from_rounded_average
+A064,Badal Rawat,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Puducherry,2026-11-14,2026-11-26,cricsheet,5b437ef5,VERIFIED,7,2,9,
+A065,Bailapudi Yeswanth,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Andhra,2026-11-14,2026-12-06,cricsheet,13343b2e,VERIFIED,11,1,12,
+A065,Bailapudi Yeswanth,Andhra Premier League 2026,2026,SEASON_2026,Bhimavaram Bulls,,,state_league,https://www.ipl.com/player/bailapudi-yeswanth,VERIFIED,10,16,14,source_table_capped_at_80
+A066,Gurdeep Singh Sodhi,Vidarbha Pro T20 League 2026,2026,SEASON_2026,India Warriors,,,state_league,Vidarbha Pro T20 League 2026:gurdeep singh sodhi,VERIFIED,6,0,8,
+A067,Kartik Chadha,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-18,2026-11-22,cricsheet,a0b59259,VERIFIED,3,,4,
+A067,Kartik Chadha,Sher-E-Punjab T20 2026,2026,SEASON_2026,Ludhiana Lions,,,state_league,Sher-E-Punjab T20 2026:kartik chadha,VERIFIED,10,5,14,dismissals_derived_from_rounded_average
+A068,Kumar Kartikeya,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Madhya Pradesh,2026-11-14,2026-11-26,cricsheet,f6d8a7ab,VERIFIED,7,5,10,
+A068,Kumar Kartikeya,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Royal Nimar Eagles,,,state_league,https://www.ipl.com/player/kumar-kartikeya,VERIFIED,10,2,18,
+A069,Mayank Markande,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-03-29,2026-04-12,cricsheet,a9fd84fb,VERIFIED,3,,0,
+A069,Mayank Markande,Sher-E-Punjab T20 2026,2026,SEASON_2026,Amritsar Soormas,,,state_league,https://www.ipl.com/player/mayank-markande,VERIFIED,10,7,6,dismissals_derived_from_rounded_average
+A070,Satvik Deswal,Pondicherry Premier League 2026,2026,SEASON_2026,Ossudu Accord Warriors,,,state_league,https://www.ipl.com/player/satvik-deswal,VERIFIED,9,4,3,dismissals_derived_from_rounded_average
+A071,Shivam Shukla,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Madhya Pradesh,2026-11-14,2026-11-26,cricsheet,4de4c0e9,VERIFIED,7,15,4,
+A071,Shivam Shukla,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Indore Pink Panthers,,,state_league,https://www.ipl.com/player/shivam-shukla,VERIFIED,9,104,15,dismissals_derived_from_rounded_average
+A072,Dan Lawrence,The Hundred,2026,SEASON_2026,Sunrisers Leeds,2026-07-21,2026-08-14,cricsheet,4b685e2d,HIGH,9,134,0,
+A072,Dan Lawrence,Vitality Blast,calendar_2026,SEASON_2026,Surrey,2026-05-22,2026-07-15,cricsheet,4b685e2d,HIGH,13,240,9,
+A072,Dan Lawrence,SA20,2025/26,SEASON_2026,Paarl Royals,2026-01-08,2026-01-23,cricsheet,4b685e2d,HIGH,8,198,2,
+A072,Dan Lawrence,ILT20 (2025/26),2025/26,SEASON_2026,Desert Vipers,2025-12-02,2026-01-04,cricsheet,4b685e2d,HIGH,12,237,2,
+A073,James Coles,T20 Internationals,2026,SEASON_2026,England,2026-11-24,2026-12-02,cricsheet,9c643d7b,VERIFIED,4,49,0,
+A073,James Coles,The Hundred,2026,SEASON_2026,London Spirit,2026-07-23,2026-08-12,cricsheet,9c643d7b,VERIFIED,8,73,5,
+A073,James Coles,Vitality Blast,calendar_2026,SEASON_2026,Sussex,2026-05-22,2026-07-08,cricsheet,9c643d7b,VERIFIED,6,157,5,
+A073,James Coles,SA20,2025/26,SEASON_2026,Sunrisers Eastern Cape,2026-01-14,2026-01-25,cricsheet,9c643d7b,VERIFIED,6,152,5,
+A074,Keemo Paul,T20 Internationals,2026,SEASON_2026,West Indies,2026-10-11,2026-10-17,cricsheet,75224f22,VERIFIED,3,10,8,
+A074,Keemo Paul,Caribbean Premier League,2026,SEASON_2026,Jamaica Kingsmen,2026-08-07,2026-09-20,cricsheet,75224f22,VERIFIED,13,144,10,
+A075,Michael Bracewell,T20 Internationals,2026,SEASON_2026,New Zealand,2026-10-22,2026-11-01,cricsheet,e38bce7a,VERIFIED,5,82,2,
+A075,Michael Bracewell,The Hundred,2026,SEASON_2026,Manchester Super Giants,2026-08-08,2026-08-16,cricsheet,e38bce7a,VERIFIED,4,5,1,
+A075,Michael Bracewell,Pakistan Super League,2026,SEASON_2026,Peshawar Zalmi,2026-03-28,2026-05-03,cricsheet,e38bce7a,VERIFIED,11,190,5,
+A076,Nikhil Chaudhary,T20 Internationals,2026,SEASON_2026,Australia,2026-06-17,2026-12-02,cricsheet,1f84183a,VERIFIED,8,171,5,
+A076,Nikhil Chaudhary,Caribbean Premier League,2026,SEASON_2026,St Kitts and Nevis Patriots,2026-08-18,2026-08-20,cricsheet,1f84183a,VERIFIED,2,33,0,
+A076,Nikhil Chaudhary,The Hundred,2026,SEASON_2026,Southern Brave,2026-07-22,2026-08-10,cricsheet,1f84183a,VERIFIED,7,91,5,
+A076,Nikhil Chaudhary,Major League Cricket,calendar_2026,SEASON_2026,Washington Freedom,2026-06-27,2026-07-18,cricsheet,1f84183a,VERIFIED,10,164,9,
+A076,Nikhil Chaudhary,Big Bash League,2025/26,SEASON_2026,Hobart Hurricanes,2025-12-16,2026-01-23,cricsheet,1f84183a,VERIFIED,12,307,0,
+A077,Tom Curran,ILT20 (2026/27),2026/27,SEASON_2026,Desert Vipers,2026-11-21,2026-12-06,cricsheet,e86754b2,VERIFIED,8,66,10,
+A077,Tom Curran,The Hundred,2026,SEASON_2026,MI London,2026-07-21,2026-08-12,cricsheet,e86754b2,VERIFIED,8,53,7,
+A077,Tom Curran,Vitality Blast,calendar_2026,SEASON_2026,Surrey,2026-05-22,2026-07-15,cricsheet,e86754b2,VERIFIED,13,104,9,
+A077,Tom Curran,Pakistan Super League,2026,SEASON_2026,Quetta Gladiators,2026-03-27,2026-04-15,cricsheet,e86754b2,VERIFIED,5,76,0,
+A077,Tom Curran,Big Bash League,2025/26,SEASON_2026,Melbourne Stars,2025-12-18,2026-01-21,cricsheet,e86754b2,VERIFIED,10,60,16,
+A078,Wiaan Mulder,Major League Cricket,calendar_2026,SEASON_2026,Texas Super Kings,2026-06-18,2026-07-05,cricsheet,c96f6ac5,VERIFIED,8,160,4,
+A078,Wiaan Mulder,Vitality Blast,calendar_2026,SEASON_2026,Essex,2026-05-22,2026-06-09,cricsheet,c96f6ac5,VERIFIED,6,67,7,
+A078,Wiaan Mulder,T20 Internationals,2026,SEASON_2026,South Africa,2026-03-17,2026-03-25,cricsheet,c96f6ac5,VERIFIED,4,47,5,
+A078,Wiaan Mulder,SA20,2025/26,SEASON_2026,Joburg Super Kings,2025-12-27,2026-01-22,cricsheet,c96f6ac5,VERIFIED,10,137,9,
+A079,Will Sutherland,Big Bash League,2025/26,SEASON_2026,Melbourne Renegades,2025-12-15,2026-01-17,cricsheet,bc2d4f2e,HIGH,10,120,7,
+A080,Kuldeep Sen,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Bundelkhand Bulls,,,state_league,https://www.ipl.com/player/kuldeep-sen,VERIFIED,5,14,6,dismissals_derived_from_rounded_average
+A081,Mahli Beardman,T20 Internationals,2026,SEASON_2026,Australia,2026-01-29,2026-01-29,cricsheet,b5a12740,VERIFIED,1,,2,
+A081,Mahli Beardman,Big Bash League,2025/26,SEASON_2026,Perth Scorchers,2025-12-14,2026-01-25,cricsheet,b5a12740,VERIFIED,11,0,13,
+A082,Riley Meredith,T20 Internationals,2026,SEASON_2026,Australia,2026-11-21,2026-12-02,cricsheet,64775749,VERIFIED,5,1,8,
+A082,Riley Meredith,Vitality Blast,calendar_2026,SEASON_2026,Somerset,2026-06-26,2026-07-18,cricsheet,64775749,VERIFIED,8,11,14,
+A082,Riley Meredith,Pakistan Super League,2026,SEASON_2026,Hyderabad Kingsmen,2026-03-26,2026-04-01,cricsheet,64775749,VERIFIED,3,22,5,
+A082,Riley Meredith,Big Bash League,2025/26,SEASON_2026,Hobart Hurricanes,2025-12-16,2026-01-23,cricsheet,64775749,VERIFIED,12,4,14,
+A083,Shamar Joseph,ILT20 (2026/27),2026/27,SEASON_2026,Gulf Giants,2026-11-24,2026-11-24,cricsheet,97290faf,VERIFIED,1,,3,
+A083,Shamar Joseph,T20 Internationals,2026,SEASON_2026,West Indies,2026-01-31,2026-10-17,cricsheet,97290faf,VERIFIED,16,11,24,
+A083,Shamar Joseph,Caribbean Premier League,2026,SEASON_2026,Guyana Amazon Warriors,2026-08-13,2026-09-18,cricsheet,97290faf,VERIFIED,11,12,13,
+A084,Shivam Mavi,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttar Pradesh,2026-11-22,2026-11-24,cricsheet,c38d3503,VERIFIED,2,19,3,
+A085,Sonny Baker,T20 Internationals,2026,SEASON_2026,England,2026-09-15,2026-09-19,cricsheet,78c12883,VERIFIED,3,,6,
+A085,Sonny Baker,The Hundred,2026,SEASON_2026,Manchester Super Giants,2026-07-23,2026-08-16,cricsheet,78c12883,VERIFIED,9,2,13,
+A085,Sonny Baker,Vitality Blast,calendar_2026,SEASON_2026,Hampshire,2026-06-26,2026-07-18,cricsheet,78c12883,VERIFIED,8,3,21,
+A086,Spencer Johnson,T20 Internationals,2026,SEASON_2026,Australia,2026-06-17,2026-12-02,cricsheet,83c3e8e3,VERIFIED,5,0,7,
+A086,Spencer Johnson,IPL 2026,2026,SEASON_2026,Chennai Super Kings,2026-05-15,2026-05-21,cricsheet,83c3e8e3,VERIFIED,3,0,2,
+A087,Umran Malik,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jammu & Kashmir,2026-11-14,2026-11-14,cricsheet,81c08fa3,VERIFIED,1,,1,
+A088,Aaryavir Sehwag,Delhi Premier League 2026,2026,SEASON_2026,West Delhi Lions,,,state_league,https://www.ipl.com/player/aaryavir-sehwag,VERIFIED,2,24,,dismissals_derived_from_rounded_average
+A089,Abhinav Manohar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Karnataka,2026-11-14,2026-11-24,cricsheet,0890552f,VERIFIED,3,28,1,
+A089,Abhinav Manohar,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Hubli Tigers,,,state_league,https://www.ipl.com/player/abhinav-manohar,VERIFIED,10,189,,dismissals_derived_from_rounded_average
+A090,Ashwin Hebbar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Andhra,2026-11-14,2026-12-06,cricsheet,b11d8647,VERIFIED,11,305,,
+A090,Ashwin Hebbar,Andhra Premier League 2026,2026,SEASON_2026,Vijayawada Sunshiners,,,state_league,Andhra Premier League 2026:ashwin hebbar,VERIFIED,9,560,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A091,Atharva Taide,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Vidarbha,2026-11-14,2026-12-04,cricsheet,1ac746c8,VERIFIED,8,493,,
+A091,Atharva Taide,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Bharat Rangers,,,state_league,https://www.ipl.com/player/atharva-taide,VERIFIED,9,276,0,dismissals_derived_from_rounded_average
+A092,Balasubramaniam Sachin,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Tamil Nadu,2026-11-14,2026-11-26,cricsheet,248dec76,VERIFIED,7,282,,
+A092,Balasubramaniam Sachin,Tamil Nadu Premier League 2026,2026,SEASON_2026,VIDA Kovai Kings,,,state_league,https://www.ipl.com/player/balasubramaniam-sachin,VERIFIED,6,347,,dismissals_derived_from_rounded_average
+A093,Kodimela Himateja,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Hyderabad (India),2026-11-14,2026-11-26,cricsheet,7bdcc4d2,VERIFIED,6,315,1,
+A093,Kodimela Himateja,TG20 League 2026,2026,SEASON_2026,,,,state_league,TG20 League 2026:kodimela himateja,VERIFIED,8,462,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average
+A094,Shikhar Mohan,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jharkhand,2026-11-14,2026-11-26,cricsheet,fbfa9af0,VERIFIED,7,184,,
+A094,Shikhar Mohan,Jharkhand T20 League 2026,2026,SEASON_2026,RT,,,state_league,Jharkhand T20 League 2026:shikhar mohan,VERIFIED,9,322,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average;sanitized_rank_column_from_not_outs
+A095,Vihaan Malhotra,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-14,2026-11-26,cricsheet,ab302ce2,VERIFIED,7,242,0,
+A095,Vihaan Malhotra,Sher-E-Punjab T20 2026,2026,SEASON_2026,Fazilka Falcons,,,state_league,https://www.ipl.com/player/vihaan-malhotra,VERIFIED,8,256,4,dismissals_derived_from_rounded_average
+A096,Emanjot Singh Chahal,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-24,2026-12-04,cricsheet,1a4900b4,VERIFIED,4,1,6,
+A096,Emanjot Singh Chahal,Sher-E-Punjab T20 2026,2026,SEASON_2026,Jalandhar Warriors,,,state_league,https://www.ipl.com/player/emanjot-singh-chahal,VERIFIED,9,38,11,dismissals_derived_from_rounded_average
+A097,Karan Lal,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Bengal,2026-11-14,2026-11-26,cricsheet,72147266,VERIFIED,7,219,6,
+A097,Karan Lal,Bengal Pro T20 League 2026,2026,SEASON_2026,Servotech Siliguri Strikers,,,state_league,https://www.ipl.com/player/karan-lal,VERIFIED,8,396,11,dismissals_derived_from_rounded_average
+A098,Mangesh Yadav,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Madhya Pradesh,2026-11-26,2026-11-26,cricsheet,721906a8,VERIFIED,1,1,0,
+A098,Mangesh Yadav,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Gwalior Cheetahs,,,state_league,https://www.ipl.com/player/mangesh-yadav,VERIFIED,6,56,4,dismissals_derived_from_rounded_average
+A099,Md Kounain Quraishi,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jharkhand,2026-11-14,2026-11-26,cricsheet,26d4bd85,VERIFIED,7,80,2,
+A100,Nachiket Bhute,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Vidarbha,2026-11-14,2026-12-04,cricsheet,5f06c5a8,VERIFIED,8,75,13,
+A100,Nachiket Bhute,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Bharat Rangers,,,state_league,https://www.ipl.com/player/nachiket-bhute,VERIFIED,9,39,11,dismissals_derived_from_rounded_average
+A101,Samant Jakhar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Haryana,2026-11-14,2026-11-26,cricsheet,ec181c76,HIGH,7,98,8,
+A102,Sanvir Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-14,2026-11-30,cricsheet,b0f2baf4,VERIFIED,5,57,1,
+A102,Sanvir Singh,Sher-E-Punjab T20 2026,2026,SEASON_2026,Fazilka Falcons,,,state_league,https://www.ipl.com/player/sanvir-singh,VERIFIED,8,377,0,dismissals_derived_from_rounded_average
+A103,Yudhvir Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jammu & Kashmir,2026-11-14,2026-11-20,cricsheet,4885bbe6,VERIFIED,4,44,4,
+A104,Andries Gous,ILT20 (2026/27),2026/27,SEASON_2026,Desert Vipers,2026-11-21,2026-12-06,cricsheet,d1305df0,VERIFIED,8,165,,
+A104,Andries Gous,Caribbean Premier League,2026,SEASON_2026,St Lucia Kings,2026-08-09,2026-08-19,cricsheet,d1305df0,VERIFIED,4,113,,
+A104,Andries Gous,Major League Cricket,calendar_2026,SEASON_2026,Washington Freedom,2026-06-19,2026-07-18,cricsheet,d1305df0,VERIFIED,13,547,,
+A104,Andries Gous,Pakistan Super League,2026,SEASON_2026,Islamabad United,2026-03-28,2026-04-02,cricsheet,d1305df0,VERIFIED,2,13,,
+A104,Andries Gous,T20 Internationals,2026,SEASON_2026,United States of America,2026-02-07,2026-02-10,cricsheet,d1305df0,VERIFIED,2,19,,
+A104,Andries Gous,ILT20 (2025/26),2025/26,SEASON_2026,Desert Vipers,2025-12-02,2025-12-30,cricsheet,d1305df0,VERIFIED,6,228,,
+A105,Aryan Juyal,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttar Pradesh,2026-11-14,2026-11-26,cricsheet,5f2732f7,VERIFIED,7,197,,
+A105,Aryan Juyal,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/aryan-juyal/93496/,VERIFIED,8,109,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A106,Harvansh Pangalia,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Saurashtra,2026-11-14,2026-11-26,cricsheet,75a16532,VERIFIED,7,193,,
+A107,Harvik Desai,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Saurashtra,2026-11-14,2026-11-26,cricsheet,9c86350f,VERIFIED,7,194,,
+A108,Kunal Chandela,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttarakhand,2026-11-14,2026-11-26,cricsheet,d38c03d4,VERIFIED,6,138,0,
+A108,Kunal Chandela,Uttarakhand Premier League 2026,2026,SEASON_2026,Dehradun Warriors,,,state_league,Uttarakhand Premier League 2026:kunal chandela,VERIFIED,7,235,0,dismissals_derived_from_rounded_average
+A109,Kunal Singh Rathore,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Rajasthan,2026-11-14,2026-12-04,cricsheet,e3851766,VERIFIED,10,203,,
+A110,Robin Minz,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jharkhand,2026-11-14,2026-11-16,cricsheet,bafd0398,VERIFIED,2,9,,
+A110,Robin Minz,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-04-29,2026-05-02,cricsheet,bafd0398,VERIFIED,2,6,,
+A110,Robin Minz,Jharkhand T20 League 2026,2026,SEASON_2026,KSK,,,state_league,Jharkhand T20 League 2026:robin minz,VERIFIED,9,202,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average;sanitized_rank_column_from_not_outs
+A111,Ruchit Ahir,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Saurashtra,2026-11-14,2026-11-26,cricsheet,a24c3894,VERIFIED,7,61,,
+A112,Chetan Sakariya,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Saurashtra,2026-11-14,2026-11-26,cricsheet,2cdce1be,VERIFIED,7,23,11,
+A113,Harsh Raj,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jharkhand,2026-11-14,2026-11-24,cricsheet,18582dcd,VERIFIED,5,8,9,
+A113,Harsh Raj,Jharkhand T20 League 2026,2026,SEASON_2026,KSK,,,state_league,Jharkhand T20 League 2026:harsh raj,VERIFIED,8,,11,sanitized_rank_column_from_not_outs
+A114,Ishant Sharma,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Delhi,2026-11-14,2026-11-30,cricsheet,5bb1a1c4,VERIFIED,6,5,1,
+A115,M Nidheesh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Keralam,2026-11-14,2026-12-04,cricsheet,96513a65,VERIFIED,10,29,20,
+A115,M Nidheesh,Kerala Cricket League 2026,2026,SEASON_2026,Aries Kollam Sailors,,,state_league,https://www.ipl.com/player/md-nidheesh,VERIFIED,5,0,4,
+A116,Rishabh Rajput,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/rishabh-rajput/111003/,VERIFIED,4,,8,
+A117,Safvan Patel,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Baroda,2026-11-14,2026-12-06,cricsheet,6d797d07,VERIFIED,8,1,10,
+A117,Safvan Patel,Baroda Premier League 2026,2026,SEASON_2026,Alembic Warriors,,,state_league,Baroda Premier League 2026:safvan patel,VERIFIED,11,1,24,
+A118,Simarjeet Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Delhi,2026-11-16,2026-12-02,cricsheet,30df8c66,VERIFIED,5,0,3,
+A118,Simarjeet Singh,Delhi Premier League 2026,2026,SEASON_2026,East Delhi Riders,,,state_league,https://www.ipl.com/player/simarjeet-singh,VERIFIED,9,37,12,dismissals_derived_from_rounded_average
+A119,Vivek Shelar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Maharashtra,2026-11-18,2026-11-26,cricsheet,386a79ff,VERIFIED,5,0,12,
+A120,Amit Kumar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jharkhand,2026-11-26,2026-11-26,cricsheet,d0487eb9,VERIFIED,1,,3,
+A121,Jhathavedh Subramanyan,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Tamil Nadu,2026-11-26,2026-11-26,cricsheet,eb19d010,VERIFIED,1,,1,
+A121,Jhathavedh Subramanyan,Tamil Nadu Premier League 2026,2026,SEASON_2026,VIDA Kovai Kings,,,state_league,https://www.ipl.com/player/jhatavedh-subramanyan,VERIFIED,6,0,9,
+A122,Karthik B Nair,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Keralam,2026-11-14,2026-12-04,cricsheet,3dc70ddd,VERIFIED,10,22,13,
+A122,Karthik B Nair,Kerala Cricket League 2026,2026,SEASON_2026,Kochi Blue Tigers,,,state_league,Kerala Cricket League 2026:karthik b nair,VERIFIED,10,90,10,dismissals_derived_from_rounded_average
+A125,Rohan Bhutra,Tamil Nadu Premier League 2026,2026,SEASON_2026,Siechem Madurai Panthers,,,state_league,https://www.ipl.com/player/rohan-bhutra,VERIFIED,4,36,4,dismissals_derived_from_rounded_average
+A126,Vignesh Puthur,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Keralam,2026-11-22,2026-11-22,cricsheet,1e030637,VERIFIED,1,,0,
+A126,Vignesh Puthur,Kerala Cricket League 2026,2026,SEASON_2026,Calicut Globstars,,,state_league,https://www.ipl.com/player/vignesh-puthur,VERIFIED,8,6,8,
+A127,Vishal Nishad,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/vishal-nishad/141906/,VERIFIED,6,,7,
+A128,Daniel Sams,Caribbean Premier League,2026,SEASON_2026,Barbados Tridents,2026-08-11,2026-09-16,cricsheet,caf69bf7,VERIFIED,10,41,15,
+A128,Daniel Sams,Vitality Blast,calendar_2026,SEASON_2026,Somerset,2026-05-22,2026-07-18,cricsheet,caf69bf7,VERIFIED,14,143,20,
+A128,Daniel Sams,Pakistan Super League,2026,SEASON_2026,Lahore Qalandars,2026-04-17,2026-04-25,cricsheet,caf69bf7,VERIFIED,5,85,2,
+A128,Daniel Sams,Big Bash League,2025/26,SEASON_2026,Sydney Thunder,2025-12-16,2026-01-16,cricsheet,caf69bf7,VERIFIED,10,89,12,
+A129,David Wiese,ILT20 (2026/27),2026/27,SEASON_2026,Gulf Giants,2026-11-22,2026-12-05,cricsheet,aa8d28ae,VERIFIED,7,72,5,
+A129,David Wiese,Lanka Premier League,2026,SEASON_2026,Jaffna Kings,2026-07-17,2026-07-26,cricsheet,aa8d28ae,VERIFIED,5,47,2,
+A129,David Wiese,SA20,2025/26,SEASON_2026,Durban's Super Giants,2025-12-26,2026-01-13,cricsheet,aa8d28ae,VERIFIED,6,33,4,
+A130,Matthew Forde,T20 Internationals,2026,SEASON_2026,West Indies,2026-01-27,2026-10-06,cricsheet,83d17bbc,VERIFIED,13,55,10,
+A130,Matthew Forde,Caribbean Premier League,2026,SEASON_2026,St Lucia Kings,2026-08-09,2026-09-09,cricsheet,83d17bbc,VERIFIED,10,68,16,
+A130,Matthew Forde,ILT20 (2025/26),2025/26,SEASON_2026,Gulf Giants,2025-12-04,2025-12-18,cricsheet,83d17bbc,VERIFIED,3,7,1,
+A131,Mohammad Nabi,ILT20 (2026/27),2026/27,SEASON_2026,Sharjah Warriorz,2026-11-22,2026-12-08,cricsheet,62af8546,VERIFIED,8,119,1,
+A131,Mohammad Nabi,Caribbean Premier League,2026,SEASON_2026,Guyana Amazon Warriors,2026-08-13,2026-09-08,cricsheet,62af8546,VERIFIED,7,73,13,
+A131,Mohammad Nabi,Bangladesh Premier League,2025/26,SEASON_2026,Noakhali Express,2026-01-05,2026-01-11,cricsheet,62af8546,VERIFIED,5,95,4,
+A131,Mohammad Nabi,ILT20 (2025/26),2025/26,SEASON_2026,Dubai Capitals,2025-12-02,2026-01-01,cricsheet,62af8546,VERIFIED,10,157,12,
+A132,Nqobani Mokoena,T20 Internationals,2026,SEASON_2026,South Africa,2026-03-15,2026-09-06,cricsheet,201facae,VERIFIED,6,26,6,
+A132,Nqobani Mokoena,SA20,2025/26,SEASON_2026,Paarl Royals,2025-12-27,2026-01-23,cricsheet,201facae,VERIFIED,10,4,13,
+A133,Roston Chase,T20 Internationals,2026,SEASON_2026,West Indies,2026-01-27,2026-10-17,cricsheet,3feda4fa,VERIFIED,16,165,13,
+A133,Roston Chase,Caribbean Premier League,2026,SEASON_2026,St Lucia Kings,2026-08-09,2026-09-09,cricsheet,3feda4fa,VERIFIED,10,120,15,
+A133,Roston Chase,SA20,2025/26,SEASON_2026,Pretoria Capitals,2025-12-27,2026-01-25,cricsheet,3feda4fa,VERIFIED,6,52,4,
+A134,Adam Milne,ILT20 (2026/27),2026/27,SEASON_2026,Sharjah Warriorz,2026-11-22,2026-12-06,cricsheet,350bb1b1,VERIFIED,7,11,8,
+A134,Adam Milne,T20 Internationals,2026,SEASON_2026,New Zealand,2026-10-22,2026-11-01,cricsheet,350bb1b1,VERIFIED,4,1,6,
+A134,Adam Milne,The Hundred,2026,SEASON_2026,London Spirit,2026-07-23,2026-08-12,cricsheet,350bb1b1,VERIFIED,8,5,8,
+A134,Adam Milne,Major League Cricket,calendar_2026,SEASON_2026,Texas Super Kings,2026-06-18,2026-07-11,cricsheet,350bb1b1,VERIFIED,8,9,10,
+A134,Adam Milne,IPL 2026,2026,SEASON_2026,Rajasthan Royals,2026-05-17,2026-05-17,cricsheet,350bb1b1,VERIFIED,1,2,0,
+A134,Adam Milne,SA20,2025/26,SEASON_2026,Sunrisers Eastern Cape,2025-12-27,2026-01-18,cricsheet,350bb1b1,VERIFIED,8,6,11,
+A135,Blessing Muzarabani,ILT20 (2026/27),2026/27,SEASON_2026,Gulf Giants,2026-11-22,2026-12-03,cricsheet,449f4e3c,VERIFIED,2,,2,
+A135,Blessing Muzarabani,T20 Internationals,2026,SEASON_2026,Zimbabwe,2026-02-09,2026-09-06,cricsheet,449f4e3c,VERIFIED,16,15,24,
+A135,Blessing Muzarabani,IPL 2026,2026,SEASON_2026,Kolkata Knight Riders,2026-03-29,2026-04-02,cricsheet,449f4e3c,VERIFIED,2,,4,
+A136,Dilshan Madushanka,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-02-19,2026-09-19,cricsheet,de7d833e,VERIFIED,7,0,5,
+A136,Dilshan Madushanka,Lanka Premier League,2026,SEASON_2026,Jaffna Kings,2026-07-17,2026-08-05,cricsheet,de7d833e,VERIFIED,9,4,14,
+A136,Dilshan Madushanka,IPL 2026,2026,SEASON_2026,Sunrisers Hyderabad,2026-04-21,2026-04-21,cricsheet,de7d833e,VERIFIED,1,,1,
+A137,Fazalhaq Farooqi,ILT20 (2026/27),2026/27,SEASON_2026,MI Emirates,2026-11-21,2026-12-07,cricsheet,e9c7f0d0,VERIFIED,8,0,5,
+A137,Fazalhaq Farooqi,Lanka Premier League,2026,SEASON_2026,Dambulla Sixers,2026-07-21,2026-07-25,cricsheet,e9c7f0d0,VERIFIED,3,,6,
+A137,Fazalhaq Farooqi,Vitality Blast,calendar_2026,SEASON_2026,Glamorgan,2026-05-22,2026-05-23,cricsheet,e9c7f0d0,VERIFIED,2,,6,
+A137,Fazalhaq Farooqi,ILT20 (2025/26),2025/26,SEASON_2026,MI Emirates,2025-12-04,2026-01-04,cricsheet,e9c7f0d0,VERIFIED,11,,14,
+A138,Gerald Coetzee,T20 Internationals,2026,SEASON_2026,South Africa,2026-03-15,2026-03-25,cricsheet,3204c99f,VERIFIED,5,18,8,
+A138,Gerald Coetzee,SA20,2025/26,SEASON_2026,Durban's Super Giants,2026-01-07,2026-01-17,cricsheet,3204c99f,VERIFIED,3,15,4,
+A139,Ottneil Baartman,Major League Cricket,calendar_2026,SEASON_2026,Seattle Orcas,2026-06-18,2026-07-10,cricsheet,6b9eb501,VERIFIED,9,2,18,
+A139,Ottneil Baartman,T20 Internationals,2026,SEASON_2026,South Africa,2026-03-15,2026-03-25,cricsheet,6b9eb501,VERIFIED,4,0,7,
+A139,Ottneil Baartman,SA20,2025/26,SEASON_2026,Paarl Royals,2025-12-27,2026-01-23,cricsheet,6b9eb501,VERIFIED,9,7,20,
+A140,Umesh Yadav,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-18,2026-12-04,cricsheet,cc1e8c68,VERIFIED,7,0,6,
+A140,Umesh Yadav,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Nagpur Heroz,,,state_league,https://www.ipl.com/player/umesh-yadav,VERIFIED,8,6,11,
+A142,Ajay Mandal,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Chhattisgarh,2026-11-14,2026-11-26,cricsheet,31ee319e,VERIFIED,6,156,3,
+A143,Aman Mokhade,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Vidarbha,2026-11-26,2026-12-02,cricsheet,e2f3201a,VERIFIED,2,69,1,
+A143,Aman Mokhade,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Nagpur Heroz,,,state_league,https://www.ipl.com/player/aman-mokhade,VERIFIED,6,215,,dismissals_derived_from_rounded_average
+A144,Ankit Kumar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Haryana,2026-11-14,2026-11-26,cricsheet,9765545f,VERIFIED,7,317,,
+A145,Anmolpreet Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-14,2026-12-04,cricsheet,1399b39c,VERIFIED,9,240,,
+A145,Anmolpreet Singh,Sher-E-Punjab T20 2026,2026,SEASON_2026,Mohali Kings,,,state_league,https://www.ipl.com/player/anmolpreet-singh,VERIFIED,9,497,0,dismissals_derived_from_rounded_average
+A146,Jay Jain,Mumbai T20 League 2026,2026,SEASON_2026,Bandra Blasters,,,state_league,Mumbai T20 League 2026:jay jain,VERIFIED,5,173,,dismissals_derived_from_rounded_average
+A147,Manan Vohra,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Chandigarh,2026-11-14,2026-11-26,cricsheet,c03e2850,VERIFIED,7,130,,
+A148,Paul Walter,ILT20 (2026/27),2026/27,SEASON_2026,Sharjah Warriorz,2026-11-22,2026-12-08,cricsheet,57590dbb,HIGH,8,361,4,
+A148,Paul Walter,The Hundred,2026,SEASON_2026,Manchester Super Giants,2026-08-05,2026-08-16,cricsheet,57590dbb,HIGH,5,247,2,
+A148,Paul Walter,Vitality Blast,calendar_2026,SEASON_2026,Essex,2026-05-22,2026-07-15,cricsheet,57590dbb,HIGH,13,382,0,
+A149,Rahul Kumar,Sher-E-Punjab T20 2026,2026,SEASON_2026,Amritsar Soormas,,,state_league,Sher-E-Punjab T20 2026:rahul kumar,VERIFIED,10,273,,dismissals_derived_from_rounded_average
+A150,Arjun Rajput,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-16,2026-11-16,cricsheet,ba87f6ab,VERIFIED,1,0,1,
+A150,Arjun Rajput,Sher-E-Punjab T20 2026,2026,SEASON_2026,Ludhiana Lions,,,state_league,Sher-E-Punjab T20 2026:arjun rajput,VERIFIED,7,288,4,dismissals_derived_from_rounded_average
+A151,Ayush Vartak,Mumbai T20 League 2026,2026,SEASON_2026,North Mumbai Panthers,,,state_league,https://www.ipl.com/player/ayush-vartak,VERIFIED,6,154,,dismissals_derived_from_rounded_average
+A152,Deepesh Devendran,Tamil Nadu Premier League 2026,2026,SEASON_2026,Siechem Madurai Panthers,,,state_league,https://www.ipl.com/player/deepesh-devendran,VERIFIED,6,3,5,dismissals_derived_from_rounded_average
+A153,Kartik Yadav,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttar Pradesh,2026-11-26,2026-11-26,cricsheet,3f906330,VERIFIED,1,,1,
+A153,Kartik Yadav,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/kartik-yadav/120432/,VERIFIED,11,59,10,source_table_capped_at_80
+A154,Mohit Ulva,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Saurashtra,2026-11-22,2026-11-26,cricsheet,f301c88c,VERIFIED,2,30,4,
+A155,R S Ambrish,Tamil Nadu Premier League 2026,2026,SEASON_2026,VIDA Kovai Kings,,,state_league,https://www.ipl.com/player/rs-ambrish,VERIFIED,6,40,5,dismissals_derived_from_rounded_average
+A156,Tripuresh Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Madhya Pradesh,2026-11-14,2026-11-24,cricsheet,3c29632a,VERIFIED,6,24,8,
+A156,Tripuresh Singh,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Chamble Ghariyals,,,state_league,https://www.ipl.com/player/tripuresh-singh,VERIFIED,10,210,16,dismissals_derived_from_rounded_average
+A157,Varun Bisht,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Vidarbha,2026-11-14,2026-12-04,cricsheet,c489ef5c,VERIFIED,8,81,2,
+A157,Varun Bisht,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Bharat Rangers,,,state_league,Vidarbha Pro T20 League 2026:varun bisht,VERIFIED,9,258,3,dismissals_derived_from_rounded_average
+A158,Abhishek Pathak,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Bundelkhand Bulls,,,state_league,https://www.ipl.com/player/abhishek-pathak,VERIFIED,9,243,0,dismissals_derived_from_rounded_average
+A161,Athish SR,Tamil Nadu Premier League 2026,2026,SEASON_2026,Nellai Royal Kings,,,state_league,https://www.ipl.com/player/athish-sr,VERIFIED,6,158,,dismissals_derived_from_rounded_average
+A162,Dinesh Bana,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Haryana,2026-11-14,2026-11-22,cricsheet,224fe44d,VERIFIED,5,57,,
+A163,Hardik Tamore,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Mumbai,2026-11-14,2026-12-04,cricsheet,3082eac3,VERIFIED,7,183,,
+A163,Hardik Tamore,Mumbai T20 League 2026,2026,SEASON_2026,North Mumbai Panthers,,,state_league,https://www.ipl.com/player/hardik-tamore,VERIFIED,6,207,,dismissals_derived_from_rounded_average
+A164,Rituraj Sharma,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/rituraj-sharma/134230/,VERIFIED,12,144,,source_table_capped_at_80
+A165,Tushar Raheja,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Tamil Nadu,2026-11-14,2026-11-26,cricsheet,cd649e47,VERIFIED,6,51,,
+A165,Tushar Raheja,Tamil Nadu Premier League 2026,2026,SEASON_2026,IDream Tiruppur Tamizhans,,,state_league,https://www.ipl.com/player/tushar-raheja,VERIFIED,6,344,,dismissals_derived_from_rounded_average
+A166,Jakeem Pollard,Caribbean Premier League,2026,SEASON_2026,Barbados Tridents,2026-09-05,2026-09-16,cricsheet,038b810c,HIGH,5,0,4,
+A167,KM Asif,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Keralam,2026-11-14,2026-12-04,cricsheet,798cc28e,VERIFIED,10,0,9,
+A167,KM Asif,Kerala Cricket League 2026,2026,SEASON_2026,Kochi Blue Tigers,,,state_league,https://www.ipl.com/player/km-asif,VERIFIED,6,0,6,
+A168,Kuldip Yadav,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Mizoram,2026-11-14,2026-11-26,cricsheet,030f3089,VERIFIED,7,4,8,
+A169,Navpreet Singh,Sher-E-Punjab T20 2026,2026,SEASON_2026,Fazilka Falcons,,,state_league,Sher-E-Punjab T20 2026:navpreet singh,VERIFIED,6,28,7,dismissals_derived_from_rounded_average
+A170,Pranav Ragavendra,Tamil Nadu Premier League 2026,2026,SEASON_2026,IDream Tiruppur Tamizhans,,,state_league,https://www.ipl.com/player/pranav-ragavendra,VERIFIED,1,0,1,
+A171,Sahil Bhaskar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Punjab,2026-11-14,2026-11-16,cricsheet,2098d644,VERIFIED,2,0,2,
+A171,Sahil Bhaskar,Sher-E-Punjab T20 2026,2026,SEASON_2026,Ludhiana Lions,,,state_league,Sher-E-Punjab T20 2026:sahil bhaskar,VERIFIED,10,14,20,
+A172,Sayan Ghosh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Bengal,2026-11-14,2026-11-26,cricsheet,d4b8ea98,VERIFIED,7,1,13,
+A172,Sayan Ghosh,Bengal Pro T20 League 2026,2026,SEASON_2026,Kolkata Royal Tigers,,,state_league,https://www.ipl.com/player/sayan-ghosh,VERIFIED,6,4,5,
+A173,Tom Balkin,Big Bash League,2025/26,SEASON_2026,Brisbane Heat,2025-12-27,2026-01-10,cricsheet,61c4f340,HIGH,5,10,6,
+A175,Jassinder Singh,Sher-E-Punjab T20 2026,2026,SEASON_2026,Ludhiana Lions,,,state_league,https://www.ipl.com/player/jassinder-singh,VERIFIED,8,23,3,dismissals_derived_from_rounded_average
+A177,Jishan Adil,Pondicherry Premier League 2026,2026,SEASON_2026,Villianur Mohit Kings,,,state_league,Pondicherry Premier League 2026:jishan adil,VERIFIED,3,0,8,
+A179,Mayur Patel,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Chamble Ghariyals,,,state_league,Madhya Pradesh T20 League 2026:mayur singh patel,VERIFIED,10,33,12,dismissals_derived_from_rounded_average
+A181,Tejpreet Singh,Sher-E-Punjab T20 2026,2026,SEASON_2026,Mohali Kings,,,state_league,Sher-E-Punjab T20 2026:tejpreet singh,VERIFIED,9,1,11,dismissals_derived_from_rounded_average
+A182,Chris Green,Caribbean Premier League,2026,SEASON_2026,Barbados Tridents,2026-08-11,2026-09-16,cricsheet,19b9f399,VERIFIED,11,143,7,
+A182,Chris Green,Vitality Blast,calendar_2026,SEASON_2026,Lancashire,2026-05-22,2026-05-29,cricsheet,19b9f399,VERIFIED,3,76,3,
+A182,Chris Green,Pakistan Super League,2026,SEASON_2026,Islamabad United,2026-04-02,2026-05-01,cricsheet,19b9f399,VERIFIED,10,69,8,
+A182,Chris Green,SA20,2025/26,SEASON_2026,Sunrisers Eastern Cape,2026-01-18,2026-01-25,cricsheet,19b9f399,VERIFIED,4,1,4,
+A182,Chris Green,Big Bash League,2025/26,SEASON_2026,Sydney Thunder,2025-12-16,2026-01-16,cricsheet,19b9f399,VERIFIED,10,84,4,
+A183,Dunith Wellalage,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-02-01,2026-10-09,cricsheet,736123bb,VERIFIED,13,163,14,
+A183,Dunith Wellalage,Lanka Premier League,2026,SEASON_2026,Jaffna Kings,2026-07-17,2026-08-08,cricsheet,736123bb,VERIFIED,10,162,14,
+A183,Dunith Wellalage,Pakistan Super League,2026,SEASON_2026,Lahore Qalandars,2026-04-11,2026-04-11,cricsheet,736123bb,VERIFIED,1,20,0,
+A184,Eathan Bosch,T20 Internationals,2026,SEASON_2026,South Africa,2026-08-29,2026-09-06,cricsheet,28d6c44d,VERIFIED,4,11,3,
+A184,Eathan Bosch,Vitality Blast,calendar_2026,SEASON_2026,Middlesex,2026-05-22,2026-07-12,cricsheet,28d6c44d,VERIFIED,9,134,7,
+A184,Eathan Bosch,SA20,2025/26,SEASON_2026,Durban's Super Giants,2025-12-26,2026-01-17,cricsheet,28d6c44d,VERIFIED,6,15,7,
+A185,Jason Smith,T20 Internationals,2026,SEASON_2026,South Africa,2026-01-27,2026-03-25,cricsheet,91cd48e0,VERIFIED,9,87,,
+A185,Jason Smith,SA20,2025/26,SEASON_2026,MI Cape Town,2025-12-26,2026-01-18,cricsheet,91cd48e0,VERIFIED,10,99,,
+A186,Zak Foulkes,T20 Internationals,2026,SEASON_2026,New Zealand,2026-01-23,2026-03-25,cricsheet,30f92334,VERIFIED,5,40,4,
+A187,Billy Stanlake,T20 Internationals,2026,SEASON_2026,Australia,2026-11-27,2026-11-27,cricsheet,6834d1f2,VERIFIED,1,0,0,
+A187,Billy Stanlake,Big Bash League,2025/26,SEASON_2026,Hobart Hurricanes,2025-12-16,2026-01-23,cricsheet,6834d1f2,VERIFIED,5,8,5,
+A188,Dushmantha Chameera,ILT20 (2026/27),2026/27,SEASON_2026,Dubai Capitals,2026-11-22,2026-12-06,cricsheet,327b58d3,VERIFIED,6,0,8,
+A188,Dushmantha Chameera,T20 Internationals,2026,SEASON_2026,Sri Lanka,2026-01-07,2026-10-09,cricsheet,327b58d3,VERIFIED,14,28,23,
+A188,Dushmantha Chameera,Lanka Premier League,2026,SEASON_2026,Dambulla Sixers,2026-07-18,2026-08-02,cricsheet,327b58d3,VERIFIED,8,22,12,
+A188,Dushmantha Chameera,IPL 2026,2026,SEASON_2026,Delhi Capitals,2026-04-27,2026-04-27,cricsheet,327b58d3,VERIFIED,1,0,0,
+A189,Kwena Maphaka,T20 Internationals,2026,SEASON_2026,South Africa,2026-01-27,2026-09-06,cricsheet,107c26fb,VERIFIED,9,,5,
+A189,Kwena Maphaka,SA20,2025/26,SEASON_2026,Durban's Super Giants,2025-12-26,2026-01-17,cricsheet,107c26fb,VERIFIED,7,2,4,
+A190,Lizaad Williams,Lanka Premier League,2026,SEASON_2026,Jaffna Kings,2026-07-17,2026-08-08,cricsheet,a1d95bd8,VERIFIED,8,0,16,
+A190,Lizaad Williams,SA20,2025/26,SEASON_2026,Pretoria Capitals,2025-12-31,2026-01-25,cricsheet,a1d95bd8,VERIFIED,9,4,10,
+A191,Matthew Fisher,T20 Internationals,2026,SEASON_2026,New Zealand,2026-04-27,2026-10-30,cricsheet,7068c81e,VERIFIED,3,,3,
+A191,Matthew Fisher,Super Smash,2025/26,SEASON_2026,Northern Districts,2025-12-26,2026-01-18,cricsheet,7068c81e,VERIFIED,7,1,8,
+A192,Aarya Desai,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Gujarat,2026-11-14,2026-11-26,cricsheet,8053c798,VERIFIED,5,88,,
+A193,Adarsh Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttar Pradesh,2026-11-20,2026-11-26,cricsheet,fe04825d,VERIFIED,4,52,,
+A193,Adarsh Singh,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/adarsh-singh/120433/,VERIFIED,9,286,,source_table_capped_at_80
+A194,Danish Malewar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Vidarbha,2026-11-14,2026-12-04,cricsheet,9e6032fa,VERIFIED,8,167,,
+A194,Danish Malewar,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-04-20,2026-04-23,cricsheet,9e6032fa,VERIFIED,2,2,,
+A194,Danish Malewar,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Bharat Rangers,,,state_league,https://www.ipl.com/player/danish-malewar,VERIFIED,9,236,,dismissals_derived_from_rounded_average
+A195,Parth Choudhary,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Gwalior Cheetahs,,,state_league,https://www.ipl.com/player/parth-chaudhary,HIGH,8,461,,dismissals_derived_from_rounded_average
+A196,Rohan Kunnummal,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Keralam,2026-11-16,2026-12-02,cricsheet,a6004ded,VERIFIED,8,307,,
+A196,Rohan Kunnummal,Kerala Cricket League 2026,2026,SEASON_2026,Calicut Globstars,,,state_league,https://www.ipl.com/player/rohan-kunnummal,VERIFIED,12,475,,dismissals_derived_from_rounded_average
+A198,Salman Nizar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Keralam,2026-11-14,2026-12-04,cricsheet,47ff3985,VERIFIED,10,271,,
+A198,Salman Nizar,Kerala Cricket League 2026,2026,SEASON_2026,Calicut Globstars,,,state_league,https://www.ipl.com/player/salman-nizar,VERIFIED,12,306,,dismissals_derived_from_rounded_average
+A199,Yajas Sharma,Delhi Premier League 2026,2026,SEASON_2026,Outer Delhi Warriors,,,state_league,https://www.ipl.com/player/yajas-sharma,VERIFIED,10,365,,dismissals_derived_from_rounded_average
+A200,Aman Bhadoriya,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Chamble Ghariyals,,,state_league,https://www.ipl.com/player/aman-bhadoriya,VERIFIED,10,162,11,dismissals_derived_from_rounded_average
+A201,Arjun Azad,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Chandigarh,2026-11-14,2026-11-26,cricsheet,05f904a0,VERIFIED,7,174,,
+A202,Aryaman Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Himachal Pradesh,2026-11-14,2026-11-26,cricsheet,29d8f4f5,VERIFIED,7,36,9,
+A203,Maxwell Swaminathan,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Mumbai,2026-11-14,2026-12-04,cricsheet,1a310194,VERIFIED,7,32,9,
+A203,Maxwell Swaminathan,Mumbai T20 League 2026,2026,SEASON_2026,MSC Maratha Royals,,,state_league,https://www.ipl.com/player/maxwell-swaminathan,VERIFIED,7,100,8,dismissals_derived_from_rounded_average
+A204,Pugazhendi Akash,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Puducherry,2026-11-14,2026-11-26,cricsheet,37185bd8,VERIFIED,7,146,3,
+A204,Pugazhendi Akash,Pondicherry Premier League 2026,2026,SEASON_2026,Villianur Mohit Kings,,,state_league,Pondicherry Premier League 2026:pougajendy akash,VERIFIED,12,361,8,dismissals_derived_from_rounded_average
+A205,Ritik Tada,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Madhya Pradesh,2026-11-22,2026-11-26,cricsheet,21b7d47e,VERIFIED,2,11,,
+A205,Ritik Tada,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Jabalpur Lions,,,state_league,https://www.ipl.com/player/ritik-tada,VERIFIED,10,263,2,dismissals_derived_from_rounded_average
+A206,Sunny Sandhu,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Tamil Nadu,2026-11-14,2026-11-26,cricsheet,59de09fb,VERIFIED,4,55,5,
+A206,Sunny Sandhu,Tamil Nadu Premier League 2026,2026,SEASON_2026,Salem Spartans,,,state_league,https://www.ipl.com/player/sunny-sandhu,VERIFIED,3,2,,dismissals_derived_from_rounded_average
+A207,Yash Kadam,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Vidarbha,2026-11-14,2026-12-04,cricsheet,9caa1cad,VERIFIED,8,178,13,
+A207,Yash Kadam,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Pagariya Strikers,,,state_league,https://www.ipl.com/player/yash-kadam,VERIFIED,10,276,14,dismissals_derived_from_rounded_average
+A208,Anshuman Hooda,Delhi Premier League 2026,2026,SEASON_2026,South Delhi Superstarz,,,state_league,https://www.ipl.com/player/anshuman-hooda,VERIFIED,10,0,22,
+A209,Arbind Rai,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Mysore Warriors,,,state_league,Maharaja Trophy KSCA T20 2026:arbind kumar rai,VERIFIED,9,0,13,
+A213,Rakshan Readdi,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Hyderabad (India),2026-11-14,2026-11-26,cricsheet,adee5bbd,VERIFIED,6,6,11,
+A214,Vidwath Kaverappa,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Karnataka,2026-11-24,2026-11-26,cricsheet,d4d929b0,VERIFIED,2,,5,
+A214,Vidwath Kaverappa,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Bengaluru Blasters,,,state_league,https://www.ipl.com/player/vidhwath-kaverappa,VERIFIED,11,0,8,
+A215,Vijay Kumar,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/vijay-kumar/144281/,VERIFIED,8,6,7,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A216,Blair Tickner,T20 Internationals,2026,SEASON_2026,New Zealand,2026-11-01,2026-11-01,cricsheet,48ad3373,VERIFIED,1,,2,
+A216,Blair Tickner,Super Smash,2025/26,SEASON_2026,Central Districts,2026-01-16,2026-01-26,cricsheet,48ad3373,VERIFIED,3,,7,
+A217,Jayden Seales,Caribbean Premier League,2026,SEASON_2026,Antigua and Barbuda Falcons,2026-08-07,2026-09-20,cricsheet,ded9ff1e,VERIFIED,10,3,5,
+A217,Jayden Seales,T20 Internationals,2026,SEASON_2026,West Indies,2026-01-27,2026-01-29,cricsheet,ded9ff1e,VERIFIED,2,,0,
+A218,Matthew Potts,The Hundred,2026,SEASON_2026,Sunrisers Leeds,2026-07-21,2026-08-14,cricsheet,894b2d25,VERIFIED,9,18,7,
+A218,Matthew Potts,Vitality Blast,calendar_2026,SEASON_2026,Durham,2026-05-22,2026-07-12,cricsheet,894b2d25,VERIFIED,11,43,19,
+A219,Reece Topley,The Hundred,2026,SEASON_2026,Sunrisers Leeds,2026-08-04,2026-08-04,cricsheet,8db7f47f,VERIFIED,1,,2,
+A219,Reece Topley,Vitality Blast,calendar_2026,SEASON_2026,Surrey,2026-05-22,2026-07-15,cricsheet,8db7f47f,VERIFIED,13,6,20,
+A219,Reece Topley,Big Bash League,2025/26,SEASON_2026,Sydney Thunder,2025-12-16,2025-12-30,cricsheet,8db7f47f,VERIFIED,5,15,5,
+A220,Richard Gleeson,ILT20 (2026/27),2026/27,SEASON_2026,Sharjah Warriorz,2026-11-22,2026-12-01,cricsheet,402f8494,VERIFIED,4,,7,
+A220,Richard Gleeson,The Hundred,2026,SEASON_2026,MI London,2026-07-21,2026-08-12,cricsheet,402f8494,VERIFIED,8,,14,
+A220,Richard Gleeson,Vitality Blast,calendar_2026,SEASON_2026,Warwickshire,2026-06-05,2026-07-12,cricsheet,402f8494,VERIFIED,8,1,11,
+A220,Richard Gleeson,Pakistan Super League,2026,SEASON_2026,Islamabad United,2026-03-28,2026-05-01,cricsheet,402f8494,VERIFIED,9,1,12,
+A220,Richard Gleeson,SA20,2025/26,SEASON_2026,Joburg Super Kings,2025-12-27,2026-01-14,cricsheet,402f8494,VERIFIED,5,1,9,
+A222,Anmol Sharma,Delhi Premier League 2026,2026,SEASON_2026,South Delhi Superstarz,,,state_league,https://www.ipl.com/player/anmol-sharma,VERIFIED,11,414,,dismissals_derived_from_rounded_average
+A223,Matthew de Villiers,SA20,2025/26,SEASON_2026,Joburg Super Kings,2025-12-27,2026-01-22,cricsheet,e9aaf862,HIGH,10,151,,
+A225,Rahul Raj Namala,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttarakhand,2026-11-26,2026-11-26,cricsheet,34aee48b,VERIFIED,1,1,,
+A225,Rahul Raj Namala,Uttarakhand Premier League 2026,2026,SEASON_2026,Nainital Tigers,,,state_league,Uttarakhand Premier League 2026:rahul raj namala,VERIFIED,6,57,,dismissals_derived_from_rounded_average
+A226,Atharva Ankolekar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Mumbai,2026-11-14,2026-12-02,cricsheet,d6cd318e,VERIFIED,8,37,13,
+A226,Atharva Ankolekar,Mumbai T20 League 2026,2026,SEASON_2026,Eagle Thane Strikers,,,state_league,https://www.ipl.com/player/atharva-ankolekar,VERIFIED,5,20,5,dismissals_derived_from_rounded_average
+A228,Dev Lakra,Delhi Premier League 2026,2026,SEASON_2026,Purani Delhi-6,,,state_league,https://www.ipl.com/player/dev-lakra,VERIFIED,11,323,5,dismissals_derived_from_rounded_average
+A229,Eden Apple Tom,Kerala Cricket League 2026,2026,SEASON_2026,Kochi Blue Tigers,,,state_league,https://www.ipl.com/player/eden-apple-tom,VERIFIED,3,8,2,
+A230,Jordan Thompson,ILT20 (2026/27),2026/27,SEASON_2026,MI Emirates,2026-11-24,2026-12-07,cricsheet,1d2f290a,HIGH,3,42,2,
+A230,Jordan Thompson,The Hundred,2026,SEASON_2026,Birmingham Phoenix,2026-08-07,2026-08-12,cricsheet,1d2f290a,HIGH,3,48,3,
+A230,Jordan Thompson,Vitality Blast,calendar_2026,SEASON_2026,Birmingham Bears; Warwickshire,2026-05-22,2026-07-12,cricsheet,1d2f290a,HIGH,12,78,12,
+A231,Madhav Singh Pathania,Sher-E-Punjab T20 2026,2026,SEASON_2026,Ludhiana Lions,,,state_league,Sher-E-Punjab T20 2026:madhav pathania,VERIFIED,10,178,5,dismissals_derived_from_rounded_average
+A232,Sairaj Patil,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Mumbai,2026-11-14,2026-12-04,cricsheet,79b35258,VERIFIED,8,106,12,
+A232,Sairaj Patil,Mumbai T20 League 2026,2026,SEASON_2026,Eagle Thane Strikers,,,state_league,https://www.ipl.com/player/sairaj-patil,VERIFIED,5,177,1,dismissals_derived_from_rounded_average
+A233,Swapnil Singh,Tamil Nadu Premier League 2026,2026,SEASON_2026,Chepauk Super Gillies,,,state_league,https://www.ipl.com/player/swapnil-singh,VERIFIED,6,132,4,dismissals_derived_from_rounded_average
+A234,Divansh Rawat,Delhi Premier League 2026,2026,SEASON_2026,South Delhi Superstarz,,,state_league,Delhi Premier League 2026:divansh rawat,VERIFIED,10,1,17,
+A236,Jitender Rana,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Himachal Pradesh,2026-11-14,2026-11-20,cricsheet,773340d5,VERIFIED,4,1,3,
+A237,Lalit Yadav,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Odisha,2026-11-14,2026-11-26,cricsheet,e0c30d35,VERIFIED,5,33,4,
+A237,Lalit Yadav,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Pagariya Strikers,,,state_league,Vidarbha Pro T20 League 2026:lalit yadav,HIGH,5,43,8,dismissals_derived_from_rounded_average
+A239,Parush Mandal,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Royal Nimar Eagles,,,state_league,https://www.ipl.com/player/parush-mandal,VERIFIED,10,20,21,dismissals_derived_from_rounded_average
+A240,Dheeraj Kumar,Andhra Premier League 2026,2026,SEASON_2026,Bhimavaram Bulls,,,state_league,https://www.ipl.com/player/w1-dheeraj-kumar,HIGH,9,80,,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A242,Shubham Khajuria,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jammu & Kashmir,2026-11-14,2026-11-26,cricsheet,d8a90827,VERIFIED,7,197,,
+A243,Sumeir Zaveri,Mumbai T20 League 2026,2026,SEASON_2026,Eagle Thane Strikers,,,state_league,Mumbai T20 League 2026:sumeir zaveri,VERIFIED,5,135,,dismissals_derived_from_rounded_average
+A244,Yash Bhatia,Delhi Premier League 2026,2026,SEASON_2026,North Delhi Strikers,,,state_league,https://www.ipl.com/player/yash-bhatia,VERIFIED,9,357,,dismissals_derived_from_rounded_average
+A245,Aman Khan,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Puducherry,2026-11-14,2026-11-26,cricsheet,378daa89,VERIFIED,7,217,5,
+A246,Atit Sheth,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Baroda,2026-11-14,2026-12-06,cricsheet,4312e8f9,VERIFIED,10,59,14,
+A246,Atit Sheth,Baroda Premier League 2026,2026,SEASON_2026,Ami Super Avengers,,,state_league,https://www.ipl.com/player/atit-sheth,VERIFIED,3,47,3,dismissals_derived_from_rounded_average
+A247,Chiragvir Dhindsa,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Chandigarh,2026-11-14,2026-11-26,cricsheet,48b74711,VERIFIED,7,41,6,
+A248,Hrithik Shokeen,Delhi Premier League 2026,2026,SEASON_2026,New Delhi Tigers,,,state_league,https://www.ipl.com/player/hrithik-shokeen,VERIFIED,10,76,8,dismissals_derived_from_rounded_average
+A249,Mayank Rawat,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Delhi,2026-11-20,2026-11-24,cricsheet,2b801189,VERIFIED,2,14,3,
+A249,Mayank Rawat,IPL 2026,2026,SEASON_2026,Mumbai Indians,2026-04-16,2026-04-16,cricsheet,2b801189,VERIFIED,1,0,,
+A249,Mayank Rawat,Delhi Premier League 2026,2026,SEASON_2026,East Delhi Riders,,,state_league,https://www.ipl.com/player/mayank-rawat,VERIFIED,9,144,2,dismissals_derived_from_rounded_average
+A250,Praveen Dubey,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Karnataka,2026-11-14,2026-11-24,cricsheet,ed5a5510,VERIFIED,6,98,0,
+A250,Praveen Dubey,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Bengaluru Blasters,,,state_league,https://www.ipl.com/player/praveen-dubey,VERIFIED,12,350,8,dismissals_derived_from_rounded_average
+A251,Tanush Kotian,Mumbai T20 League 2026,2026,SEASON_2026,North Mumbai Panthers,,,state_league,https://www.ipl.com/player/tanush-kotian,VERIFIED,6,121,1,dismissals_derived_from_rounded_average
+A252,Yuvraj Chaudhary,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttarakhand,2026-11-14,2026-11-26,cricsheet,1730e08e,VERIFIED,5,145,1,
+A252,Yuvraj Chaudhary,Uttarakhand Premier League 2026,2026,SEASON_2026,Haridwar Elmas,,,state_league,https://www.ipl.com/player/yuvraj-chaudhary,VERIFIED,7,276,2,dismissals_derived_from_rounded_average
+A253,Ajay Yadav,Delhi Premier League 2026,2026,SEASON_2026,North Delhi Strikers,,,state_league,https://www.ipl.com/player/w1-ajay-yadav,VERIFIED,9,1,12,
+A254,Gideon Peters,SA20,2025/26,SEASON_2026,Pretoria Capitals,2026-01-07,2026-01-25,cricsheet,360f4e4b,HIGH,7,1,9,
+A255,Harsh Tanna,Mumbai T20 League 2026,2026,SEASON_2026,North Mumbai Panthers,,,state_league,https://www.ipl.com/player/harsh-tanna,VERIFIED,2,0,3,
+A256,Irfan Umair,Mumbai T20 League 2026,2026,SEASON_2026,MSC Maratha Royals,,,state_league,https://www.ipl.com/player/irfan-umair,VERIFIED,7,5,10,dismissals_derived_from_rounded_average
+A257,Sayed Irfan Aftab,Bengal Pro T20 League 2026,2026,SEASON_2026,Rashmi Medinipur Wizards,,,state_league,Bengal Pro T20 League 2026:sayed irfan aftab,VERIFIED,4,0,5,
+A258,Sunil Kumar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jammu & Kashmir,2026-11-14,2026-11-26,cricsheet,a8b0d073,VERIFIED,7,6,4,
+A259,Divyansh Joshi,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Uttar Pradesh,2026-11-14,2026-11-24,cricsheet,989006c5,VERIFIED,6,116,0,
+A259,Divyansh Joshi,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/divyansh-joshi/96518/,VERIFIED,12,234,1,source_table_capped_at_80
+A260,Kartik Siddhu,UP T20 League 2026,2026,SEASON_2026,,,,state_league,https://www.cricketworld.com/cricket/players/kartik-siddhu/120681/,VERIFIED,12,97,13,source_table_capped_at_80
+A261,R Rajkumar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Tamil Nadu,2026-11-14,2026-11-26,cricsheet,bf944ed9,VERIFIED,7,109,5,
+A261,R Rajkumar,Tamil Nadu Premier League 2026,2026,SEASON_2026,Trichy Grand Cholas,,,state_league,Tamil Nadu Premier League 2026:ravi rajkumar,VERIFIED,6,113,5,dismissals_derived_from_rounded_average
+A262,Rajandeep Singh,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Jharkhand,2026-11-14,2026-11-24,cricsheet,9813ef6c,VERIFIED,6,29,2,
+A262,Rajandeep Singh,Jharkhand T20 League 2026,2026,SEASON_2026,RT,,,state_league,Jharkhand T20 League 2026:rajandeep singh,VERIFIED,8,200,,balls_faced_derived_from_rounded_strike_rate;dismissals_derived_from_rounded_average;sanitized_rank_column_from_not_outs
+A263,Sammar Gajjar,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Saurashtra,2026-11-14,2026-11-26,cricsheet,ba19f1be,VERIFIED,7,69,1,
+A264,Shubhang Hegde,Maharaja Trophy KSCA T20 2026,2026,SEASON_2026,Bengaluru Blasters,,,state_league,https://www.ipl.com/player/shubhang-hegde,VERIFIED,12,271,14,dismissals_derived_from_rounded_average
+A266,Yash Dabas,Delhi Premier League 2026,2026,SEASON_2026,North Delhi Strikers,,,state_league,https://www.ipl.com/player/yash-dabas,VERIFIED,8,200,,dismissals_derived_from_rounded_average
+A267,Amshi de Silva,ILT20 (2026/27),2026/27,SEASON_2026,Abu Dhabi Knight Riders,2026-11-29,2026-12-05,cricsheet,dbe38f35,VERIFIED,4,4,4,
+A267,Amshi de Silva,Major League Cricket,calendar_2026,SEASON_2026,Texas Super Kings,2026-06-18,2026-07-12,cricsheet,dbe38f35,VERIFIED,10,19,13,
+A268,Aryan Pandey,Madhya Pradesh T20 League 2026,2026,SEASON_2026,Ujjain Falcons,,,state_league,https://www.ipl.com/player/aryan-pandey,VERIFIED,9,191,9,dismissals_derived_from_rounded_average
+A269,Ashwanth Valthapa,Tamil Nadu Premier League 2026,2026,SEASON_2026,Chepauk Super Gillies,,,state_league,Tamil Nadu Premier League 2026:ashwant valthapa,VERIFIED,6,64,3,dismissals_derived_from_rounded_average
+A270,Harsh Tyagi,Delhi Premier League 2026,2026,SEASON_2026,Outer Delhi Warriors,,,state_league,https://www.ipl.com/player/harsh-tyagi,VERIFIED,10,168,15,dismissals_derived_from_rounded_average
+A272,Mopada Ravikiran,Andhra Premier League 2026,2026,SEASON_2026,Bhimavaram Bulls,,,state_league,https://www.ipl.com/player/mopada-ravikiran,VERIFIED,10,189,7,dismissals_derived_from_rounded_average;source_table_capped_at_80
+A273,Rohit Kumar,Bengal Pro T20 League 2026,2026,SEASON_2026,Shrachi Rarh Tigers,,,state_league,Bengal Pro T20 League 2026:rohit kumar,VERIFIED,8,68,12,dismissals_derived_from_rounded_average
+A274,Yash Rathod,Syed Mushtaq Ali Trophy,2026/27,SEASON_2026,Vidarbha,2026-11-26,2026-11-26,cricsheet,5e941faa,VERIFIED,1,39,,
+A274,Yash Rathod,Vidarbha Pro T20 League 2026,2026,SEASON_2026,Orange Tigers,,,state_league,https://www.ipl.com/player/yash-rathod,VERIFIED,9,92,,dismissals_derived_from_rounded_average
+A275,Ankit Dabas,Delhi Premier League 2026,2026,SEASON_2026,South Delhi Superstarz,,,state_league,Delhi Premier League 2026:ankit dabas,VERIFIED,10,133,13,dismissals_derived_from_rounded_average
+A276,Irfan ul-Haq,Pondicherry Premier League 2026,2026,SEASON_2026,Yanam Royals,,,state_league,Pondicherry Premier League 2026:irfan ul haq,VERIFIED,12,165,17,dismissals_derived_from_rounded_average
+A277,Jitender Pal,Uttarakhand Premier League 2026,2026,SEASON_2026,Rishikesh River Kings,,,state_league,Uttarakhand Premier League 2026:jitender pal,VERIFIED,3,6,4,
+A278,Jonty Sidhu,Delhi Premier League 2026,2026,SEASON_2026,Central Delhi Kings,,,state_league,https://www.ipl.com/player/jonty-sidhu,VERIFIED,11,362,6,dismissals_derived_from_rounded_average
+A279,Pavan Shankar,Pondicherry Premier League 2026,2026,SEASON_2026,Karaikal Kniights,,,state_league,Pondicherry Premier League 2026:pavan shankar,VERIFIED,10,44,8,dismissals_derived_from_rounded_average
+A280,Rohan Rana,Delhi Premier League 2026,2026,SEASON_2026,Purani Delhi-6,,,state_league,https://www.ipl.com/player/rohan-rana,VERIFIED,2,10,,dismissals_derived_from_rounded_average
+A282,Sumit Sharma,Sher-E-Punjab T20 2026,2026,SEASON_2026,Bathinda Royals,,,state_league,Sher-E-Punjab T20 2026:sumit sharma,VERIFIED,8,7,12,dismissals_derived_from_rounded_average

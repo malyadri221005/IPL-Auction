@@ -4,28 +4,13 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
+import {
+  AuthUser,
+  getAuthSession,
+  clearClientAuthState,
+} from '@/lib/auth-client';
 import { disconnectSocket } from '@/lib/socket';
 import { LogOut, LogIn, UserPlus, ChevronDown, History, Users, Trophy } from 'lucide-react';
-
-interface AuthUser {
-  id: string;
-  name: string;
-  email: string;
-}
-
-// Global in-flight deduplicator for /api/auth/me requests across components
-let inFlightAuthPromise: Promise<any> | null = null;
-
-function verifyAuthSession(): Promise<any> {
-  if (!inFlightAuthPromise) {
-    inFlightAuthPromise = apiFetch('/api/auth/me').finally(() => {
-      setTimeout(() => {
-        inFlightAuthPromise = null;
-      }, 500);
-    });
-  }
-  return inFlightAuthPromise;
-}
 
 export const UserNav: React.FC = () => {
   const router = useRouter();
@@ -39,7 +24,7 @@ export const UserNav: React.FC = () => {
 
   const checkAuth = useCallback(async () => {
     try {
-      const { ok, data } = await verifyAuthSession();
+      const { ok, data } = await getAuthSession();
       if (!isMounted.current) return;
 
       if (ok && data?.authenticated && data?.user) {
@@ -54,10 +39,7 @@ export const UserNav: React.FC = () => {
       } else if (ok && data?.authenticated === false) {
         // Authoritative unauthenticated response from server
         setUser(null);
-        try {
-          localStorage.removeItem('ipl_auth_cache');
-          localStorage.removeItem('ipl_session_token');
-        } catch {}
+        clearClientAuthState();
       }
       // If !ok (network blip, 502/503), preserve cached user to prevent flickering
     } catch {
@@ -124,20 +106,12 @@ export const UserNav: React.FC = () => {
     // Immediately clear state locally for instant UI update
     setUser(null);
     setIsOpen(false);
-
-    try {
-      localStorage.removeItem('ipl_session_token');
-      localStorage.removeItem('ipl_auth_cache');
-      localStorage.removeItem('ipl_display_name');
-    } catch {}
+    clearClientAuthState();
 
     // Disconnect active socket session
     try {
       disconnectSocket();
     } catch {}
-
-    // Dispatch intra-tab event so other components update synchronously
-    window.dispatchEvent(new CustomEvent('ipl-auth-change', { detail: null }));
 
     try {
       await apiFetch('/api/auth/logout', { method: 'POST' });
