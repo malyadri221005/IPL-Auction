@@ -4,6 +4,7 @@ node_modules/
 # Next.js / build output
 .next/
 .next-dev/
+.next-verify/
 out/
 dist/
 .dist/
@@ -21,11 +22,17 @@ audit-evidence/
 *.log
 npm-debug.log*
 .DS_Store
+Thumbs.db
 __pycache__/
 *.py[cod]
 *.zip
 cache/
 scratch/
+coverage/
+test-results/
+playwright-report/
+.vscode/
+.idea/
 docs/archive/verification_screenshots/
 
 # PKL Player Portraits (do not commit directly to public repo; hosted or deployed via asset pipeline)
