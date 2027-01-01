@@ -62,18 +62,18 @@ export const PlatformFeaturesSection: React.FC = () => {
     <section
       id="features"
       aria-label="Why Sports Auction"
-      className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-white/[0.06]"
+      className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-[#E8DCD5]"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#D6B65D]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#D9571E]">
             Engineered For Auction Night
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-black text-[#F4F0E6] uppercase tracking-tight mt-1.5">
+          <h2 className="font-display text-3xl sm:text-4xl font-black text-[#292526] uppercase tracking-tight mt-1.5">
             WHY SPORTS AUCTION?
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-[#A6A29A] max-w-md leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#6B6260] max-w-md leading-relaxed">
           Built around live auction mechanics, verified player pools, and transparent squad rules.
         </p>
       </div>
@@ -81,13 +81,12 @@ export const PlatformFeaturesSection: React.FC = () => {
       {/* 5-Pillar Grid: responsive 1 -> 2 -> 3/5 layout with zero hidden items on mobile */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {FEATURES.map((item, index) => {
-          const Icon = item.icon;
-          const iconBoxClass =
+          const accentBar =
             item.accent === 'gold'
-              ? 'bg-[#D6B65D]/15 border-[#D6B65D]/35 text-[#F3D88B]'
+              ? 'bg-[#F5BD18]'
               : item.accent === 'purple'
-                ? 'bg-purple-500/15 border-purple-400/35 text-purple-300'
-                : 'bg-white/[0.04] border-white/15 text-[#F4F0E6]';
+                ? 'bg-[#F0782D]'
+                : 'bg-white/40';
 
           return (
             <motion.div
@@ -100,18 +99,14 @@ export const PlatformFeaturesSection: React.FC = () => {
                   ? { duration: 0 }
                   : { duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }
               }
-              className="rounded-2xl border border-white/10 bg-[#101115] p-5 flex flex-col justify-between hover:border-white/20 transition-colors"
+              className="rounded-2xl border border-[#E8DCD5] bg-white p-5 flex flex-col justify-between hover:border-[#F0782D] transition-colors shadow-sm"
             >
               <div>
-                <div
-                  className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${iconBoxClass}`}
-                >
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="font-display text-xl font-bold text-[#F4F0E6] leading-snug">
+                <div className={`w-8 h-0.5 rounded-full mb-4 ${accentBar}`} />
+                <h3 className="font-display text-xl font-bold text-[#292526] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#A6A29A] mt-2 leading-relaxed">
+                <p className="text-xs text-[#6B6260] mt-2 leading-relaxed">
                   {item.description}
                 </p>
               </div>

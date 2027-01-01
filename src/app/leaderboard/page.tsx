@@ -112,7 +112,7 @@ export default function LeaderboardPage() {
           </Link>
           <Link
             href="/create"
-            className="px-5 py-2.5 rounded-full bg-flare text-[#17130A] font-extrabold text-xs shadow-flare transition-all"
+            className="px-5 py-2.5 rounded-full bg-flare text-white font-extrabold text-xs shadow-flare transition-all"
           >
             Start New Auction
           </Link>
@@ -121,10 +121,7 @@ export default function LeaderboardPage() {
 
       {/* Guest Prompt */}
       {isAuthenticated === false && !isLoading && (
-        <div className="rounded-2xl border border-white/10 bg-night-raised/50 p-8 sm:p-12 text-center max-w-xl mx-auto">
-          <div className="w-12 h-12 rounded-xl bg-flare/10 border border-flare/20 flex items-center justify-center text-flare mx-auto mb-4">
-            <Trophy className="w-6 h-6" />
-          </div>
+        <div className="rounded-2xl border border-white/10 bg-[#302C30] p-8 sm:p-12 text-center max-w-xl mx-auto">
           <h2 className="font-display text-2xl font-bold text-floodlight mb-2">Track Your Manager Achievements</h2>
           <p className="text-xs text-floodlight-muted mb-6">
             Sign in to inspect your personal podium finishes, squad ratings, and complete auction leaderboards.
@@ -132,7 +129,7 @@ export default function LeaderboardPage() {
           <div className="flex justify-center gap-3">
             <Link
               href="/login?redirect=/leaderboard"
-              className="px-6 py-2.5 rounded-full bg-flare text-[#17130A] font-extrabold text-xs shadow-flare"
+              className="px-6 py-2.5 rounded-full bg-flare text-white font-extrabold text-xs shadow-flare"
             >
               Log In Now
             </Link>
@@ -153,18 +150,15 @@ export default function LeaderboardPage() {
       {isAuthenticated && !isLoading && (
         <div>
           {achievements.length === 0 ? (
-            <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#141518] to-[#0A0B0D] p-10 sm:p-16 text-center max-w-xl mx-auto my-6 shadow-2xl">
-              <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-flare mx-auto mb-4">
-                <Medal className="w-7 h-7" />
-              </div>
-              <h3 className="font-display text-2xl font-bold text-floodlight mb-2">No Completed Auctions Yet</h3>
-              <p className="text-xs text-floodlight-muted leading-relaxed mb-6">
+            <div className="rounded-3xl border border-[#E8DCD5] bg-white p-10 sm:p-16 text-center max-w-xl mx-auto my-6 shadow-sm">
+              <h3 className="font-display text-2xl font-bold text-[#292526] mb-2">No Completed Auctions Yet</h3>
+              <p className="text-xs text-[#6B6260] leading-relaxed mb-6">
                 Your manager milestones and tournament achievements will appear here as soon as you complete an auction.
               </p>
               <div className="flex justify-center gap-3">
                 <Link
                   href="/create"
-                  className="px-6 py-2.5 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-xs shadow-flare transition-all"
+                  className="px-6 py-2.5 rounded-full bg-flare hover:bg-flare-hover text-white font-extrabold text-xs shadow-flare transition-all"
                 >
                   Enter Bidding Arena
                 </Link>
@@ -205,9 +199,9 @@ export default function LeaderboardPage() {
 
                         <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase ${
                           is1st
-                            ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-[#17130A] shadow-md shadow-amber-500/20'
+                            ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-md shadow-amber-500/20'
                             : is2nd
-                            ? 'bg-slate-300 text-[#17130A]'
+                            ? 'bg-slate-300 text-white'
                             : is3rd
                             ? 'bg-amber-700 text-white'
                             : 'bg-white/10 text-floodlight'
@@ -286,7 +280,7 @@ export default function LeaderboardPage() {
                     <div className="mt-6 pt-4 border-t border-white/10">
                       <Link
                         href={`/results/${item.room_code}`}
-                        className="w-full py-2.5 rounded-xl bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-xs shadow-flare flex items-center justify-center gap-2 transition-all hover:scale-[1.02]"
+                        className="w-full py-2.5 rounded-xl bg-flare hover:bg-flare-hover text-white font-extrabold text-xs shadow-flare flex items-center justify-center gap-2 transition-all hover:scale-[1.02]"
                       >
                         <span>VIEW FULL AUCTION RESULTS</span>
                         <ArrowRight className="w-3.5 h-3.5" />

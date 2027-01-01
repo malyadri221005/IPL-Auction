@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { X, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
+import { X, AlertCircle } from 'lucide-react';
 
 interface JoinRoomModalProps {
   isOpen: boolean;
@@ -39,7 +39,7 @@ export const JoinRoomModal: React.FC<JoinRoomModalProps> = ({ isOpen, onClose })
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-2xl border border-white/15 bg-[#111214] p-6 sm:p-8 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-md rounded-2xl border border-white/15 bg-[#302C30] p-6 sm:p-8 shadow-2xl overflow-hidden">
         <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-flare/10 blur-3xl pointer-events-none" />
 
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -74,17 +74,16 @@ export const JoinRoomModal: React.FC<JoinRoomModalProps> = ({ isOpen, onClose })
               placeholder="e.g. 7GA8X2"
               maxLength={6}
               autoFocus
-              className="w-full bg-[#17181A] px-4 py-3.5 rounded-xl font-display text-3xl font-black tracking-[0.3em] text-center text-flare border border-white/15 focus:border-flare focus:outline-none uppercase placeholder:text-floodlight-subtle/40"
+              className="w-full bg-[#282528] px-4 py-3.5 rounded-xl font-display text-3xl font-black tracking-[0.3em] text-center text-flare border border-white/15 focus:border-flare focus:outline-none uppercase placeholder:text-floodlight-subtle/40"
             />
           </div>
 
           <button
             type="submit"
             disabled={code.length !== 6}
-            className="w-full py-3.5 rounded-pill bg-flare hover:bg-flare-hover disabled:opacity-40 disabled:cursor-not-allowed text-[#17130A] font-extrabold text-sm shadow-flare flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+            className="w-full py-3.5 rounded-pill bg-flare hover:bg-flare-hover disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-flare flex items-center justify-center transition-all active:scale-[0.98]"
           >
-            <span>Enter Auction Arena</span>
-            <ArrowRight className="w-4 h-4" />
+            Enter Auction Arena
           </button>
         </form>
 

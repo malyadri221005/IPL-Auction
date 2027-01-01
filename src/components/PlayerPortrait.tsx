@@ -114,7 +114,7 @@ export const PlayerPortrait: React.FC<PlayerPortraitProps> = ({
   if (!player) {
     return (
       <div
-        className={`${aspectClass} ${sizeClass} rounded-2xl bg-[#0D0E12] border border-[#D6B65D]/30 flex items-center justify-center ${className}`}
+        className={`${aspectClass} ${sizeClass} rounded-2xl bg-[#302C30] border border-[#F0782D]/35 flex items-center justify-center ${className}`}
       >
         <div className="w-7 h-7 rounded-full border-2 border-[#D6B65D]/40 border-t-[#D6B65D] animate-spin" />
       </div>
@@ -302,7 +302,7 @@ export const PlayerPortrait: React.FC<PlayerPortraitProps> = ({
             </span>
           </div>
 
-          <span className="px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-[#121318] border border-[#D6B65D]/40 text-[#E8C66A] max-w-full truncate">
+          <span className="px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-[#211F21] border border-[#F5BD18]/40 text-[#F5BD18] max-w-full truncate">
             {nationality}
           </span>
 

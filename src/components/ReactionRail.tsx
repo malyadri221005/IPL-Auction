@@ -65,7 +65,7 @@ export const ReactionRail: React.FC<ReactionRailProps> = ({
               animate={{ opacity: 0, y: -200, scale: 1.3, x: item.xOffset * 1.4 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 2.0, ease: 'easeOut' }}
-              className="flex items-center gap-1.5 mb-2 bg-[#0A0B0D]/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-night-border/80 shadow-2xl"
+              className="flex items-center gap-1.5 mb-2 bg-[#302C30]/95 backdrop-blur-md px-2.5 py-1 rounded-full border border-night-border/80 shadow-2xl"
             >
               <div
                 className="w-2.5 h-2.5 rounded-full flex-shrink-0"
@@ -82,7 +82,7 @@ export const ReactionRail: React.FC<ReactionRailProps> = ({
 
       {/* Vertical Emoji Toolbar on the Screen Edge */}
       <div
-        className="flex flex-col items-center gap-1 sm:gap-1.5 bg-[#0A0B0D]/90 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-night-border/80 shadow-2xl transition-all"
+        className="flex flex-col items-center gap-1 sm:gap-1.5 bg-[#302C30]/95 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-night-border/80 shadow-2xl transition-all"
         role="toolbar"
         aria-label="Reaction emojis"
       >

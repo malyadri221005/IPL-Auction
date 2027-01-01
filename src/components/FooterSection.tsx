@@ -7,11 +7,11 @@ import { SportsAuctionLogo } from '@/components/SportsAuctionLogo';
 
 export const FooterSection: React.FC = () => {
   return (
-    <footer className="relative border-t border-white/10 bg-[#08090B] text-floodlight-muted pt-14 pb-12 sm:pb-16">
+    <footer className="relative border-t border-[#E8DCD5] bg-[#FFF1E6] text-[#6B6260] pt-14 pb-12 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Row */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E8DCD5]">
           
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-4">
@@ -50,12 +50,12 @@ export const FooterSection: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/create?format=ipl-2027-mini" className="hover:text-sky-400 transition-colors">
+                  <Link href="/create?format=ipl-2027-mini" className="hover:text-[#D9571E] transition-colors">
                     IPL 2027 Mini Auction
                   </Link>
                 </li>
                 <li>
-                  <Link href="/create?sport=pkl" className="hover:text-purple-400 transition-colors">
+                  <Link href="/create?sport=pkl" className="hover:text-[#D9571E] transition-colors">
                     PKL Kabaddi Auction
                   </Link>
                 </li>
@@ -126,7 +126,7 @@ export const FooterSection: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pkl-contact-sheet.html" target="_blank" className="hover:text-purple-400 transition-colors">
+                  <Link href="/pkl-contact-sheet.html" target="_blank" className="hover:text-[#F5BD18] transition-colors">
                     PKL Photos Verification
                   </Link>
                 </li>

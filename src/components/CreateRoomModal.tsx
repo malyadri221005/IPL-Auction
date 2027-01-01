@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { X, ArrowRight, Trophy, Zap, Shield, Calendar, CheckCircle2 } from 'lucide-react';
+import { X } from 'lucide-react';
 import { AuctionFormat, SportType } from '@/shared/types';
 import { resolveAuctionFormat } from '@/shared/constants';
 
@@ -49,7 +49,6 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
     bullets: string[];
     accentClass: string;
     badgeClass: string;
-    icon: React.ReactNode;
   }[] = [
     {
       id: 'IPL_MEGA',
@@ -63,10 +62,9 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
       ],
       accentClass:
         selectedFormat === 'IPL_MEGA'
-          ? 'border-amber-400 bg-[#17150F] ring-1 ring-amber-400/50'
-          : 'border-white/10 bg-[#151619] hover:border-white/25',
-      badgeClass: 'bg-amber-400/15 text-amber-300 border-amber-400/30',
-      icon: <Trophy className={`w-4 h-4 ${selectedFormat === 'IPL_MEGA' ? 'text-amber-300' : 'text-floodlight-muted'}`} />,
+          ? 'border-[#F0782D] bg-[#362D30] ring-1 ring-[#F0782D]/50'
+          : 'border-white/10 bg-[#302C30] hover:border-white/25',
+      badgeClass: 'bg-[#F0782D]/15 text-[#F5BD18] border-[#F0782D]/35',
     },
     {
       id: 'IPL_2027_MINI',
@@ -80,10 +78,9 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
       ],
       accentClass:
         selectedFormat === 'IPL_2027_MINI'
-          ? 'border-sky-400 bg-[#10161D] ring-1 ring-sky-400/50'
-          : 'border-white/10 bg-[#151619] hover:border-white/25',
-      badgeClass: 'bg-sky-400/15 text-sky-300 border-sky-400/30',
-      icon: <Calendar className={`w-4 h-4 ${selectedFormat === 'IPL_2027_MINI' ? 'text-sky-300' : 'text-floodlight-muted'}`} />,
+          ? 'border-[#F5BD18] bg-[#362D30] ring-1 ring-[#F5BD18]/50'
+          : 'border-white/10 bg-[#302C30] hover:border-white/25',
+      badgeClass: 'bg-[#F5BD18]/15 text-[#F5BD18] border-[#F5BD18]/35',
     },
     {
       id: 'PKL',
@@ -97,10 +94,9 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
       ],
       accentClass:
         selectedFormat === 'PKL'
-          ? 'border-purple-400 bg-[#16111E] ring-1 ring-purple-400/50'
-          : 'border-white/10 bg-[#151619] hover:border-white/25',
-      badgeClass: 'bg-purple-400/15 text-purple-300 border-purple-400/30',
-      icon: <Zap className={`w-4 h-4 ${selectedFormat === 'PKL' ? 'text-purple-300' : 'text-floodlight-muted'}`} />,
+          ? 'border-[#F0782D] bg-[#362D30] ring-1 ring-[#F0782D]/50'
+          : 'border-white/10 bg-[#302C30] hover:border-white/25',
+      badgeClass: 'bg-[#F0782D]/15 text-[#F5BD18] border-[#F0782D]/35',
     },
   ];
 
@@ -111,12 +107,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
         ? 'Continue to PKL Room Setup'
         : 'Continue to IPL Mega Setup';
 
-  const ctaClass =
-    selectedFormat === 'PKL'
-      ? 'bg-purple-600 hover:bg-purple-500 text-white'
-      : selectedFormat === 'IPL_2027_MINI'
-        ? 'bg-sky-500 hover:bg-sky-400 text-[#07111A]'
-        : 'bg-flare hover:bg-flare-hover text-[#17130A]';
+  const ctaClass = 'bg-[#F0782D] hover:bg-[#FF8A24] text-white';
 
   return (
     <div
@@ -125,7 +116,7 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
       aria-labelledby="start-auction-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
     >
-      <div className="relative w-full max-w-3xl rounded-2xl border border-white/15 bg-[#101114] p-5 sm:p-7 shadow-2xl my-auto">
+      <div className="relative w-full max-w-3xl rounded-2xl border border-white/15 bg-[#302C30] p-5 sm:p-7 shadow-2xl my-auto">
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-[.2em] text-flare">
@@ -164,10 +155,11 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
                     <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${opt.badgeClass}`}>
                       {opt.badge}
                     </span>
-                    <div className="flex items-center gap-1.5">
-                      {isSelected && <CheckCircle2 className="w-4 h-4 text-turf" />}
-                      {opt.icon}
-                    </div>
+                    {isSelected && (
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                        Selected
+                      </span>
+                    )}
                   </div>
                   <h3 className="font-display text-xl font-bold text-floodlight leading-tight">
                     {opt.title}
@@ -193,15 +185,13 @@ export const CreateRoomModal: React.FC<CreateRoomModalProps> = ({
         <button
           type="button"
           onClick={handleProceed}
-          className={`w-full py-3.5 rounded-pill font-extrabold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.99] ${ctaClass}`}
+          className={`w-full py-3.5 rounded-pill font-extrabold text-sm flex items-center justify-center transition-colors active:scale-[0.99] ${ctaClass}`}
         >
-          <span>{ctaLabel}</span>
-          <ArrowRight className="w-4 h-4" />
+          {ctaLabel}
         </button>
 
-        <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-floodlight-subtle">
-          <Shield className="w-3.5 h-3.5 text-turf" />
-          <span>Virtual money only • Private multiplayer rooms</span>
+        <div className="mt-4 text-center text-[11px] text-floodlight-subtle">
+          Virtual money only · Private multiplayer rooms
         </div>
       </div>
     </div>

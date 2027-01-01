@@ -22,7 +22,7 @@ export const SportsAuctionLogo: React.FC<SportsAuctionLogoProps> = ({
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-[#19160E] via-[#0F1014] to-[#08090C] border border-[#D6B65D]/45 p-1 shadow-[0_4px_16px_rgba(214,182,93,0.18)] shrink-0 overflow-hidden ${sizeClass} ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-[#302C30] via-[#282528] to-[#211F21] border border-[#F0782D]/55 p-1 shadow-[0_4px_14px_rgba(240,120,45,0.2)] shrink-0 overflow-hidden ${sizeClass} ${className}`}
     >
       <img
         src="/images/jerseys/auction-strikers/logo.webp"

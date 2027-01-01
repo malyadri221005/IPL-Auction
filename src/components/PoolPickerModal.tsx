@@ -210,7 +210,7 @@ export const PoolPickerModal: React.FC<PoolPickerModalProps> = ({
         </div>
 
         {/* Bulk Selection Bar — Clear Distinction Between Full Database & Filtered View */}
-        <div className="px-3 sm:px-4 py-2.5 border-b border-night-border bg-[#121318] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div className="px-3 sm:px-4 py-2.5 border-b border-night-border bg-[#302C30] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-floodlight-subtle">
               Full Database:

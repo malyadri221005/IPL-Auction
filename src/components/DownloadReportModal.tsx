@@ -353,7 +353,7 @@ export const DownloadReportModal: React.FC<DownloadReportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-[#08090B] text-white rounded-card border border-night-border shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-[#211F21] text-white rounded-card border border-night-border shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
         {/* Print / Close controls */}
         <div className="flex items-center justify-between pb-4 border-b border-night-border print:hidden">
           <div className="flex items-center gap-2">

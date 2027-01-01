@@ -256,27 +256,21 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
     <section
       id="arenas"
       aria-label="Explore Auction Experiences"
-      className="relative w-full py-12 sm:py-16 lg:py-20 overflow-hidden bg-[#08080B]"
+      className="relative w-full py-12 sm:py-16 lg:py-20 overflow-hidden bg-gradient-to-b from-[#302C30] via-[#4B2529]/75 to-[#302C30]"
     >
-      {/* Subtle architectural background glow behind featured card */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[360px] rounded-full bg-[#D6B65D]/[0.06] blur-[120px]"
-      />
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Desktop Arrow Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D6B65D]/35 bg-[#D6B65D]/10 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#D6B65D] mb-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#F0782D]/50 bg-[#702326]/70 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#FF852E] mb-2.5">
               <span>Live Auction Formats</span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#F4F0E6]">
-              EXPLORE AUCTION EXPERIENCES
+            <h2 className="font-display text-2xl sm:text-4xl font-black tracking-tight text-white">
+              EXPLORE AUCTION <span className="text-[#FF852E]">EXPERIENCES</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[#A6A29A] mt-2 max-w-xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#D2C9C8] mt-2 max-w-xl leading-relaxed">
               Swipe, drag, or browse each live format. Select the{' '}
-              <span className="text-[#F3D88B] font-semibold">IPL 2027 Mini Auction</span> or
+              <span className="text-[#FF852E] font-semibold">IPL 2027 Mini Auction</span> or
               launch IPL Mega and PKL rooms directly.
             </p>
           </div>
@@ -287,7 +281,7 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
               type="button"
               onClick={handlePrev}
               aria-label="Previous auction experience"
-              className="w-10 h-10 rounded-full border border-white/15 bg-[#121318] hover:border-[#D6B65D]/60 hover:bg-[#1A1B21] text-[#F4F0E6] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-[#E8DCD5] bg-white hover:border-[#F0782D] hover:bg-[#FFF1E6] text-[#292526] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -295,7 +289,7 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
               type="button"
               onClick={handleNext}
               aria-label="Next auction experience"
-              className="w-10 h-10 rounded-full border border-white/15 bg-[#121318] hover:border-[#D6B65D]/60 hover:bg-[#1A1B21] text-[#F4F0E6] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-[#E8DCD5] bg-white hover:border-[#F0782D] hover:bg-[#FFF1E6] text-[#292526] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -334,22 +328,14 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
             const isPurple = card.theme === 'purple';
 
             const borderStyle = isGoldFeatured
-              ? 'border-[#D6B65D]/70 hover:border-[#F3D88B] shadow-[0_18px_55px_rgba(214,182,93,0.18)]'
-              : isPurple
-                ? 'border-purple-500/40 hover:border-purple-400/80 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
-                : 'border-amber-500/35 hover:border-amber-400/75 shadow-[0_14px_40px_rgba(0,0,0,0.45)]';
+              ? 'border-[#F0782D] hover:border-[#D9571E] shadow-[0_10px_28px_rgba(41,37,38,0.08)]'
+              : 'border-[#E8DCD5] hover:border-[#F0782D] shadow-[0_10px_28px_rgba(41,37,38,0.06)]';
 
             const badgeStyle = isGoldFeatured
-              ? 'border-[#F3D88B]/60 bg-gradient-to-r from-[#E6C96F] to-[#D6B65D] text-[#141007]'
-              : isPurple
-                ? 'border-purple-400/40 bg-purple-500/15 text-purple-200'
-                : 'border-amber-400/40 bg-amber-400/12 text-amber-200';
+              ? 'border-[#F0782D]/40 bg-[#F0782D] text-white'
+              : 'border-[#F0782D]/35 bg-white text-[#D9571E]';
 
-            const ctaStyle = isGoldFeatured
-              ? 'bg-gradient-to-r from-[#E6C96F] via-[#D6B65D] to-[#C49D3D] text-[#141007] shadow-[0_8px_24px_rgba(214,182,93,0.3)] hover:brightness-105'
-              : isPurple
-                ? 'bg-purple-600/90 hover:bg-purple-500 text-white'
-                : 'bg-[#1D1E24] hover:bg-[#D6B65D] text-[#F4F0E6] hover:text-[#141007] border border-[#D6B65D]/40';
+            const ctaStyle = 'bg-[#F0782D] hover:bg-[#FF852E] text-white';
 
             return (
               <div
@@ -357,121 +343,56 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
                 ref={(el) => {
                   cardRefs.current[index] = el;
                 }}
-                className={`snap-center shrink-0 w-[85vw] max-w-[360px] sm:w-[410px] sm:max-w-none lg:w-[460px] xl:w-[490px] group relative rounded-2xl border ${borderStyle} bg-[#0E0F13] overflow-hidden transition-all duration-300 flex flex-col justify-between`}
+                className={`snap-center shrink-0 w-[85vw] max-w-[360px] sm:w-[410px] sm:max-w-none lg:w-[460px] xl:w-[490px] group relative rounded-2xl border ${borderStyle} bg-white overflow-hidden transition-all duration-300 flex flex-col justify-between`}
               >
-                {/* Card Background Photo + Editorial Scrim */}
-                <div className="relative h-44 sm:h-48 w-full overflow-hidden">
-                  <Image
-                    src={card.bgImage}
-                    alt={card.bgAlt}
-                    fill
-                    sizes="(max-width: 640px) 85vw, 490px"
-                    className="object-cover opacity-50 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
-                    draggable={false}
-                  />
-                  <div
-                    className={`absolute inset-0 ${
-                      isGoldFeatured
-                        ? 'bg-gradient-to-b from-[#0E0F13]/35 via-[#14110A]/75 to-[#0E0F13]'
-                        : isPurple
-                          ? 'bg-gradient-to-b from-[#0E0F13]/35 via-[#130D1C]/75 to-[#0E0F13]'
-                          : 'bg-gradient-to-b from-[#0E0F13]/35 via-[#11100C]/75 to-[#0E0F13]'
-                    }`}
-                  />
-
-                  {/* Featured Gold Corner Sheen */}
-                  {isGoldFeatured && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#D6B65D]/25 blur-3xl pointer-events-none"
-                    />
-                  )}
-
-                  {/* Top Row: Category Badge + Live Availability Status */}
-                  <div className="relative z-10 flex items-center justify-between gap-2 p-4 sm:p-5">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-1 rounded-full border text-[10px] font-extrabold uppercase tracking-wider ${badgeStyle}`}
-                    >
-                      <span>{card.configTag}</span>
-                    </span>
-
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border backdrop-blur-md ${
-                        card.isAvailable
-                          ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300'
-                          : 'border-white/15 bg-white/5 text-[#A6A29A]'
-                      }`}
-                    >
-                      {card.isAvailable ? (
-                        <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
-                      ) : (
-                        <Clock className="w-3 h-3 shrink-0" />
-                      )}
-                      <span>{card.statusLabel}</span>
-                    </span>
-                  </div>
-
-                  {/* Bold oversized IPL / PKL display mark filling the header backdrop */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 flex items-center justify-center pt-6 pointer-events-none select-none z-0"
+                {/* Clean Light SRH Card Header */}
+                <div className="bg-[#FFE6D2]/70 border-b border-[#E8DCD5] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center px-2.5 py-1 rounded-full border text-[10px] font-extrabold uppercase tracking-wider ${badgeStyle}`}
                   >
-                    <span
-                      className={`font-display text-[4.75rem] sm:text-[5.5rem] font-black tracking-[0.06em] leading-[0.82] bg-clip-text text-transparent opacity-90 ${
-                        isPurple
-                          ? 'bg-gradient-to-b from-[#F3E8FF] via-[#C084FC] to-[#7E22CE] drop-shadow-[0_8px_26px_rgba(168,85,247,0.35)]'
-                          : 'bg-gradient-to-b from-[#FFF0B8] via-[#E6C96F] to-[#9E7823] drop-shadow-[0_8px_26px_rgba(214,182,93,0.32)]'
-                      }`}
-                    >
-                      {isPurple ? 'PKL' : 'IPL'}
-                    </span>
-                  </div>
+                    <span>{card.configTag}</span>
+                  </span>
+
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border ${
+                      card.isAvailable
+                        ? 'border-emerald-600/25 bg-emerald-50 text-emerald-700'
+                        : 'border-[#E8DCD5] bg-[#FFF8F2] text-[#6B6260]'
+                    }`}
+                  >
+                    {card.isAvailable && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />}
+                    <span>{card.statusLabel}</span>
+                  </span>
                 </div>
 
                 {/* Card Body */}
-                <div className="relative z-10 p-5 sm:p-6 pt-2 flex-1 flex flex-col justify-between">
+                <div className="relative z-10 p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div
-                      className={`text-[10.5px] font-bold uppercase tracking-[0.2em] mb-1.5 ${
-                        isGoldFeatured
-                          ? 'text-[#D6B65D]'
-                          : isPurple
-                            ? 'text-purple-300'
-                            : 'text-amber-300/85'
-                      }`}
-                    >
+                    <div className="text-[10.5px] font-bold uppercase tracking-[0.2em] mb-1.5 text-[#D9571E]">
                       {card.categoryLabel}
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-[28px] font-black text-[#F4F0E6] tracking-tight leading-tight">
+                    <h3 className="font-display text-2xl sm:text-[28px] font-black text-[#292526] tracking-tight leading-tight">
                       {card.title}
                     </h3>
 
-                    <p className="text-xs sm:text-[13px] text-[#A6A29A] mt-2.5 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-[#6B6260] mt-2.5 leading-relaxed">
                       {card.description}
                     </p>
                   </div>
 
                   {/* Verified Config Metrics + Explore CTA */}
                   <div className="mt-5">
-                    <div className="grid grid-cols-3 gap-2 mb-4 pt-3.5 border-t border-white/10">
+                    <div className="grid grid-cols-3 gap-2 mb-4 pt-3.5 border-t border-[#E8DCD5]">
                       {card.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="rounded-xl bg-white/[0.03] border border-white/[0.06] px-2 py-2 text-center"
+                          className="rounded-xl bg-[#FFF8F2] border border-[#E8DCD5] px-2 py-2 text-center"
                         >
-                          <div
-                            className={`font-display text-sm sm:text-base font-black ${
-                              isGoldFeatured
-                                ? 'text-[#F3D88B]'
-                                : isPurple
-                                  ? 'text-purple-300'
-                                  : 'text-amber-300'
-                            }`}
-                          >
+                          <div className="font-display text-sm sm:text-base font-black text-[#D9571E]">
                             {m.value}
                           </div>
-                          <div className="text-[9.5px] uppercase tracking-wider text-[#8E8A81] mt-0.5">
+                          <div className="text-[9.5px] uppercase tracking-wider text-[#6B6260] mt-0.5">
                             {m.label}
                           </div>
                         </div>
@@ -482,12 +403,9 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
                       type="button"
                       disabled={!card.isAvailable}
                       onClick={() => handleCardActivate(card)}
-                      className={`w-full h-11 min-h-[44px] rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${ctaStyle}`}
+                      className={`w-full h-11 min-h-[44px] rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${ctaStyle}`}
                     >
-                      <span>{card.isAvailable ? 'Explore Auction' : 'Coming Soon'}</span>
-                      {card.isAvailable && (
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                      )}
+                      {card.isAvailable ? 'Explore Auction' : 'Coming Soon'}
                     </button>
                   </div>
                 </div>
@@ -509,7 +427,7 @@ export const SportsSelectionSection: React.FC<SportsSelectionSectionProps> = ({
                 aria-current={isActive ? 'true' : undefined}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? 'w-8 bg-[#D6B65D]'
+                    ? 'w-8 bg-[#F0782D]'
                     : 'w-2.5 bg-white/20 hover:bg-white/40'
                 }`}
               />

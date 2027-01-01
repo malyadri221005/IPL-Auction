@@ -48,7 +48,7 @@ export const StickyBidDock: React.FC<StickyBidDockProps> = ({
     <div
       data-testid="bidding-dock"
       data-sport={isPkl ? 'PKL' : 'IPL'}
-      className="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#0A0B0D]/95 backdrop-blur-md border-t border-night-border/80 px-2 sm:px-6 pt-2 sm:pt-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] shadow-[0_-12px_32px_rgba(0,0,0,0.75)]"
+      className="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#211F21]/95 backdrop-blur-md border-t border-night-border/80 px-2 sm:px-6 pt-2 sm:pt-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] shadow-[0_-12px_32px_rgba(0,0,0,0.65)]"
     >
       <div className="max-w-4xl mx-auto flex flex-col gap-1.5 sm:gap-2">
         {/* Buttons Grid - All 4 Controls Always in One Single Horizontal Strip */}

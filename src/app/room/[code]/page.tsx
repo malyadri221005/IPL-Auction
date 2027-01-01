@@ -1008,7 +1008,7 @@ export default function RoomPage() {
     return (
       <div
         data-testid="auction-terminated-screen"
-        className="min-h-screen bg-[#08090B] text-floodlight flex items-center justify-center p-4 sm:p-6"
+        className="min-h-screen bg-[#211F21] text-floodlight flex items-center justify-center p-4 sm:p-6"
       >
         <div className="max-w-xl w-full rounded-3xl border border-red-500/40 bg-gradient-to-b from-[#161113] via-[#100D0F] to-[#08090B] p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-red-600" />
@@ -1106,7 +1106,7 @@ export default function RoomPage() {
             <button
               type="button"
               onClick={() => router.push('/')}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-sm shadow-flare flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-flare hover:bg-flare-hover text-white font-extrabold text-sm shadow-flare flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
             >
               <Home className="w-4 h-4" />
               <span>Return to Dashboard</span>
@@ -1145,7 +1145,7 @@ export default function RoomPage() {
           <button
             type="button"
             onClick={() => router.push('/join')}
-            className="px-5 py-2.5 rounded-pill bg-flare hover:bg-flare-hover text-[#17130A] text-xs font-bold transition-colors"
+            className="px-5 py-2.5 rounded-pill bg-flare hover:bg-flare-hover text-white text-xs font-bold transition-colors"
           >
             Back to Join
           </button>
@@ -1168,11 +1168,11 @@ export default function RoomPage() {
   const myPlayingXISubmission = playingXISubmissions.find(s => s.participant_id === sessionId) || null;
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#08090B] text-floodlight selection:bg-flare selection:text-black">
+    <div className="min-h-screen flex flex-col justify-between bg-[#211F21] text-floodlight selection:bg-flare selection:text-black">
       <div id="accessibility-announcer" className="sr-only" aria-live="polite" />
 
       {/* Space-Efficient Dedicated Top Bar with Permanent Exit Button (z-[60] so it remains accessible during modals & overlays) */}
-      <header className="sticky top-0 z-[60] bg-[#08090B]/95 backdrop-blur-md border-b border-night-border px-3 py-2 sm:px-6 shadow-sm">
+      <header className="sticky top-0 z-[60] bg-[#211F21]/95 backdrop-blur-md border-b border-night-border px-3 py-2 sm:px-6 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Exit Auction & Room Code */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -1317,7 +1317,7 @@ export default function RoomPage() {
       {auctionState?.phase !== 'lobby' && (
         <div
           data-testid="lifecycle-stage-bar"
-          className="bg-[#0B0D11] border-b border-night-border/70 px-2 py-1.5 sm:px-6"
+          className="bg-[#211F21] border-b border-night-border/70 px-2 py-1.5 sm:px-6"
         >
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-1 sm:gap-2.5 text-[9px] sm:text-[11px] font-bold tracking-wider uppercase">
             {(() => {
@@ -1513,8 +1513,8 @@ export default function RoomPage() {
 
           {/* Custom Team Identity Setup (Managers only) */}
           {!isSpectator && (
-            <div className="bg-night-card rounded-2xl border border-night-border p-4 sm:p-6 shadow-xl space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-night-border/70 pb-3">
+            <div className="bg-white rounded-2xl border border-[#E8DCD5] p-4 sm:p-6 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8DCD5] pb-3">
                 <div>
                   <h2 className="text-sm font-bold uppercase tracking-wider text-floodlight flex items-center gap-2">
                     <Shield className="w-4 h-4 text-flare" />
@@ -1558,7 +1558,7 @@ export default function RoomPage() {
                         setHasEditedName(true);
                       }}
                       placeholder="e.g. Mumbai Mavericks, Bengaluru Blasters..."
-                      className="w-full bg-night-surface border border-night-border rounded-xl px-3.5 py-2.5 text-floodlight font-semibold text-sm focus:outline-none focus:border-flare placeholder:text-floodlight-subtle/50"
+                      className="w-full bg-[#FFF8F2] border border-[#E8DCD5] rounded-xl pl-3.5 pr-12 py-2.5 text-[#292526] font-semibold text-sm focus:outline-none focus:border-[#F0782D] placeholder:text-[#8C827E]"
                     />
                     <span className="absolute right-3 top-8 text-[10px] text-floodlight-subtle font-mono">
                       {teamNameInput.trim().length}/30

@@ -83,10 +83,9 @@ export const PlayerSpotlight: React.FC<PlayerSpotlightProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 z-10 border-b border-night-border/70 pb-2.5">
           <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
             <span
-              className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase text-white flex items-center gap-1"
+              className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase text-white"
               style={{ backgroundColor: roleColor }}
             >
-              {isPkl && <Zap className="w-3 h-3" />}
               {player.role}
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-flare/15 text-flare border border-flare/30 text-[10px] font-extrabold uppercase tracking-wider">

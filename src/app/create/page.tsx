@@ -9,7 +9,7 @@ import {
   clearClientAuthState,
   clearAuthRedirectGuard,
 } from '@/lib/auth-client';
-import { Shield, ArrowRight, AlertCircle, User, Trophy, Zap, Calendar, Info } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { AuctionFormat, SportType } from '@/shared/types';
 import { AUCTION_FORMAT_METADATA } from '@/shared/constants';
 
@@ -154,53 +154,42 @@ function CreateRoomContent() {
           <button
             type="button"
             onClick={() => handleFormatSelect('IPL_MEGA')}
-            className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all ${
+            className={`py-2.5 px-3 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
               format === 'IPL_MEGA'
-                ? 'bg-amber-500/20 border border-amber-400/60 text-amber-300'
-                : 'text-floodlight-muted hover:text-white border border-transparent'
+                ? 'bg-[#F0782D] text-white shadow-sm'
+                : 'text-[#6B6260] hover:text-[#292526] border border-transparent'
             }`}
           >
-            <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
-            <span>IPL Mega</span>
+            IPL Mega
           </button>
 
           <button
             type="button"
             onClick={() => handleFormatSelect('IPL_2027_MINI')}
-            className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all ${
+            className={`py-2.5 px-3 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
               isMini
-                ? 'bg-sky-500/20 border border-sky-400/60 text-sky-300'
-                : 'text-floodlight-muted hover:text-white border border-transparent'
+                ? 'bg-[#F0782D] text-white shadow-sm'
+                : 'text-[#6B6260] hover:text-[#292526] border border-transparent'
             }`}
           >
-            <Calendar className="w-4 h-4 text-sky-400 shrink-0" />
-            <span>IPL 2027 Mini</span>
+            IPL 2027 Mini
           </button>
 
           <button
             type="button"
             onClick={() => handleFormatSelect('PKL')}
-            className={`py-2.5 px-3 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all ${
+            className={`py-2.5 px-3 rounded-lg flex items-center justify-center text-xs font-bold transition-all ${
               isPkl
-                ? 'bg-purple-600/25 border border-purple-400/60 text-purple-300'
+                ? 'bg-[#F0782D]/20 border border-[#F0782D]/60 text-[#F5BD18]'
                 : 'text-floodlight-muted hover:text-white border border-transparent'
             }`}
           >
-            <Zap className="w-4 h-4 text-purple-400 shrink-0" />
-            <span>PKL Kabaddi</span>
+            PKL Kabaddi
           </button>
         </div>
 
         {/* Format Summary Info Card */}
-        <div
-          className={`p-3.5 rounded-xl border text-xs mb-5 transition-colors ${
-            isPkl
-              ? 'border-purple-500/25 bg-purple-950/20 text-purple-200'
-              : isMini
-                ? 'border-sky-400/25 bg-sky-950/25 text-sky-100'
-                : 'border-amber-500/25 bg-amber-950/20 text-amber-200'
-          }`}
-        >
+        <div className="p-3.5 rounded-xl border border-[#E8DCD5] bg-[#FFF1E6] text-[#292526] text-xs mb-5 transition-colors">
           <div className="font-bold flex flex-wrap items-center justify-between gap-2">
             <span>
               {isPkl
@@ -209,7 +198,7 @@ function CreateRoomContent() {
                   ? 'IPL 2027 Mini Auction Arena'
                   : 'IPL Mega Auction Arena'}
             </span>
-            <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-white/10">
+            <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#FFE6D2] text-[#D9571E]">
               {isPkl
                 ? '12 Franchises • ₹5 Cr'
                 : isMini
@@ -226,11 +215,8 @@ function CreateRoomContent() {
           </div>
 
           {isMini && (
-            <div className="mt-2.5 pt-2.5 border-t border-sky-400/15 flex items-start gap-2 text-[11px] text-sky-200/90">
-              <Info className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
-              <span>
-                In the room lobby, you will pick your official franchise and preview Phase 3 placeholders for retained squads, remaining purse, and available slots.
-              </span>
+            <div className="mt-2.5 pt-2.5 border-t border-white/10 text-[11px] text-[#C8C1C1]">
+              In the room lobby, you will pick your official franchise and preview Phase 3 placeholders for retained squads, remaining purse, and available slots.
             </div>
           )}
         </div>
@@ -267,43 +253,28 @@ function CreateRoomContent() {
             <label className="block text-xs font-bold uppercase tracking-wider text-floodlight-muted mb-1.5">
               Host Name (Verified Account)
             </label>
-            <div className="flex items-center gap-2 bg-night-raised px-4 py-3 rounded-xl border border-night-border text-sm text-floodlight font-semibold">
-              <User
-                className={`w-4 h-4 ${
-                  isPkl ? 'text-purple-400' : isMini ? 'text-sky-400' : 'text-amber-400'
-                }`}
-              />
-              <span>{displayName}</span>
+            <div className="bg-night-raised px-4 py-3 rounded-xl border border-night-border text-sm text-floodlight font-semibold">
+              {displayName}
             </div>
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full mt-3 py-3.5 rounded-pill font-extrabold text-sm flex items-center justify-center gap-2 transition-colors active:scale-[0.98] ${
-              isPkl
-                ? 'bg-purple-600 hover:bg-purple-500 text-white'
-                : isMini
-                  ? 'bg-sky-500 hover:bg-sky-400 text-[#07111A]'
-                  : 'bg-flare hover:bg-flare-hover text-[#17130A]'
-            }`}
+            className="w-full mt-3 py-3.5 rounded-pill font-extrabold text-sm flex items-center justify-center transition-colors active:scale-[0.98] bg-[#F0782D] hover:bg-[#FF8A24] text-white"
           >
-            <span>
-              {isSubmitting
-                ? 'Creating Room...'
-                : isMini
-                  ? 'Create IPL 2027 Mini Room & Select Franchise'
-                  : `Create ${isPkl ? 'PKL' : 'IPL Mega'} Room & Enter Lobby`}
-            </span>
-            <ArrowRight className="w-4 h-4" />
+            {isSubmitting
+              ? 'Creating Room...'
+              : isMini
+                ? 'Create IPL 2027 Mini Room & Select Franchise'
+                : `Create ${isPkl ? 'PKL' : 'IPL Mega'} Room & Enter Lobby`}
           </button>
         </form>
 
         {/* Safety & Legal Notice */}
         <div className="mt-6 pt-5 border-t border-night-border/80 text-center space-y-2">
-          <div className="flex items-center justify-center gap-1.5 text-xs text-floodlight-muted font-semibold">
-            <Shield className="w-4 h-4 text-turf" />
-            <span>Virtual Money Only</span>
+          <div className="text-xs text-floodlight-muted font-semibold">
+            Virtual Money Only
           </div>
           <p className="text-[11px] text-floodlight-subtle leading-relaxed">
             No real money, betting, prizes, or transactions. For social entertainment only.

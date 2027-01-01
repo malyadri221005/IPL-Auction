@@ -10,7 +10,7 @@ import {
   clearClientAuthState,
 } from '@/lib/auth-client';
 import { disconnectSocket } from '@/lib/socket';
-import { LogOut, LogIn, UserPlus, ChevronDown, History, Users, Trophy } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 export const UserNav: React.FC = () => {
   const router = useRouter();
@@ -129,17 +129,15 @@ export const UserNav: React.FC = () => {
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <Link
           href="/login"
-          className="px-2.5 sm:px-3 py-1.5 rounded-full bg-night-raised hover:bg-night-border border border-night-border text-floodlight text-xs font-bold transition-all flex items-center gap-1.5 shrink-0"
+          className="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#FFF1E6] hover:bg-[#FFE6D2] border border-[#E8DCD5] text-[#292526] text-xs font-bold transition-all shrink-0"
         >
-          <LogIn className="w-3.5 h-3.5 text-flare" />
-          <span>Log In</span>
+          Log In
         </Link>
         <Link
           href="/register"
-          className="hidden sm:flex px-3.5 py-1.5 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] text-xs font-extrabold shadow-flare transition-all items-center gap-1.5 shrink-0"
+          className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full bg-[#F0782D] hover:bg-[#FF852E] text-white text-xs font-extrabold shadow-flare transition-all shrink-0"
         >
-          <UserPlus className="w-3.5 h-3.5" />
-          <span>Register</span>
+          Register
         </Link>
       </div>
     );
@@ -153,7 +151,7 @@ export const UserNav: React.FC = () => {
         className="flex items-center gap-1.5 sm:gap-2 p-1 sm:px-3 sm:py-1.5 rounded-full bg-night-raised hover:bg-night-border border border-night-border text-floodlight text-xs font-bold transition-all"
         aria-expanded={isOpen}
       >
-        <div className="w-6 h-6 rounded-full bg-flare text-[#17130A] flex items-center justify-center font-black text-[11px] shrink-0">
+        <div className="w-6 h-6 rounded-full bg-flare text-white flex items-center justify-center font-black text-[11px] shrink-0">
           {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
         </div>
         <span className="hidden sm:inline truncate max-w-[100px] sm:max-w-[140px]">{user?.name}</span>
@@ -161,7 +159,7 @@ export const UserNav: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 rounded-card bg-night border border-night-border shadow-xl p-2 z-50 text-xs">
+        <div className="absolute right-0 mt-2 w-48 rounded-card bg-white border border-[#E8DCD5] shadow-xl p-2 z-50 text-xs">
           <div className="p-2 border-b border-night-border">
             <div className="font-bold text-floodlight truncate">{user.name}</div>
             <div className="text-[10px] text-floodlight-muted truncate">{user.email}</div>
@@ -171,26 +169,23 @@ export const UserNav: React.FC = () => {
             <Link
               href="/my-rooms"
               onClick={() => setIsOpen(false)}
-              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-floodlight hover:bg-night-raised hover:text-flare transition-colors font-medium text-left"
+              className="block w-full px-2.5 py-2 rounded-lg text-floodlight hover:bg-night-raised hover:text-flare transition-colors font-medium text-left"
             >
-              <Users className="w-3.5 h-3.5 text-flare" />
-              <span>My Rooms</span>
+              My Rooms
             </Link>
             <Link
               href="/history"
               onClick={() => setIsOpen(false)}
-              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-floodlight hover:bg-night-raised hover:text-flare transition-colors font-medium text-left"
+              className="block w-full px-2.5 py-2 rounded-lg text-floodlight hover:bg-night-raised hover:text-flare transition-colors font-medium text-left"
             >
-              <History className="w-3.5 h-3.5 text-flare" />
-              <span>Auction History</span>
+              Auction History
             </Link>
             <Link
               href="/leaderboard"
               onClick={() => setIsOpen(false)}
-              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-floodlight hover:bg-night-raised hover:text-flare transition-colors font-medium text-left"
+              className="block w-full px-2.5 py-2 rounded-lg text-floodlight hover:bg-night-raised hover:text-flare transition-colors font-medium text-left"
             >
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>Leaderboard</span>
+              Leaderboard
             </Link>
           </div>
 
@@ -198,10 +193,9 @@ export const UserNav: React.FC = () => {
             <button
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-hammer hover:bg-hammer/10 transition-colors font-bold text-left"
+              className="block w-full px-2.5 py-2 rounded-lg text-hammer hover:bg-hammer/10 transition-colors font-bold text-left"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>{isLoggingOut ? 'Logging out...' : 'Log Out'}</span>
+              {isLoggingOut ? 'Logging out...' : 'Log Out'}
             </button>
           </div>
         </div>

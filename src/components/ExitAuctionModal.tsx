@@ -32,7 +32,7 @@ export const ExitAuctionModal: React.FC<ExitAuctionModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.2 }}
-          className="relative max-w-md w-full bg-[#0D0F12] border border-night-border rounded-2xl p-6 sm:p-7 shadow-2xl z-10 overflow-hidden"
+          className="relative max-w-md w-full bg-[#302C30] border border-night-border rounded-2xl p-6 sm:p-7 shadow-2xl z-10 overflow-hidden"
         >
           {/* Top subtle decorative strip */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 via-amber-500 to-red-600" />

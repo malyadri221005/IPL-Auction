@@ -210,8 +210,7 @@ export default function MyRoomsPage() {
       {/* Header section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-night-border">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-widest mb-3">
-            <Users className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-widest mb-3">
             Your Auction Hub
           </div>
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-floodlight tracking-tight">
@@ -226,17 +225,15 @@ export default function MyRoomsPage() {
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
             href="/create"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#17130A] font-bold text-xs shadow-md transition-all active:scale-[0.98]"
+            className="px-4 py-2.5 rounded-xl bg-[#F0782D] hover:bg-[#FF8A24] text-white font-bold text-xs shadow-md transition-all active:scale-[0.98]"
           >
-            <PlusCircle className="w-4 h-4" />
-            <span>Create Room</span>
+            Create Room
           </Link>
           <Link
             href="/join"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-floodlight border border-white/10 font-bold text-xs transition-all active:scale-[0.98]"
+            className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-floodlight border border-white/10 font-bold text-xs transition-all active:scale-[0.98]"
           >
-            <LogIn className="w-4 h-4" />
-            <span>Join with Code</span>
+            Join with Code
           </Link>
         </div>
       </div>
@@ -249,7 +246,7 @@ export default function MyRoomsPage() {
             onClick={() => setActiveTab('all')}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
               activeTab === 'all'
-                ? 'bg-amber-400 text-[#17130A] shadow-sm'
+                ? 'bg-amber-400 text-white shadow-sm'
                 : 'text-floodlight-muted hover:text-floodlight'
             }`}
           >
@@ -258,7 +255,7 @@ export default function MyRoomsPage() {
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                 activeTab === 'all'
-                  ? 'bg-black/20 text-[#17130A]'
+                  ? 'bg-black/20 text-white'
                   : 'bg-night-border text-floodlight-muted'
               }`}
             >
@@ -270,7 +267,7 @@ export default function MyRoomsPage() {
             onClick={() => setActiveTab('active')}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
               activeTab === 'active'
-                ? 'bg-amber-400 text-[#17130A] shadow-sm'
+                ? 'bg-amber-400 text-white shadow-sm'
                 : 'text-floodlight-muted hover:text-floodlight'
             }`}
           >
@@ -290,7 +287,7 @@ export default function MyRoomsPage() {
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                 activeTab === 'active'
-                  ? 'bg-black/20 text-[#17130A]'
+                  ? 'bg-black/20 text-white'
                   : 'bg-night-border text-floodlight-muted'
               }`}
             >
@@ -302,7 +299,7 @@ export default function MyRoomsPage() {
             onClick={() => setActiveTab('waiting')}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
               activeTab === 'waiting'
-                ? 'bg-amber-400 text-[#17130A] shadow-sm'
+                ? 'bg-amber-400 text-white shadow-sm'
                 : 'text-floodlight-muted hover:text-floodlight'
             }`}
           >
@@ -311,7 +308,7 @@ export default function MyRoomsPage() {
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                 activeTab === 'waiting'
-                  ? 'bg-black/20 text-[#17130A]'
+                  ? 'bg-black/20 text-white'
                   : 'bg-night-border text-floodlight-muted'
               }`}
             >
@@ -323,16 +320,15 @@ export default function MyRoomsPage() {
             onClick={() => setActiveTab('completed')}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
               activeTab === 'completed'
-                ? 'bg-amber-400 text-[#17130A] shadow-sm'
+                ? 'bg-[#F0782D] text-white shadow-sm'
                 : 'text-floodlight-muted hover:text-floodlight'
             }`}
           >
-            <Trophy className="w-3.5 h-3.5" />
             <span>Completed</span>
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                 activeTab === 'completed'
-                  ? 'bg-black/20 text-[#17130A]'
+                  ? 'bg-black/20 text-white'
                   : 'bg-night-border text-floodlight-muted'
               }`}
             >
@@ -410,7 +406,7 @@ export default function MyRoomsPage() {
           </p>
           <Link
             href="/login?redirect=/my-rooms"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#17130A] font-bold text-sm shadow-md transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-white font-bold text-sm shadow-md transition-all"
           >
             <LogIn className="w-4 h-4" />
             Sign In Now
@@ -438,7 +434,7 @@ export default function MyRoomsPage() {
           <div className="flex items-center justify-center gap-3">
             <Link
               href="/create"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#17130A] font-bold text-xs shadow-md transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-white font-bold text-xs shadow-md transition-all"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               <span>Create Auction</span>
@@ -636,27 +632,17 @@ export default function MyRoomsPage() {
                   <div className="flex items-center gap-2">
                     <Link
                       href={actionHref}
-                      className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-bold text-xs transition-all duration-200 active:scale-[0.98] ${
+                      className={`flex-1 flex items-center justify-center py-2.5 px-4 rounded-xl font-bold text-xs transition-all duration-200 active:scale-[0.98] ${
                         isTerminated
                           ? 'bg-red-500/15 border border-red-500/40 hover:bg-red-500/25 text-red-300'
                           : isCompleted
-                          ? 'bg-night border border-amber-400/30 hover:border-amber-400 text-amber-300 hover:bg-amber-400/10'
+                          ? 'bg-night border border-[#F5BD18]/35 hover:border-[#F5BD18] text-[#F5BD18] hover:bg-[#F5BD18]/10'
                           : isWaiting
-                          ? 'bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40'
-                          : 'bg-amber-400 hover:bg-amber-300 text-[#17130A] shadow-md shadow-amber-400/10'
+                          ? 'bg-[#F0782D]/20 hover:bg-[#F0782D]/30 text-[#F5BD18] border border-[#F0782D]/40'
+                          : 'bg-[#F0782D] hover:bg-[#FF8A24] text-white shadow-md'
                       }`}
                     >
-                      {isTerminated ? (
-                        <Ban className="w-3.5 h-3.5" />
-                      ) : isCompleted ? (
-                        <Trophy className="w-3.5 h-3.5" />
-                      ) : isWaiting ? (
-                        <Clock className="w-3.5 h-3.5" />
-                      ) : (
-                        <Play className="w-3.5 h-3.5 fill-current" />
-                      )}
-                      <span>{actionLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      {actionLabel}
                     </Link>
 
                     {!isCompleted && !isTerminated && (

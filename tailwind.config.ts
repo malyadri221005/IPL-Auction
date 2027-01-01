@@ -10,35 +10,35 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        dusk: "#08090B",
+        dusk: "#211F21",
         night: {
-          DEFAULT: "#111214",
-          raised: "#191A1D",
-          border: "#2B2B2D",
+          DEFAULT: "#302C30",
+          raised: "#3B363B",
+          border: "#4B4449",
         },
         floodlight: {
-          DEFAULT: "#F4F0E6",
-          muted: "#A6A29A",
-          subtle: "#716D65",
+          DEFAULT: "#FFFFFF",
+          muted: "#C8C1C1",
+          subtle: "#A89F9F",
         },
         turf: {
-          DEFAULT: "#1FA36B",
-          glow: "rgba(31, 163, 107, 0.35)",
+          DEFAULT: "#22C55E",
+          glow: "rgba(34, 197, 94, 0.28)",
         },
         flare: {
-          DEFAULT: "#D6B65D",
-          hover: "#E6C96F",
-          glow: "rgba(214, 182, 93, 0.32)",
+          DEFAULT: "#F0782D",
+          hover: "#FF8A24",
+          glow: "rgba(240, 120, 45, 0.28)",
         },
         hammer: {
-          DEFAULT: "#FF3B4E",
-          glow: "rgba(255, 59, 78, 0.4)",
+          DEFAULT: "#EF4444",
+          glow: "rgba(239, 68, 68, 0.35)",
         },
         role: {
-          bat: "#F5B83D",
-          bowl: "#4C8DFF",
-          ar: "#2FCB8F",
-          wk: "#A56BFF",
+          bat: "#F5BD18",
+          bowl: "#F0782D",
+          ar: "#22C55E",
+          wk: "#C084FC",
         },
       },
       fontFamily: {

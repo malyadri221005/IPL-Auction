@@ -181,6 +181,9 @@ export const AUCTION_FORMAT_METADATA: Record<
  * e.g. 25_00_000 -> "₹25 L"
  */
 export function formatCurrency(amount: number): string {
+  if (amount == null || Number.isNaN(Number(amount))) {
+    return '₹0';
+  }
   if (amount >= 1_00_00_000) {
     const cr = amount / 1_00_00_000;
     // Format to max 2 decimals if not integer

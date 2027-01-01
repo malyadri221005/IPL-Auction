@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { HeroSection } from '@/components/HeroSection';
+import { ChallengeModesSection } from '@/components/modes/ChallengeModesSection';
 import { AnnouncementTicker } from '@/components/AnnouncementTicker';
 import { SportsSelectionSection } from '@/components/SportsSelectionSection';
 import { HowItWorksSection } from '@/components/HowItWorksSection';
@@ -57,7 +58,7 @@ export default function SportsAuctionHomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#07070A] text-floodlight flex flex-col selection:bg-flare selection:text-black">
+    <div className="relative min-h-screen bg-[#FFF8F2] text-[#292526] flex flex-col selection:bg-[#FFE6D2] selection:text-[#292526]">
       {/* Resume Active Auction Session Modal if user had an in-flight auction */}
       <ResumeAuctionModal />
 
@@ -80,6 +81,9 @@ export default function SportsAuctionHomePage() {
         onCreateRoom={handleOpenCreate}
         onJoinRoom={handleOpenJoin}
       />
+
+      {/* 2b. New IPL Challenge Modes (14-0 Multiplayer & AI Solo — Independent Desktop/Mobile) */}
+      <ChallengeModesSection />
 
       {/* 3. Explore Auction Experiences (Interactive Horizontal Carousel) */}
       <SportsSelectionSection

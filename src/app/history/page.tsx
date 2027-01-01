@@ -174,8 +174,7 @@ export default function HistoryPage() {
       {/* Header section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-night-border">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-flare/10 border border-flare/30 text-flare text-[11px] font-bold uppercase tracking-widest mb-3">
-            <Clock className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-flare/10 border border-flare/30 text-flare text-[11px] font-bold uppercase tracking-widest mb-3">
             Auction Records
           </div>
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-floodlight tracking-tight">
@@ -190,11 +189,9 @@ export default function HistoryPage() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
           <Link
             href="/my-rooms"
-            className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-night-raised hover:bg-white/10 text-floodlight border border-night-border text-xs font-bold transition-all shadow-sm"
+            className="flex items-center justify-center px-3.5 py-2 rounded-xl bg-night-raised hover:bg-white/10 text-floodlight border border-night-border text-xs font-bold transition-all shadow-sm"
           >
-            <Users className="w-3.5 h-3.5 text-flare" />
-            <span>Manage My Rooms</span>
-            <ArrowRight className="w-3.5 h-3.5 text-flare" />
+            Manage My Rooms
           </Link>
 
           <div className="flex items-center bg-night-raised border border-night-border rounded-xl p-1 shrink-0">
@@ -202,7 +199,7 @@ export default function HistoryPage() {
               onClick={() => setActiveTab('ongoing')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                 activeTab === 'ongoing'
-                  ? 'bg-flare text-[#17130A] shadow-flare'
+                  ? 'bg-flare text-white shadow-flare'
                   : 'text-floodlight-muted hover:text-floodlight'
               }`}
             >
@@ -212,7 +209,7 @@ export default function HistoryPage() {
             </span>
             <span>Ongoing Auctions</span>
             <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-              activeTab === 'ongoing' ? 'bg-black/20 text-[#17130A]' : 'bg-night-border text-floodlight-muted'
+              activeTab === 'ongoing' ? 'bg-black/20 text-white' : 'bg-night-border text-floodlight-muted'
             }`}>
               {ongoing.length}
             </span>
@@ -222,14 +219,13 @@ export default function HistoryPage() {
             onClick={() => setActiveTab('completed')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'completed'
-                ? 'bg-flare text-[#17130A] shadow-flare'
+                ? 'bg-flare text-white shadow-flare'
                 : 'text-floodlight-muted hover:text-floodlight'
             }`}
           >
-            <Trophy className="w-3.5 h-3.5" />
             <span>Completed Auctions</span>
             <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-              activeTab === 'completed' ? 'bg-black/20 text-[#17130A]' : 'bg-night-border text-floodlight-muted'
+              activeTab === 'completed' ? 'bg-black/20 text-white' : 'bg-night-border text-floodlight-muted'
             }`}>
               {completed.length}
             </span>
@@ -270,7 +266,7 @@ export default function HistoryPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/login?redirect=/history"
-              className="w-full sm:w-auto px-6 py-3 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-xs shadow-flare transition-all"
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-flare hover:bg-flare-hover text-white font-extrabold text-xs shadow-flare transition-all"
             >
               Log In Now
             </Link>
@@ -313,7 +309,7 @@ export default function HistoryPage() {
                   <div className="flex items-center justify-center gap-3">
                     <Link
                       href="/create"
-                      className="px-5 py-2.5 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-xs shadow-flare transition-all"
+                      className="px-5 py-2.5 rounded-full bg-flare hover:bg-flare-hover text-white font-extrabold text-xs shadow-flare transition-all"
                     >
                       Create Room
                     </Link>
@@ -442,10 +438,9 @@ export default function HistoryPage() {
                         </div>
                         <Link
                           href={`/room/${room.room_code}`}
-                          className="px-4 py-2 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-xs shadow-flare flex items-center gap-1.5 transition-all group-hover:scale-105 shrink-0"
+                          className="px-4 py-2 rounded-full bg-flare hover:bg-flare-hover text-white font-extrabold text-xs shadow-flare transition-all shrink-0"
                         >
-                          <span>Continue Auction</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          Continue Auction
                         </Link>
                       </div>
                     </div>
@@ -459,19 +454,16 @@ export default function HistoryPage() {
           {activeTab === 'completed' && (
             <div>
               {completed.length === 0 ? (
-                <div className="rounded-2xl border border-white/[.08] bg-night-raised/40 p-10 sm:p-16 text-center max-w-xl mx-auto my-8">
-                  <div className="w-12 h-12 rounded-xl bg-flare/10 border border-flare/20 flex items-center justify-center text-flare mx-auto mb-4">
-                    <Trophy className="w-6 h-6" />
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-floodlight mb-1">
+                <div className="rounded-2xl border border-[#E8DCD5] bg-white p-10 sm:p-16 text-center max-w-xl mx-auto my-8 shadow-sm">
+                  <h3 className="font-display text-xl font-bold text-[#292526] mb-1">
                     No Completed Auctions Yet
                   </h3>
-                  <p className="text-xs text-floodlight-muted leading-relaxed mb-6">
+                  <p className="text-xs text-[#6B6260] leading-relaxed mb-6">
                     Auctions you complete will appear here with full squad scorecards, championship awards and leaderboard archives.
                   </p>
                   <Link
                     href="/create"
-                    className="px-5 py-2.5 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-xs shadow-flare transition-all inline-block"
+                    className="px-5 py-2.5 rounded-full bg-flare hover:bg-flare-hover text-white font-extrabold text-xs shadow-flare transition-all inline-block"
                   >
                     Start an Auction
                   </Link>
@@ -518,8 +510,8 @@ export default function HistoryPage() {
                         <div className="mt-4 p-3 rounded-xl bg-night border border-night-border space-y-2 text-xs">
                           {room.champion_name && (
                             <div className="flex items-center justify-between">
-                              <span className="text-floodlight-muted text-[11px] flex items-center gap-1">
-                                <Trophy className="w-3 h-3 text-flare" /> Champion:
+                              <span className="text-floodlight-muted text-[11px]">
+                                Champion:
                               </span>
                               <span className="font-bold text-flare truncate max-w-[150px]">{room.champion_name}</span>
                             </div>
@@ -527,8 +519,8 @@ export default function HistoryPage() {
 
                           {room.user_rank && (
                             <div className="flex items-center justify-between pt-1 border-t border-night-border/60">
-                              <span className="text-floodlight-muted text-[11px] flex items-center gap-1">
-                                <Medal className="w-3 h-3 text-flare" /> Final Rank:
+                              <span className="text-floodlight-muted text-[11px]">
+                                Final Rank:
                               </span>
                               <span className={`font-display text-xs font-black px-2 py-0.5 rounded ${
                                 room.user_rank === 1 ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30' :
@@ -536,9 +528,9 @@ export default function HistoryPage() {
                                 room.user_rank === 3 ? 'bg-amber-700/20 text-amber-500 border border-amber-700/30' :
                                 'bg-white/5 text-floodlight'
                               }`}>
-                                {room.user_rank === 1 ? '🏆 1ST PLACE' :
-                                 room.user_rank === 2 ? '🥈 2ND PLACE' :
-                                 room.user_rank === 3 ? '🥉 3RD PLACE' :
+                                {room.user_rank === 1 ? '1ST PLACE' :
+                                 room.user_rank === 2 ? '2ND PLACE' :
+                                 room.user_rank === 3 ? '3RD PLACE' :
                                  `RANK #${room.user_rank}`}
                               </span>
                             </div>
@@ -580,7 +572,7 @@ export default function HistoryPage() {
                         <div className="flex items-center gap-2">
                           <Link
                             href={`/results/${room.room_code}`}
-                            className="px-4 py-2 rounded-full border border-flare/40 hover:bg-flare hover:text-[#17130A] text-flare font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all"
+                            className="px-4 py-2 rounded-full border border-flare/40 hover:bg-flare hover:text-white text-flare font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all"
                           >
                             <span>View Results</span>
                             <ExternalLink className="w-3.5 h-3.5" />

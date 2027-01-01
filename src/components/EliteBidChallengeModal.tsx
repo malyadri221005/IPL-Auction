@@ -179,7 +179,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
       aria-label="Elite Bid Challenge"
       data-testid="elite-bid-challenge-modal"
     >
-      <div className="relative w-full max-w-2xl rounded-2xl border border-[#D6B65D]/60 bg-gradient-to-b from-[#13110C] via-[#0D0E13] to-[#08090D] shadow-[0_28px_90px_rgba(0,0,0,0.85),0_0_45px_rgba(214,182,93,0.16)] overflow-hidden my-auto">
+      <div className="relative w-full max-w-2xl rounded-2xl border border-[#F0782D]/60 bg-gradient-to-b from-[#13110C] via-[#0D0E13] to-[#08090D] shadow-[0_28px_90px_rgba(0,0,0,0.85),0_0_45px_rgba(214,182,93,0.16)] overflow-hidden my-auto">
         {/* Top metallic bar */}
         <div
           className={`h-1 w-full ${
@@ -196,14 +196,14 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
               className={`w-9 h-9 rounded-xl flex items-center justify-center border shrink-0 ${
                 isTieBreaker
                   ? 'bg-red-500/15 border-red-400/50 text-red-300'
-                  : 'bg-[#D6B65D]/15 border-[#D6B65D]/50 text-[#F3D88B]'
+                  : 'bg-[#F0782D]/15 border-[#F0782D]/50 text-[#F5BD18]'
               }`}
             >
               {isTieBreaker ? <Swords className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-display text-lg sm:text-2xl font-black tracking-wide text-[#F4F0E6] leading-none">
+                <h2 className="font-display text-lg sm:text-2xl font-black tracking-wide text-white leading-none">
                   ELITE BID CHALLENGE
                 </h2>
                 <span
@@ -212,7 +212,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                       ? 'bg-red-500/20 border-red-400/50 text-red-200'
                       : isRevealed
                       ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300'
-                      : 'bg-[#D6B65D]/15 border-[#D6B65D]/45 text-[#F3D88B]'
+                      : 'bg-[#F0782D]/15 border-[#F0782D]/45 text-[#F5BD18]'
                   }`}
                 >
                   {isTieBreaker
@@ -224,8 +224,8 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                     : 'Sealed Bids'}
                 </span>
               </div>
-              <p className="text-[11px] text-[#A6A29A] mt-0.5 flex items-center gap-1.5">
-                <Lock className="w-3 h-3 text-[#D6B65D] shrink-0" />
+              <p className="text-[11px] text-[#C8C1C1] mt-0.5 flex items-center gap-1.5">
+                <Lock className="w-3 h-3 text-[#F5BD18] shrink-0" />
                 <span>
                   {isRevealed
                     ? 'All sealed submissions revealed.'
@@ -243,7 +243,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
               className={`px-3 py-1.5 rounded-xl border text-center shrink-0 min-w-[68px] ${
                 isUrgent
                   ? 'bg-red-500/20 border-red-400/60 text-red-200 animate-pulse'
-                  : 'bg-[#17140D] border-[#D6B65D]/45 text-[#F3D88B]'
+                  : 'bg-[#17140D] border-[#F0782D]/45 text-[#F5BD18]'
               }`}
             >
               <div className="flex items-center justify-center gap-1 text-[9px] uppercase font-bold tracking-wider opacity-80">
@@ -277,27 +277,27 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#D6B65D]/15 border border-[#D6B65D]/40 text-[#F3D88B]">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F0782D]/15 border border-[#F0782D]/40 text-[#F5BD18]">
                   {challenge.player.role}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#A6A29A]">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C8C1C1]">
                   {playerCountry}
                 </span>
               </div>
-              <h3 className="font-display text-xl sm:text-2xl font-black text-[#F4F0E6] truncate mt-1">
+              <h3 className="font-display text-xl sm:text-2xl font-black text-white truncate mt-1">
                 {challenge.player.name}
               </h3>
               <div className="flex items-center gap-4 mt-1 text-xs">
                 <div>
-                  <span className="text-[#8E8A81] mr-1">
+                  <span className="text-[#C8C1C1] mr-1">
                     {isTieBreaker ? 'Tied High:' : 'Live Bid:'}
                   </span>
-                  <span className="font-mono font-black text-[#F3D88B]">
+                  <span className="font-mono font-black text-[#F5BD18]">
                     {formatCurrency(challenge.floor_bid)}
                   </span>
                 </div>
                 {isOpen && (
-                  <div className="text-[#A6A29A]">
+                  <div className="text-[#C8C1C1]">
                     <span className="font-mono font-bold text-white">
                       {challenge.responded_count}/{challenge.total_eligible_count}
                     </span>{' '}
@@ -313,21 +313,21 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
             <>
               {isSpectator || !challenge.is_viewer_eligible ? (
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5 text-center space-y-1.5">
-                  <p className="text-sm font-bold text-[#F4F0E6]">
+                  <p className="text-sm font-bold text-white">
                     {isSpectator
                       ? 'Spectator View — Sealed Round In Progress'
                       : isTieBreaker
                       ? 'Your franchise is not part of this sudden-death tie-breaker.'
                       : 'Your franchise is not eligible to submit in this round.'}
                   </p>
-                  <p className="text-xs text-[#A6A29A]">
+                  <p className="text-xs text-[#C8C1C1]">
                     {isHost
                       ? `Host Status: ${challenge.responded_count} of ${challenge.total_eligible_count} eligible franchises responded.`
                       : 'Results will be revealed automatically when the countdown expires.'}
                   </p>
                 </div>
               ) : (
-                <div className="rounded-xl border border-[#D6B65D]/35 bg-[#121318]/90 p-4 space-y-3.5">
+                <div className="rounded-xl border border-[#F0782D]/35 bg-[#302C30]/90 p-4 space-y-3.5">
                   {/* Own Franchise Purse Summary */}
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -338,16 +338,16 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                         {franchiseCode}
                       </span>
                       <div className="min-w-0">
-                        <div className="font-bold text-sm text-[#F4F0E6] truncate">
+                        <div className="font-bold text-sm text-white truncate">
                           {franchiseName}
                         </div>
-                        <div className="text-[10.5px] text-[#A6A29A]">
+                        <div className="text-[10.5px] text-[#C8C1C1]">
                           Purse:{' '}
-                          <strong className="text-[#F4F0E6] font-mono">
+                          <strong className="text-white font-mono">
                             {formatCurrency(currentUser?.purse_remaining ?? 0)}
                           </strong>
                           {' · '}Max Offer:{' '}
-                          <strong className="text-[#F3D88B] font-mono">
+                          <strong className="text-[#F5BD18] font-mono">
                             {formatCurrency(maxAffordable)}
                           </strong>
                         </div>
@@ -377,12 +377,12 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                   ) : (
                     <form onSubmit={handleFinalOfferClick} className="space-y-3">
                       <div>
-                        <label className="block text-[10.5px] font-bold uppercase tracking-wider text-[#A6A29A] mb-1.5">
+                        <label className="block text-[10.5px] font-bold uppercase tracking-wider text-[#C8C1C1] mb-1.5">
                           Your Sealed Final Offer (₹ Crore — must exceed {formatCurrency(challenge.floor_bid)})
                         </label>
                         <div className="flex items-center gap-2">
                           <div className="relative flex-1">
-                            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#D6B65D] font-bold text-sm">
+                            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#F5BD18] font-bold text-sm">
                               ₹
                             </span>
                             <input
@@ -396,10 +396,10 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                                 setLocalError(null);
                               }}
                               disabled={!canSubmit}
-                              className="w-full h-11 rounded-xl bg-[#08090C] border border-[#D6B65D]/40 focus:border-[#F3D88B] outline-none pl-8 pr-12 font-mono text-base font-black text-[#F4F0E6]"
+                              className="w-full h-11 rounded-xl bg-[#08090C] border border-[#F0782D]/40 focus:border-[#F3D88B] outline-none pl-8 pr-12 font-mono text-base font-black text-white"
                               placeholder="19.00"
                             />
-                            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8E8A81]">
+                            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#C8C1C1]">
                               Cr
                             </span>
                           </div>
@@ -418,7 +418,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                               type="button"
                               disabled={!canSubmit}
                               onClick={() => handleQuickBump(b.val)}
-                              className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#D6B65D]/20 border border-white/10 hover:border-[#D6B65D]/45 text-[11px] font-bold text-[#F4F0E6] transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#F0782D]/20 border border-white/10 hover:border-[#F0782D]/45 text-[11px] font-bold text-white transition-colors cursor-pointer"
                             >
                               {b.label}
                             </button>
@@ -442,7 +442,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                             <button
                               type="button"
                               onClick={() => setConfirmingPass(false)}
-                              className="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-bold text-[#F4F0E6] hover:bg-white/10 cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-bold text-white hover:bg-white/10 cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -463,7 +463,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                           <button
                             type="submit"
                             disabled={!canSubmit || maxAffordable <= challenge.floor_bid}
-                            className="sm:col-span-2 h-11 rounded-full bg-gradient-to-r from-[#E6C96F] via-[#D6B65D] to-[#C49D3D] hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed text-[#141007] font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-1.5 shadow-[0_6px_22px_rgba(214,182,93,0.3)] cursor-pointer transition-all active:scale-[0.98]"
+                            className="sm:col-span-2 h-11 rounded-full bg-gradient-to-r from-[#F0782D] to-[#FF8A24] hover:brightness-105 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-1.5 shadow-[0_6px_22px_rgba(214,182,93,0.3)] cursor-pointer transition-all active:scale-[0.98]"
                           >
                             <span>{hasOffer ? 'UPDATE FINAL OFFER' : 'FINAL OFFER'}</span>
                             <ArrowRight className="w-4 h-4" />
@@ -496,14 +496,14 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
           {isRevealed && (
             <div className="space-y-3.5">
               {challenge.status === 'SETTLED' && challenge.winner_franchise_code ? (
-                <div className="rounded-xl border border-[#D6B65D]/60 bg-gradient-to-r from-[#241C0A] via-[#1A160D] to-[#241C0A] p-4 text-center space-y-1 shadow-[0_0_30px_rgba(214,182,93,0.2)]">
-                  <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#F3D88B]">
+                <div className="rounded-xl border border-[#F0782D]/60 bg-gradient-to-r from-[#241C0A] via-[#1A160D] to-[#241C0A] p-4 text-center space-y-1 shadow-[0_0_30px_rgba(214,182,93,0.2)]">
+                  <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#F5BD18]">
                     Elite Bid Challenge Winner
                   </div>
-                  <div className="font-display text-2xl sm:text-3xl font-black text-[#F4F0E6]">
+                  <div className="font-display text-2xl sm:text-3xl font-black text-white">
                     {challenge.winner_franchise_name} ({challenge.winner_franchise_code})
                   </div>
-                  <div className="font-mono text-xl font-black text-[#F3D88B]">
+                  <div className="font-mono text-xl font-black text-[#F5BD18]">
                     SOLD FOR {formatCurrency(challenge.winning_amount ?? 0)}
                   </div>
                 </div>
@@ -513,7 +513,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Resuming Live Auction</span>
                   </div>
-                  <p className="text-xs text-[#F4F0E6]/90">
+                  <p className="text-xs text-white/90">
                     {challenge.resolution_reason || `No valid offers received. Bidding resumes at ${formatCurrency(challenge.trigger_live_bid)}.`}
                   </p>
                 </div>
@@ -521,7 +521,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
 
               {/* Revealed Submissions Table */}
               <div className="rounded-xl border border-white/10 bg-[#0A0B0F] overflow-hidden">
-                <div className="px-3.5 py-2 border-b border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#8E8A81]">
+                <div className="px-3.5 py-2 border-b border-white/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#C8C1C1]">
                   <span>Franchise</span>
                   <span>Sealed Decision</span>
                 </div>
@@ -530,7 +530,7 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                     <div
                       key={row.participant_id}
                       className={`px-3.5 py-2.5 flex items-center justify-between text-xs ${
-                        row.is_winner ? 'bg-[#D6B65D]/15' : ''
+                        row.is_winner ? 'bg-[#F0782D]/15' : ''
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
@@ -540,11 +540,11 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
                         >
                           {row.franchise_code}
                         </span>
-                        <span className="font-bold text-[#F4F0E6] truncate">
+                        <span className="font-bold text-white truncate">
                           {row.franchise_name}
                         </span>
                         {row.is_winner && (
-                          <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#D6B65D] text-[#141007]">
+                          <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#F0782D] text-white">
                             WINNER
                           </span>
                         )}
@@ -552,11 +552,11 @@ export const EliteBidChallengeModal: React.FC<EliteBidChallengeModalProps> = ({
 
                       <div className="font-mono font-black shrink-0 ml-2">
                         {row.submission_type === 'FINAL_OFFER' && row.amount !== null ? (
-                          <span className={row.is_winner ? 'text-[#F3D88B]' : 'text-[#F4F0E6]'}>
+                          <span className={row.is_winner ? 'text-[#F5BD18]' : 'text-white'}>
                             {formatCurrency(row.amount)}
                           </span>
                         ) : (
-                          <span className="text-[#8E8A81] text-[11px] font-bold">
+                          <span className="text-[#C8C1C1] text-[11px] font-bold">
                             {row.auto_passed ? 'PASS (Timeout)' : 'PASS'}
                           </span>
                         )}

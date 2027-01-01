@@ -153,7 +153,7 @@ export const ResumeAuctionModal: React.FC = () => {
                 onClick={() => setSelectedRoom(r)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                   selectedRoom.room_code === r.room_code
-                    ? 'bg-flare text-[#17130A] shadow-flare'
+                    ? 'bg-flare text-white shadow-flare'
                     : 'bg-night-raised border border-night-border text-floodlight-muted hover:text-floodlight'
                 }`}
               >
@@ -208,19 +208,17 @@ export const ResumeAuctionModal: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <button
             onClick={() => handleContinue(selectedRoom.room_code)}
-            className="w-full sm:flex-1 py-3.5 px-6 rounded-full bg-flare hover:bg-flare-hover text-[#17130A] font-extrabold text-sm shadow-flare flex items-center justify-center gap-2 transition-all hover:scale-[1.02]"
+            className="w-full sm:flex-1 py-3.5 px-6 rounded-full bg-flare hover:bg-flare-hover text-white font-extrabold text-sm shadow-flare flex items-center justify-center transition-all hover:scale-[1.02]"
           >
-            <span>Continue Auction</span>
-            <ArrowRight className="w-4 h-4" />
+            Continue Auction
           </button>
 
           <Link
             href="/my-rooms"
             onClick={() => setIsOpen(false)}
-            className="w-full sm:w-auto py-3.5 px-5 rounded-full border border-night-border hover:bg-night-border text-floodlight font-bold text-xs flex items-center justify-center gap-2 transition-all shrink-0"
+            className="w-full sm:w-auto py-3.5 px-5 rounded-full border border-night-border hover:bg-night-border text-floodlight font-bold text-xs flex items-center justify-center transition-all shrink-0"
           >
-            <Users className="w-3.5 h-3.5 text-flare" />
-            <span>My Rooms</span>
+            My Rooms
           </Link>
         </div>
 

@@ -230,9 +230,9 @@ export default function PlayerDiscoveryPage() {
       return {
         status: 'AUCTION NOT SELECTED' as const,
         label: 'Global Pool',
-        badgeBg: 'bg-white/5',
-        badgeText: 'text-zinc-400',
-        badgeBorder: 'border-white/10',
+        badgeBg: 'bg-[#FFF8F2]',
+        badgeText: 'text-[#6B6260]',
+        badgeBorder: 'border-[#E8DCD5]',
         details: null,
       };
     }
@@ -243,9 +243,9 @@ export default function PlayerDiscoveryPage() {
         return {
           status: 'SOLD' as const,
           label: 'SOLD',
-          badgeBg: 'bg-emerald-500/10',
-          badgeText: 'text-emerald-400',
-          badgeBorder: 'border-emerald-500/30',
+          badgeBg: 'bg-emerald-50',
+          badgeText: 'text-emerald-800',
+          badgeBorder: 'border-emerald-200',
           details: `${info.winning_team ? info.winning_team : 'Sold'} • ${formatCurrency(info.winning_bid || player.base_price)}`,
         };
       }
@@ -253,9 +253,9 @@ export default function PlayerDiscoveryPage() {
         return {
           status: 'UNSOLD' as const,
           label: 'UNSOLD',
-          badgeBg: 'bg-rose-500/10',
-          badgeText: 'text-rose-400',
-          badgeBorder: 'border-rose-500/30',
+          badgeBg: 'bg-rose-50',
+          badgeText: 'text-rose-800',
+          badgeBorder: 'border-rose-200',
           details: 'Unsold in Bidding',
         };
       }
@@ -263,9 +263,9 @@ export default function PlayerDiscoveryPage() {
         return {
           status: 'WITHDRAWN' as const,
           label: 'WITHDRAWN',
-          badgeBg: 'bg-amber-500/10',
-          badgeText: 'text-amber-400',
-          badgeBorder: 'border-amber-500/30',
+          badgeBg: 'bg-amber-50',
+          badgeText: 'text-amber-800',
+          badgeBorder: 'border-amber-200',
           details: 'Withdrawn',
         };
       }
@@ -273,9 +273,9 @@ export default function PlayerDiscoveryPage() {
         return {
           status: 'AVAILABLE' as const,
           label: 'AVAILABLE',
-          badgeBg: 'bg-cyan-500/10',
-          badgeText: 'text-cyan-300',
-          badgeBorder: 'border-cyan-500/30',
+          badgeBg: 'bg-[#FFE6D2]',
+          badgeText: 'text-[#D9571E]',
+          badgeBorder: 'border-[#F0782D]/35',
           details: 'In Auction Pool',
         };
       }
@@ -286,9 +286,9 @@ export default function PlayerDiscoveryPage() {
       return {
         status: 'AVAILABLE' as const,
         label: 'AVAILABLE',
-        badgeBg: 'bg-cyan-500/10',
-        badgeText: 'text-cyan-300',
-        badgeBorder: 'border-cyan-500/30',
+        badgeBg: 'bg-[#FFE6D2]',
+        badgeText: 'text-[#D9571E]',
+        badgeBorder: 'border-[#F0782D]/35',
         details: 'In Auction Pool',
       };
     }
@@ -296,9 +296,9 @@ export default function PlayerDiscoveryPage() {
     return {
       status: 'NOT IN AUCTION' as const,
       label: 'NOT IN AUCTION',
-      badgeBg: 'bg-zinc-800/40',
-      badgeText: 'text-zinc-500',
-      badgeBorder: 'border-zinc-700/40',
+      badgeBg: 'bg-[#FFF8F2]',
+      badgeText: 'text-[#6B6260]',
+      badgeBorder: 'border-[#E8DCD5]',
       details: 'Not in Room Pool',
     };
   }, [auctionAvailability]);
@@ -403,71 +403,66 @@ export default function PlayerDiscoveryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-white">
+    <div className="min-h-screen bg-[#FFF8F2] text-[#292526]">
       {/* 1. HERO & PLATFORM HEADER */}
-      <section className="relative border-b border-white/10 bg-gradient-to-b from-[#121316] to-[#08090B] pt-8 pb-10 px-4 sm:px-6 lg:px-8">
+      <section className="relative border-b border-[#E8DCD5] bg-gradient-to-b from-[#FFF1E6] to-[#FFF8F2] pt-8 pb-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Header titles */}
           <div className="text-center max-w-3xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-xs font-bold tracking-widest uppercase mb-3">
-              <span>Official Player Database Registry</span>
+            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FFE6D2] border border-[#F0782D]/35 text-[#D9571E] text-xs font-bold tracking-widest uppercase mb-3">
+              Official Player Database Registry
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase font-display bg-gradient-to-r from-white via-zinc-200 to-amber-200 bg-clip-text text-transparent">
-              PLAYER DISCOVERY CENTRE
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight uppercase font-display text-[#292526]">
+              PLAYER <span className="text-[#F0782D]">DISCOVERY</span> CENTRE
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-zinc-400 font-medium">
+            <p className="mt-2 text-sm sm:text-base text-[#6B6260] font-medium">
               Explore players, career records, season statistics and auction availability across both leagues.
             </p>
           </div>
 
-          {/* Platform Stats Strip */}
+          {/* Platform Stats Strip — Bright SRH Dashboard Metric Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 max-w-5xl mx-auto">
-            <div className="p-3.5 rounded-2xl bg-[#0E0F12]/80 border border-white/10 text-center">
-              <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 mb-1">
-                <Users className="w-3.5 h-3.5 text-amber-400" />
-                <span>Managers</span>
+            <div className="p-4 rounded-xl bg-white border border-[#E8DCD5] border-t-2 border-t-[#F0782D] shadow-sm">
+              <div className="text-[11px] text-[#6B6260] font-bold uppercase tracking-wider mb-1">
+                Managers
               </div>
-              <div className="text-xl sm:text-2xl font-black text-white font-display">
+              <div className="text-2xl sm:text-3xl font-black text-[#292526] font-display leading-none">
                 {platformStats.registeredManagers > 0 ? platformStats.registeredManagers.toLocaleString() : '10K+'}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#0E0F12]/80 border border-white/10 text-center">
-              <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 mb-1">
-                <Gamepad2 className="w-3.5 h-3.5 text-purple-400" />
-                <span>Auctions</span>
+            <div className="p-4 rounded-xl bg-white border border-[#E8DCD5] border-t-2 border-t-[#F0782D] shadow-sm">
+              <div className="text-[11px] text-[#6B6260] font-bold uppercase tracking-wider mb-1">
+                Auctions
               </div>
-              <div className="text-xl sm:text-2xl font-black text-white font-display">
+              <div className="text-2xl sm:text-3xl font-black text-[#292526] font-display leading-none">
                 {platformStats.roomsCreated > 0 ? platformStats.roomsCreated.toLocaleString() : '3.2K+'}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#0E0F12]/80 border border-white/10 text-center">
-              <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 mb-1">
-                <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                <span>IPL Players</span>
+            <div className="p-4 rounded-xl bg-[#FFE6D2]/45 border border-[#F0782D]/35 border-t-2 border-t-[#F0782D] shadow-sm">
+              <div className="text-[11px] text-[#6B6260] font-bold uppercase tracking-wider mb-1">
+                IPL Players
               </div>
-              <div className="text-xl sm:text-2xl font-black text-amber-300 font-display">
+              <div className="text-2xl sm:text-3xl font-black text-[#D9571E] font-display leading-none">
                 {ALL_PLAYERS.length}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#0E0F12]/80 border border-white/10 text-center">
-              <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 mb-1">
-                <Shield className="w-3.5 h-3.5 text-orange-400" />
-                <span>PKL Players</span>
+            <div className="p-4 rounded-xl bg-[#FFE6D2]/45 border border-[#F0782D]/35 border-t-2 border-t-[#F5BD18] shadow-sm">
+              <div className="text-[11px] text-[#6B6260] font-bold uppercase tracking-wider mb-1">
+                PKL Players
               </div>
-              <div className="text-xl sm:text-2xl font-black text-orange-400 font-display">
+              <div className="text-2xl sm:text-3xl font-black text-[#D9571E] font-display leading-none">
                 {ALL_PKL_PLAYERS.length}
               </div>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-[#0E0F12]/80 border border-white/10 text-center">
-              <div className="text-xs text-zinc-400 font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 mb-1">
-                <Award className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Franchises</span>
+            <div className="col-span-2 sm:col-span-1 p-4 rounded-xl bg-white border border-[#E8DCD5] border-t-2 border-t-[#F0782D] shadow-sm">
+              <div className="text-[11px] text-[#6B6260] font-bold uppercase tracking-wider mb-1">
+                Franchises
               </div>
-              <div className="text-xl sm:text-2xl font-black text-emerald-300 font-display">
+              <div className="text-2xl sm:text-3xl font-black text-emerald-700 font-display leading-none">
                 {platformStats.iplFranchises + platformStats.pklFranchises}
               </div>
             </div>
@@ -475,18 +470,17 @@ export default function PlayerDiscoveryPage() {
 
           {/* 2. PROMINENT LEAGUE NAVIGATION TABS */}
           <div className="flex justify-center mt-8">
-            <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-[#0B0C0E] border border-white/15 shadow-2xl gap-1">
+            <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-white border border-[#E8DCD5] shadow-sm gap-1">
               <button
                 type="button"
                 onClick={() => setSport('IPL')}
-                className={`flex items-center gap-2.5 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'IPL'
-                  ? 'bg-gradient-to-r from-amber-500/20 via-amber-400/25 to-amber-500/10 text-amber-300 border border-amber-400/40 shadow-lg shadow-amber-500/10 font-black'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
+                className={`flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'IPL'
+                  ? 'bg-[#F0782D] text-white border border-[#F0782D] font-black shadow-sm'
+                  : 'text-[#292526] hover:bg-[#FFF1E6] border border-transparent'
                   }`}
               >
-                <span className="text-lg">🏏</span>
                 <span>IPL CRICKET</span>
-                <span className={`text-xs px-2 py-0.5 rounded-full ${sport === 'IPL' ? 'bg-amber-400/20 text-amber-200 font-mono' : 'bg-zinc-800 text-zinc-400 font-mono'}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-mono ${sport === 'IPL' ? 'bg-white/25 text-white' : 'bg-[#FFF1E6] text-[#6B6260]'}`}>
                   {ALL_PLAYERS.length}
                 </span>
               </button>
@@ -494,13 +488,13 @@ export default function PlayerDiscoveryPage() {
               <button
                 type="button"
                 onClick={() => setSport('IPL_2027')}
-                className={`flex items-center gap-2.5 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'IPL_2027'
-                  ? 'bg-gradient-to-r from-emerald-500/20 via-emerald-400/25 to-emerald-500/10 text-emerald-300 border border-emerald-400/40 shadow-lg shadow-emerald-500/10 font-black'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
+                className={`flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'IPL_2027'
+                  ? 'bg-[#F0782D] text-white border border-[#F0782D] font-black shadow-sm'
+                  : 'text-[#292526] hover:bg-[#FFF1E6] border border-transparent'
                   }`}
               >
                 <span>IPL 2027 V2.2</span>
-                <span className={`text-xs px-2 py-0.5 rounded-full ${sport === 'IPL_2027' ? 'bg-emerald-400/20 text-emerald-200 font-mono' : 'bg-zinc-800 text-zinc-400 font-mono'}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-mono ${sport === 'IPL_2027' ? 'bg-white/25 text-white' : 'bg-[#FFF1E6] text-[#6B6260]'}`}>
                   {mini2027Pool.length}
                 </span>
               </button>
@@ -508,14 +502,13 @@ export default function PlayerDiscoveryPage() {
               <button
                 type="button"
                 onClick={() => setSport('PKL')}
-                className={`flex items-center gap-2.5 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'PKL'
-                  ? 'bg-gradient-to-r from-orange-500/20 via-orange-400/25 to-orange-500/10 text-orange-400 border border-orange-400/40 shadow-lg shadow-orange-500/10 font-black'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'
+                className={`flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wider uppercase transition-all duration-200 cursor-pointer ${sport === 'PKL'
+                  ? 'bg-[#F0782D] text-white border border-[#F0782D] font-black shadow-sm'
+                  : 'text-[#292526] hover:bg-[#FFF1E6] border border-transparent'
                   }`}
               >
-                <span className="text-lg">🤼</span>
                 <span>PKL KABADDI</span>
-                <span className={`text-xs px-2 py-0.5 rounded-full ${sport === 'PKL' ? 'bg-orange-400/20 text-orange-200 font-mono' : 'bg-zinc-800 text-zinc-400 font-mono'}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-mono ${sport === 'PKL' ? 'bg-white/25 text-white' : 'bg-[#FFF1E6] text-[#6B6260]'}`}>
                   {ALL_PKL_PLAYERS.length}
                 </span>
               </button>
@@ -526,18 +519,17 @@ export default function PlayerDiscoveryPage() {
 
       {/* 3. AUCTION AVAILABILITY SYSTEM CONTEXT (PHASE 5) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="rounded-2xl bg-[#0E0F12]/90 border border-white/10 p-4 sm:p-5 shadow-xl">
+        <div className="rounded-2xl bg-white border border-[#E8DCD5] p-4 sm:p-5 shadow-sm">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             {/* Title & Explainer */}
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
-                <Activity className="w-3.5 h-3.5" />
-                <span>Contextual Auction Availability System</span>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#D9571E] mb-1">
+                Contextual Auction Availability System
               </div>
-              <div className="text-sm text-zinc-300">
+              <div className="text-sm text-[#6B6260]">
                 {auctionAvailability ? (
                   <span>
-                    Viewing live player pool and bids for auction <strong className="text-amber-300 font-mono font-bold">#{auctionAvailability.room_code}</strong> ({auctionAvailability.name}).
+                    Viewing live player pool and bids for auction <strong className="text-[#D9571E] font-mono font-bold">#{auctionAvailability.room_code}</strong> ({auctionAvailability.name}).
                   </span>
                 ) : (
                   <span>
@@ -551,7 +543,7 @@ export default function PlayerDiscoveryPage() {
             <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
               {!isEnteringCustomRoom ? (
                 <>
-                  <div className="relative flex-1 sm:w-72">
+                  <div className="relative flex-1 sm:w-80 sm:min-w-[330px]">
                     <select
                       value={selectedAuctionCode}
                       onChange={(e) => {
@@ -561,17 +553,17 @@ export default function PlayerDiscoveryPage() {
                           setSelectedAuctionCode(e.target.value);
                         }
                       }}
-                      className="w-full appearance-none bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 pr-9 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-amber-400/60 transition-colors"
+                      className="w-full appearance-none bg-[#FFF8F2] border border-[#E8DCD5] rounded-xl px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-semibold text-[#292526] focus:outline-none focus:border-[#F0782D] transition-colors"
                     >
-                      <option value="">🌐 Global Registry (No Auction Selected)</option>
+                      <option value="">Global Registry (No Auction Selected)</option>
                       {userAuctions.map((a) => (
                         <option key={a.room_code} value={a.room_code}>
                           {a.sport_type} • #{a.room_code} - {a.name} ({a.stage})
                         </option>
                       ))}
-                      <option value="__custom__">🔍 Enter Room Code...</option>
+                      <option value="__custom__">Enter Room Code...</option>
                     </select>
-                    <ChevronDown className="w-4 h-4 text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-4 h-4 text-[#6B6260] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
 
                   {selectedAuctionCode && (
@@ -581,7 +573,7 @@ export default function PlayerDiscoveryPage() {
                         setSelectedAuctionCode('');
                         setSelectedAvailabilityFilter('ALL');
                       }}
-                      className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white border border-white/10 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="px-3 py-2 rounded-xl bg-[#FFF8F2] hover:bg-[#FFF1E6] text-[#6B6260] hover:text-[#292526] border border-[#E8DCD5] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                       title="Clear auction filter and return to global registry"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -597,19 +589,19 @@ export default function PlayerDiscoveryPage() {
                     placeholder="Enter 6-char Room Code"
                     value={customRoomInput}
                     onChange={(e) => setCustomRoomInput(e.target.value.toUpperCase())}
-                    className="w-48 bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-xs font-mono font-bold tracking-wider text-amber-300 uppercase focus:outline-none focus:border-amber-400"
+                    className="w-48 bg-[#FFF8F2] border border-[#E8DCD5] rounded-xl px-3 py-2 text-xs font-mono font-bold tracking-wider text-[#292526] uppercase focus:outline-none focus:border-[#F0782D]"
                   />
                   <button
                     type="button"
                     onClick={handleLoadCustomRoom}
-                    className="px-3 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs uppercase hover:bg-amber-300 transition-colors cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-[#F0782D] text-white font-bold text-xs uppercase hover:bg-[#FF852E] transition-colors cursor-pointer"
                   >
                     Load
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsEnteringCustomRoom(false)}
-                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white text-xs cursor-pointer"
+                    className="p-2 rounded-xl bg-[#FFF8F2] hover:bg-[#FFF1E6] text-[#6B6260] hover:text-[#292526] border border-[#E8DCD5] text-xs cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -620,43 +612,43 @@ export default function PlayerDiscoveryPage() {
 
           {/* Active Auction Information Pill */}
           {isLoadingAvailability && (
-            <div className="mt-3 flex items-center gap-2 text-xs text-amber-300 animate-pulse">
+            <div className="mt-3 flex items-center gap-2 text-xs text-[#D9571E]">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
               <span>Loading auction state and player purchase records...</span>
             </div>
           )}
 
           {availabilityError && (
-            <div className="mt-3 flex items-center gap-2 text-xs text-rose-400">
+            <div className="mt-3 flex items-center gap-2 text-xs text-rose-700">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{availabilityError}</span>
             </div>
           )}
 
           {auctionAvailability && (
-            <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="mt-4 pt-3 border-t border-[#E8DCD5] flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-2.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-mono font-bold">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#FFE6D2] text-[#D9571E] font-mono font-bold">
                   {auctionAvailability.sport_type} #{auctionAvailability.room_code}
                 </span>
-                <span className="text-zinc-300 font-medium">{auctionAvailability.name}</span>
-                <span className="text-zinc-500">•</span>
-                <span className="text-zinc-400 capitalize">Stage: <strong className="text-zinc-200">{auctionAvailability.stage}</strong></span>
+                <span className="text-[#292526] font-semibold">{auctionAvailability.name}</span>
+                <span className="text-[#E8DCD5]">•</span>
+                <span className="text-[#6B6260] capitalize">Stage: <strong className="text-[#292526]">{auctionAvailability.stage}</strong></span>
               </div>
 
               <div className="flex items-center gap-3 font-semibold">
-                <span className="text-emerald-400">
+                <span className="text-emerald-700">
                   Sold: <strong className="font-mono">{auctionAvailability.sold_count}</strong>
                 </span>
-                <span className="text-rose-400">
+                <span className="text-rose-700">
                   Unsold: <strong className="font-mono">{auctionAvailability.unsold_count}</strong>
                 </span>
-                <span className="text-cyan-400">
+                <span className="text-[#D9571E]">
                   In Pool: <strong className="font-mono">{auctionAvailability.total_pool_count}</strong>
                 </span>
                 <Link
                   href={`/results/${auctionAvailability.room_code}`}
-                  className="ml-2 text-amber-400 hover:text-amber-300 underline flex items-center gap-1 font-bold"
+                  className="ml-2 text-[#D9571E] hover:text-[#702326] underline flex items-center gap-1 font-bold"
                 >
                   <span>Results</span>
                   <ExternalLink className="w-3 h-3" />
@@ -669,12 +661,12 @@ export default function PlayerDiscoveryPage() {
 
       {/* 4. SEARCH & FILTER CONTROLS (PHASE 6) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
-        <div className="rounded-2xl bg-[#0E0F12]/60 border border-white/10 p-4 space-y-4">
+        <div className="rounded-2xl bg-white border border-[#E8DCD5] p-4 space-y-4 shadow-sm">
           {/* Top Row: Search & Role Filters */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#6B6260] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
@@ -686,13 +678,13 @@ export default function PlayerDiscoveryPage() {
                     ? 'Search 274 IPL players by name, franchise, nationality...'
                     : 'Search 235 PKL players by name, franchise, nationality...'
                 }
-                className="w-full bg-black/60 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 transition-colors"
+                className="w-full bg-[#FFF8F2] border border-[#E8DCD5] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#292526] placeholder-[#6B6260]/70 focus:outline-none focus:border-[#F0782D] transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6260] hover:text-[#292526]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -705,8 +697,8 @@ export default function PlayerDiscoveryPage() {
                 type="button"
                 onClick={() => setSelectedRole('ALL')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'ALL'
-                  ? 'bg-amber-400 text-black'
-                  : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                  ? 'bg-[#F0782D] text-white'
+                  : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                   }`}
               >
                 All Roles
@@ -717,7 +709,7 @@ export default function PlayerDiscoveryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedRole('BAT')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'BAT' ? 'bg-amber-400 text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'BAT' ? 'bg-[#F0782D] text-white' : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                       }`}
                   >
                     Batters
@@ -725,7 +717,7 @@ export default function PlayerDiscoveryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedRole('BOWL')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'BOWL' ? 'bg-amber-400 text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'BOWL' ? 'bg-[#F0782D] text-white' : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                       }`}
                   >
                     Bowlers
@@ -733,7 +725,7 @@ export default function PlayerDiscoveryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedRole('AR')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'AR' ? 'bg-amber-400 text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'AR' ? 'bg-[#F0782D] text-white' : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                       }`}
                   >
                     All-Rounders
@@ -741,7 +733,7 @@ export default function PlayerDiscoveryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedRole('WK')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'WK' ? 'bg-amber-400 text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'WK' ? 'bg-[#F0782D] text-white' : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                       }`}
                   >
                     Wicketkeepers
@@ -752,7 +744,7 @@ export default function PlayerDiscoveryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedRole('RAIDER')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'RAIDER' ? 'bg-orange-400 text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'RAIDER' ? 'bg-[#F0782D] text-white' : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                       }`}
                   >
                     Raiders
@@ -760,7 +752,7 @@ export default function PlayerDiscoveryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedRole('DEFENDER')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'DEFENDER' ? 'bg-orange-400 text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'DEFENDER' ? 'bg-[#F0782D] text-white' : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                       }`}
                   >
                     Defenders
@@ -768,7 +760,7 @@ export default function PlayerDiscoveryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedRole('AR')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'AR' ? 'bg-orange-400 text-black' : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer ${selectedRole === 'AR' ? 'bg-[#F0782D] text-white' : 'bg-[#FFF8F2] border border-[#E8DCD5] text-[#6B6260] hover:text-[#292526] hover:bg-[#FFF1E6]'
                       }`}
                   >
                     All-Rounders
@@ -779,28 +771,28 @@ export default function PlayerDiscoveryPage() {
           </div>
 
           {/* Secondary Row: Nationality, Capped, Auction Status & Sort */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E8DCD5]">
             <div className="flex flex-wrap items-center gap-2">
               {/* Nationality */}
               <select
                 value={selectedNationality}
                 onChange={(e) => setSelectedNationality(e.target.value as any)}
-                className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-amber-400/60"
+                className="bg-[#FFF8F2] border border-[#E8DCD5] rounded-lg px-2.5 py-1.5 text-xs text-[#292526] focus:outline-none focus:border-[#F0782D]"
               >
                 <option value="ALL">All Nationalities</option>
-                <option value="INDIAN">🇮🇳 Indian Only</option>
-                <option value="OVERSEAS">✈️ Overseas Only</option>
+                <option value="INDIAN">Indian Only</option>
+                <option value="OVERSEAS">Overseas Only</option>
               </select>
 
               {/* Capped / Uncapped */}
               <select
                 value={selectedCapped}
                 onChange={(e) => setSelectedCapped(e.target.value as any)}
-                className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-amber-400/60"
+                className="bg-[#FFF8F2] border border-[#E8DCD5] rounded-lg px-2.5 py-1.5 text-xs text-[#292526] focus:outline-none focus:border-[#F0782D]"
               >
                 <option value="ALL">All Statuses</option>
-                <option value="CAPPED">⭐ Capped Stars</option>
-                <option value="UNCAPPED">🌱 Emerging Uncapped</option>
+                <option value="CAPPED">Capped Stars</option>
+                <option value="UNCAPPED">Emerging Uncapped</option>
               </select>
 
               {/* Auction Availability Filter (active when auction selected) */}
@@ -808,27 +800,27 @@ export default function PlayerDiscoveryPage() {
                 <select
                   value={selectedAvailabilityFilter}
                   onChange={(e) => setSelectedAvailabilityFilter(e.target.value)}
-                  className="bg-black/40 border border-amber-400/30 text-amber-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-400"
+                  className="bg-[#FFE6D2] border border-[#F0782D]/50 text-[#D9571E] font-semibold rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#F0782D]"
                 >
                   <option value="ALL">All Auction Statuses</option>
-                  <option value="AVAILABLE">🟢 Available in Pool</option>
-                  <option value="SOLD">🏆 Sold to Franchises</option>
-                  <option value="UNSOLD">🔴 Unsold</option>
-                  <option value="NOT_IN_AUCTION">⚪ Not In This Auction</option>
+                  <option value="AVAILABLE">Available in Pool</option>
+                  <option value="SOLD">Sold to Franchises</option>
+                  <option value="UNSOLD">Unsold</option>
+                  <option value="NOT_IN_AUCTION">Not In This Auction</option>
                 </select>
               )}
             </div>
 
             {/* Sorting */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-zinc-400 flex items-center gap-1">
+              <span className="text-xs text-[#6B6260] flex items-center gap-1">
                 <ArrowUpDown className="w-3 h-3" />
                 <span>Sort:</span>
               </span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-amber-400/60"
+                className="bg-[#FFF8F2] border border-[#E8DCD5] rounded-lg px-2.5 py-1.5 text-xs text-[#292526] focus:outline-none focus:border-[#F0782D]"
               >
                 <option value="points_desc">Rating (High to Low)</option>
                 <option value="price_desc">Base Price (High to Low)</option>
@@ -845,24 +837,23 @@ export default function PlayerDiscoveryPage() {
       {/* 5. PLAYER ROSTER GRID */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         {/* Count Bar */}
-        <div className="flex items-center justify-between text-xs text-zinc-400 mb-4 px-1">
+        <div className="flex items-center justify-between text-xs text-[#6B6260] mb-4 px-1">
           <div>
-            Showing <strong className="text-white font-mono">{paginatedPlayers.length}</strong> of{' '}
-            <strong className="text-white font-mono">{filteredPlayers.length}</strong> {sport} players
+            Showing <strong className="text-[#292526] font-mono">{paginatedPlayers.length}</strong> of{' '}
+            <strong className="text-[#292526] font-mono">{filteredPlayers.length}</strong> {sport} players
             {selectedRole !== 'ALL' && ` (${selectedRole})`}
           </div>
           <div>
-            Page <strong className="text-white font-mono">{currentPage}</strong> of{' '}
-            <strong className="text-white font-mono">{totalPages}</strong>
+            Page <strong className="text-[#292526] font-mono">{currentPage}</strong> of{' '}
+            <strong className="text-[#292526] font-mono">{totalPages}</strong>
           </div>
         </div>
 
         {/* Empty State */}
         {filteredPlayers.length === 0 && (
-          <div className="p-12 text-center rounded-2xl bg-[#0E0F12] border border-white/10 my-8">
-            <Search className="w-10 h-10 text-zinc-600 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-white mb-1">No players match your filters</h3>
-            <p className="text-xs text-zinc-400 max-w-sm mx-auto mb-4">
+          <div className="p-12 text-center rounded-2xl bg-white border border-[#E8DCD5] my-8 shadow-sm">
+            <h3 className="text-base font-bold text-[#292526] mb-1">No players match your filters</h3>
+            <p className="text-xs text-[#6B6260] max-w-sm mx-auto mb-4">
               Try clearing your search query or broadening your role, nationality, and availability filters.
             </p>
             <button
@@ -874,7 +865,7 @@ export default function PlayerDiscoveryPage() {
                 setSelectedCapped('ALL');
                 setSelectedAvailabilityFilter('ALL');
               }}
-              className="px-4 py-2 rounded-xl bg-amber-400 text-black text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#F0782D] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#FF852E] transition-colors"
             >
               Reset Filters
             </button>
@@ -894,77 +885,75 @@ export default function PlayerDiscoveryPage() {
                   setSelectedPlayer(player);
                   setModalActiveTab('career');
                 }}
-                className="group relative rounded-2xl bg-[#0E0F12] border border-white/10 hover:border-amber-400/50 p-4 transition-all duration-200 hover:-translate-y-1 shadow-lg hover:shadow-amber-500/10 cursor-pointer flex flex-col justify-between"
+                className="group relative rounded-2xl bg-white border border-[#E8DCD5] hover:border-[#F0782D] overflow-hidden transition-all duration-200 hover:-translate-y-1 shadow-sm hover:shadow-md cursor-pointer flex flex-col justify-between"
               >
-                {/* Top Strip: Role Badge + Capped Status */}
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2 py-0.5 rounded-md bg-white/10 text-white font-mono font-bold text-[11px] uppercase tracking-wider">
-                      {player.role}
-                    </span>
+                {/* Top Analytics Header Strip */}
+                <div className="bg-[#FFF1E6] border-b border-[#E8DCD5] px-4 py-2.5 flex items-center justify-between gap-2">
+                  <span className="px-2 py-0.5 rounded-md bg-[#F0782D] text-white font-mono font-bold text-[10.5px] uppercase tracking-wider">
+                    {player.role}
+                  </span>
 
-                    <div className="flex items-center gap-1.5">
-                      {player.capped ? (
-                        <span className="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10px] font-bold uppercase">
-                          Capped
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-400 border border-white/5 text-[10px] font-semibold uppercase">
-                          Uncapped
-                        </span>
-                      )}
-
-                      <span className="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 font-mono font-bold text-[10px]">
-                        ★ {player.player_points || 300}
+                  <div className="flex items-center gap-1.5">
+                    {player.capped ? (
+                      <span className="px-2 py-0.5 rounded-md bg-[#FFE6D2] text-[#D9571E] border border-[#F0782D]/30 text-[10px] font-bold uppercase">
+                        Capped
                       </span>
-                    </div>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded-md bg-white text-[#6B6260] border border-[#E8DCD5] text-[10px] font-semibold uppercase">
+                        Uncapped
+                      </span>
+                    )}
+
+                    <span className="px-2 py-0.5 rounded-md bg-[#702326] text-[#F5BD18] font-mono font-black text-[10px]">
+                      PTS {player.player_points || 300}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Player Identity Row */}
+                <div className="p-4 pb-3 flex items-center gap-3.5">
+                  <div className="w-16 h-16 shrink-0">
+                    <PlayerPortrait player={player} aspectRatio="square" variant="compact" />
                   </div>
 
-                  {/* Player Image & Name */}
-                  <div className="flex items-center gap-3.5 mb-3">
-                    <div className="w-16 h-16 shrink-0">
-                      <PlayerPortrait player={player} aspectRatio="square" variant="compact" />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-sm font-bold text-[#292526] truncate group-hover:text-[#D9571E] transition-colors">
+                      {player.name}
+                    </h4>
+                    <div className="text-[11px] text-[#6B6260] truncate mt-0.5">
+                      {player.country || player.nationality || (isInd ? 'India' : 'Overseas')}
                     </div>
-
-                    <div className="min-w-0 flex-1">
-                      <h4 className="text-sm font-bold text-white truncate group-hover:text-amber-300 transition-colors">
-                        {player.name}
-                      </h4>
-                      <div className="text-[11px] text-zinc-400 truncate flex items-center gap-1 mt-0.5">
-                        <span>{isInd ? '🇮🇳' : '✈️'}</span>
-                        <span className="truncate">{player.country || player.nationality || 'Overseas'}</span>
-                      </div>
-                      <div className="text-[11px] text-zinc-400 font-medium truncate mt-0.5">
-                        {player.team || 'Free Agent'}
-                      </div>
+                    <div className="text-[11px] text-[#D9571E] font-semibold truncate mt-0.5">
+                      {player.team || 'Free Agent'}
                     </div>
                   </div>
+                </div>
 
-                  {/* Sub-role detail */}
-                  <div className="text-[11px] text-zinc-400 line-clamp-1 mb-3 bg-white/5 rounded-lg px-2.5 py-1">
+                {/* Lower Analytics & Base Price Footer */}
+                <div className="px-4 pb-4 space-y-2.5">
+                  <div className="text-[11px] text-[#6B6260] line-clamp-1 bg-[#FFF8F2] border border-[#E8DCD5] rounded-lg px-2.5 py-1.5">
                     {sport === 'IPL'
                       ? (player.batting_style || player.bowling_style || player.role)
                       : (player.position_detail || player.role)}
                   </div>
-                </div>
 
-                {/* Bottom Strip: Base Price & Contextual Availability Badge */}
-                <div className="pt-2.5 border-t border-white/10 space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-zinc-500 font-medium">Base Price:</span>
-                    <span className="font-mono font-bold text-white">
-                      {formatCurrency(player.base_price)}
-                    </span>
-                  </div>
-
-                  {/* Contextual Availability Status Badge */}
-                  <div className={`w-full rounded-lg px-2.5 py-1 text-[11px] font-bold border flex items-center justify-between ${avail.badgeBg} ${avail.badgeText} ${avail.badgeBorder}`}>
-                    <span className="truncate font-mono">{avail.label}</span>
-                    {avail.details && (
-                      <span className="text-[10px] opacity-80 truncate ml-2 font-normal">
-                        {avail.details}
+                  <div className="pt-2 border-t border-[#E8DCD5] space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#6B6260] font-medium">Base Price</span>
+                      <span className="font-mono font-black text-[#D9571E]">
+                        {formatCurrency(player.base_price)}
                       </span>
-                    )}
+                    </div>
+
+                    {/* Contextual Availability Status Badge */}
+                    <div className="w-full rounded-lg px-2.5 py-1 text-[11px] font-bold border border-[#E8DCD5] bg-[#FFF8F2] text-[#292526] flex items-center justify-between">
+                      <span className="truncate font-mono">{avail.label}</span>
+                      {avail.details && (
+                        <span className="text-[10px] text-[#6B6260] truncate ml-2 font-normal">
+                          {avail.details}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -974,10 +963,10 @@ export default function PlayerDiscoveryPage() {
 
         {/* 6. CLEAN RESPONSIVE PAGINATION */}
         {totalPages > 1 && (
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10">
-            <div className="text-xs text-zinc-400">
-              Showing page <strong className="text-white font-mono">{currentPage}</strong> of{' '}
-              <strong className="text-white font-mono">{totalPages}</strong> ({filteredPlayers.length} total)
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#E8DCD5]">
+            <div className="text-xs text-[#6B6260]">
+              Showing page <strong className="text-[#292526] font-mono">{currentPage}</strong> of{' '}
+              <strong className="text-[#292526] font-mono">{totalPages}</strong> ({filteredPlayers.length} total)
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -985,7 +974,7 @@ export default function PlayerDiscoveryPage() {
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(1)}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0E0F12] border border-white/10 text-xs text-zinc-300 disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E8DCD5] text-xs text-[#292526] disabled:opacity-30 disabled:pointer-events-none hover:bg-[#FFF1E6] transition-colors"
               >
                 First
               </button>
@@ -993,7 +982,7 @@ export default function PlayerDiscoveryPage() {
                 type="button"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0E0F12] border border-white/10 text-xs text-zinc-300 disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 transition-colors flex items-center gap-1"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E8DCD5] text-xs text-[#292526] disabled:opacity-30 disabled:pointer-events-none hover:bg-[#FFF1E6] transition-colors flex items-center gap-1"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
@@ -1019,8 +1008,8 @@ export default function PlayerDiscoveryPage() {
                       type="button"
                       onClick={() => setCurrentPage(pageNum)}
                       className={`w-8 h-8 rounded-lg text-xs font-mono font-bold transition-colors ${currentPage === pageNum
-                        ? 'bg-amber-400 text-black shadow-md shadow-amber-400/20'
-                        : 'bg-[#0E0F12] border border-white/10 text-zinc-300 hover:bg-white/10'
+                        ? 'bg-[#F0782D] text-white'
+                        : 'bg-white border border-[#E8DCD5] text-[#292526] hover:bg-[#FFF1E6]'
                         }`}
                     >
                       {pageNum}
@@ -1033,7 +1022,7 @@ export default function PlayerDiscoveryPage() {
                 type="button"
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0E0F12] border border-white/10 text-xs text-zinc-300 disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 transition-colors flex items-center gap-1"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E8DCD5] text-xs text-[#292526] disabled:opacity-30 disabled:pointer-events-none hover:bg-[#FFF1E6] transition-colors flex items-center gap-1"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1042,7 +1031,7 @@ export default function PlayerDiscoveryPage() {
                 type="button"
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage(totalPages)}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0E0F12] border border-white/10 text-xs text-zinc-300 disabled:opacity-30 disabled:pointer-events-none hover:bg-white/10 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E8DCD5] text-xs text-[#292526] disabled:opacity-30 disabled:pointer-events-none hover:bg-[#FFF1E6] transition-colors"
               >
                 Last
               </button>
@@ -1055,7 +1044,7 @@ export default function PlayerDiscoveryPage() {
       {selectedPlayer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fade-in">
           <div
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#121316] border border-white/15 p-5 sm:p-7 shadow-2xl space-y-6"
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#302C30] border border-white/15 p-5 sm:p-7 shadow-2xl space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -1503,18 +1492,16 @@ export default function PlayerDiscoveryPage() {
 
                   return (
                     <div className="space-y-2">
-                      <div className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5 mb-2">
-                        <Medal className="w-3.5 h-3.5" />
-                        <span>Honours, Titles & Accolades</span>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#F5BD18] mb-2">
+                        Honours, Titles &amp; Accolades
                       </div>
                       <div className="space-y-2">
                         {marqueeAch.map((ach, idx) => (
                           <div
                             key={idx}
-                            className="p-3 rounded-xl bg-white/5 border border-white/5 text-xs text-zinc-200 flex items-center gap-2.5"
+                            className="p-3 rounded-xl bg-[#3A3032] border border-[#514347] text-xs text-white"
                           >
-                            <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
-                            <span>{ach}</span>
+                            {ach}
                           </div>
                         ))}
                       </div>

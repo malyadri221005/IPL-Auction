@@ -18,7 +18,8 @@ export function middleware(req: NextRequest) {
   const isProtectedPath =
     path.startsWith('/create') ||
     path.startsWith('/join') ||
-    path.startsWith('/room');
+    path.startsWith('/room') ||
+    path.startsWith('/challenge-14-0');
 
   if (isProtectedPath && !token) {
     const loginUrl = new URL('/login', req.url);

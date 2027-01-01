@@ -126,7 +126,7 @@ export default function AuctionResultsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#08090B] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#211F21] flex flex-col items-center justify-center p-4">
         <div className="w-12 h-12 rounded-full border-4 border-flare border-t-transparent animate-spin mb-4" />
         <h2 className="font-display text-2xl font-bold text-floodlight tracking-wide">
           ANALYZING AUCTION RECORDS FOR {code}...
@@ -138,7 +138,7 @@ export default function AuctionResultsPage() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#08090B] flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-[#211F21] flex flex-col items-center justify-center p-6 text-center">
         <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-flare mb-4">
           <Gavel className="w-7 h-7" />
         </div>
@@ -147,7 +147,7 @@ export default function AuctionResultsPage() {
         <div className="flex gap-3">
           <Link
             href="/history"
-            className="px-5 py-2.5 rounded-full bg-flare text-[#17130A] font-extrabold text-xs shadow-flare flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-full bg-flare text-white font-extrabold text-xs shadow-flare flex items-center gap-1.5"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to History</span>
@@ -203,16 +203,16 @@ export default function AuctionResultsPage() {
       {/* ============================================================ */}
       {/* SECTION A — AUCTION OVERVIEW                                 */}
       {/* ============================================================ */}
-      <section className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#15161A] via-[#101114] to-[#0A0B0D] p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/[0.03] rounded-full blur-3xl pointer-events-none" />
+      <section className="rounded-3xl border border-[#E8DCD5] bg-white p-6 sm:p-8 shadow-sm relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#F0782D]/[0.04] rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E8DCD5]">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
                 isPkl
-                  ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                  ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                  : 'bg-[#FFE6D2] text-[#D9571E] border border-[#F0782D]/30'
               }`}>
                 {overview.sport_type} AUCTION
               </span>
@@ -246,36 +246,36 @@ export default function AuctionResultsPage() {
 
         {/* 6 Key Stat Metric Tiles */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mt-6">
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <div className="text-[10px] uppercase font-bold text-floodlight-subtle tracking-wider">Total Teams</div>
-            <div className="font-display text-2xl font-black text-floodlight mt-1">{overview.total_teams}</div>
-            <div className="text-[10px] text-floodlight-muted mt-0.5">{overview.total_managers} Managers</div>
+          <div className="p-4 rounded-2xl bg-[#FFF8F2] border border-[#E8DCD5]">
+            <div className="text-[10px] uppercase font-bold text-[#6B6260] tracking-wider">Total Teams</div>
+            <div className="font-display text-2xl font-black text-[#292526] mt-1">{overview.total_teams}</div>
+            <div className="text-[10px] text-[#6B6260] mt-0.5">{overview.total_managers} Managers</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <div className="text-[10px] uppercase font-bold text-floodlight-subtle tracking-wider">Players Sold</div>
-            <div className="font-display text-2xl font-black text-turf mt-1">{overview.total_sold}</div>
-            <div className="text-[10px] text-floodlight-muted mt-0.5">of {overview.total_pool} in Pool</div>
+          <div className="p-4 rounded-2xl bg-[#FFF8F2] border border-[#E8DCD5]">
+            <div className="text-[10px] uppercase font-bold text-[#6B6260] tracking-wider">Players Sold</div>
+            <div className="font-display text-2xl font-black text-emerald-700 mt-1">{overview.total_sold}</div>
+            <div className="text-[10px] text-[#6B6260] mt-0.5">of {overview.total_pool} in Pool</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <div className="text-[10px] uppercase font-bold text-floodlight-subtle tracking-wider">Unsold Players</div>
-            <div className="font-display text-2xl font-black text-amber-400 mt-1">{overview.total_unsold}</div>
-            <div className="text-[10px] text-floodlight-muted mt-0.5">Available for Transfer</div>
+          <div className="p-4 rounded-2xl bg-[#FFF8F2] border border-[#E8DCD5]">
+            <div className="text-[10px] uppercase font-bold text-[#6B6260] tracking-wider">Unsold Players</div>
+            <div className="font-display text-2xl font-black text-[#D9571E] mt-1">{overview.total_unsold}</div>
+            <div className="text-[10px] text-[#6B6260] mt-0.5">Available for Transfer</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-            <div className="text-[10px] uppercase font-bold text-floodlight-subtle tracking-wider">Total Valid Bids</div>
-            <div className="font-display text-2xl font-black text-flare mt-1">{overview.total_bids}</div>
-            <div className="text-[10px] text-floodlight-muted mt-0.5">Transactions Logged</div>
+          <div className="p-4 rounded-2xl bg-[#FFF8F2] border border-[#E8DCD5]">
+            <div className="text-[10px] uppercase font-bold text-[#6B6260] tracking-wider">Total Valid Bids</div>
+            <div className="font-display text-2xl font-black text-[#D9571E] mt-1">{overview.total_bids}</div>
+            <div className="text-[10px] text-[#6B6260] mt-0.5">Transactions Logged</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 sm:col-span-2">
-            <div className="text-[10px] uppercase font-bold text-floodlight-subtle tracking-wider">Total Auction Expenditure</div>
-            <div className="font-display text-2xl sm:text-3xl font-black text-flare mt-1">
+          <div className="p-4 rounded-2xl bg-[#FFF8F2] border border-[#E8DCD5] sm:col-span-2">
+            <div className="text-[10px] uppercase font-bold text-[#6B6260] tracking-wider">Total Auction Expenditure</div>
+            <div className="font-display text-2xl sm:text-3xl font-black text-[#D9571E] mt-1">
               {formatCurrency(overview.total_spent)}
             </div>
-            <div className="text-[10px] text-floodlight-muted mt-0.5">Cumulative Purse Disbursed</div>
+            <div className="text-[10px] text-[#6B6260] mt-0.5">Cumulative Purse Disbursed</div>
           </div>
         </div>
       </section>
@@ -315,7 +315,7 @@ export default function AuctionResultsPage() {
                     ? 'border-slate-300/30 bg-gradient-to-r from-slate-400/10 via-[#15161A] to-[#101114]'
                     : isTop3
                     ? 'border-amber-700/30 bg-gradient-to-r from-amber-700/10 via-[#15161A] to-[#101114]'
-                    : 'border-white/10 bg-[#121316]'
+                    : 'border-white/10 bg-[#302C30]'
                 } ${isUserTeam ? 'ring-2 ring-flare shadow-flare' : ''}`}
               >
                 {/* Main Card Header Bar */}
@@ -327,9 +327,9 @@ export default function AuctionResultsPage() {
                     {/* Rank Badge */}
                     <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-black text-lg shrink-0 ${
                       isTop1
-                        ? 'bg-gradient-to-br from-amber-300 to-amber-500 text-[#17130A] shadow-amber-500/30 shadow-md'
+                        ? 'bg-gradient-to-br from-amber-300 to-amber-500 text-white shadow-amber-500/30 shadow-md'
                         : isTop2
-                        ? 'bg-slate-300 text-[#17130A]'
+                        ? 'bg-slate-300 text-white'
                         : isTop3
                         ? 'bg-amber-700 text-white'
                         : 'bg-white/5 border border-white/10 text-floodlight'
@@ -347,7 +347,7 @@ export default function AuctionResultsPage() {
                           {team.team_short_code}
                         </span>
                         {isUserTeam && (
-                          <span className="px-2 py-0.5 rounded-full bg-flare text-[#17130A] text-[9.5px] font-black uppercase tracking-wider">
+                          <span className="px-2 py-0.5 rounded-full bg-flare text-white text-[9.5px] font-black uppercase tracking-wider">
                             Your Squad
                           </span>
                         )}
@@ -395,7 +395,7 @@ export default function AuctionResultsPage() {
 
                 {/* Expandable Squad Details */}
                 {isExpanded && (
-                  <div className="border-t border-white/10 p-5 bg-[#0C0D10] rounded-b-2xl animate-in fade-in duration-150">
+                  <div className="border-t border-white/10 p-5 bg-[#302C30] rounded-b-2xl animate-in fade-in duration-150">
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="text-xs font-bold text-flare uppercase tracking-wider">
                         Complete Squad Roster ({team.squad.length} Players)
@@ -462,7 +462,7 @@ export default function AuctionResultsPage() {
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#121316]">
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#302C30]">
           <table className="w-full text-left text-xs">
             <thead className="bg-white/[0.04] text-[11px] uppercase tracking-wider text-floodlight-subtle border-b border-white/10">
               <tr>
@@ -633,7 +633,7 @@ export default function AuctionResultsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Record 1: Most Contested Player */}
           {bidding_records.most_contested_player && (
-            <div className="p-5 rounded-2xl border border-white/10 bg-[#121316]">
+            <div className="p-5 rounded-2xl border border-white/10 bg-[#302C30]">
               <div className="text-[10px] font-black uppercase text-flare tracking-wider">Most Contested Player</div>
               <div className="font-display text-xl font-bold text-floodlight mt-1">
                 {bidding_records.most_contested_player.player_name}
@@ -650,7 +650,7 @@ export default function AuctionResultsPage() {
 
           {/* Record 2: Most Expensive Player */}
           {bidding_records.most_expensive_player && (
-            <div className="p-5 rounded-2xl border border-white/10 bg-[#121316]">
+            <div className="p-5 rounded-2xl border border-white/10 bg-[#302C30]">
               <div className="text-[10px] font-black uppercase text-flare tracking-wider">Most Expensive Signing</div>
               <div className="font-display text-xl font-bold text-floodlight mt-1">
                 {bidding_records.most_expensive_player.player_name}
@@ -668,7 +668,7 @@ export default function AuctionResultsPage() {
           )}
 
           {/* Record 3: Auction Aggregate Averages */}
-          <div className="p-5 rounded-2xl border border-white/10 bg-[#121316] sm:col-span-2 lg:col-span-1">
+          <div className="p-5 rounded-2xl border border-white/10 bg-[#302C30] sm:col-span-2 lg:col-span-1">
             <div className="text-[10px] font-black uppercase text-flare tracking-wider">Auction Aggregates</div>
             <div className="font-display text-xl font-bold text-floodlight mt-1">Bidding Intensity</div>
             <div className="text-xs text-floodlight-muted mt-0.5">Across all auction rounds</div>
@@ -707,7 +707,7 @@ export default function AuctionResultsPage() {
         </div>
 
         {/* Filter Toolbar */}
-        <div className="p-4 rounded-2xl border border-white/10 bg-[#121316] flex flex-col md:flex-row gap-3">
+        <div className="p-4 rounded-2xl border border-white/10 bg-[#302C30] flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-floodlight-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -758,7 +758,7 @@ export default function AuctionResultsPage() {
         </div>
 
         {/* Player Purchase Records Table */}
-        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#121316]">
+        <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#302C30]">
           <table className="w-full text-left text-xs">
             <thead className="bg-white/[0.04] text-[11px] uppercase tracking-wider text-floodlight-subtle border-b border-white/10">
               <tr>

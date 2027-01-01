@@ -9,7 +9,7 @@ import {
   clearClientAuthState,
   clearAuthRedirectGuard,
 } from '@/lib/auth-client';
-import { ArrowRight, AlertCircle, User } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 
 export default function JoinRoomPage() {
   const router = useRouter();
@@ -129,19 +129,17 @@ export default function JoinRoomPage() {
             <label className="block text-xs font-bold uppercase tracking-wider text-floodlight-muted mb-1.5">
               Player Name (Verified Account)
             </label>
-            <div className="flex items-center gap-2 bg-night-raised px-4 py-2.5 rounded-lg border border-night-border text-sm text-floodlight font-semibold">
-              <User className="w-4 h-4 text-flare" />
-              <span>{displayName}</span>
+            <div className="bg-night-raised px-4 py-2.5 rounded-lg border border-night-border text-sm text-floodlight font-semibold">
+              {displayName}
             </div>
           </div>
 
           <button
             type="submit"
             disabled={isJoining}
-            className="w-full mt-2 py-3.5 rounded-pill bg-flare hover:bg-flare-hover disabled:opacity-60 text-white font-bold text-sm shadow-flare flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
+            className="w-full mt-2 py-3.5 rounded-pill bg-flare hover:bg-flare-hover disabled:opacity-60 text-white font-bold text-sm shadow-flare flex items-center justify-center transition-transform active:scale-[0.98]"
           >
-            <span>{isJoining ? 'Checking Room...' : 'Enter Room'}</span>
-            <ArrowRight className="w-4 h-4" />
+            {isJoining ? 'Checking Room...' : 'Enter Room'}
           </button>
         </form>
       </div>

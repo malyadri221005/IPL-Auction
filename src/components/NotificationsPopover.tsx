@@ -113,7 +113,7 @@ export const NotificationsPopover: React.FC = () => {
         onClick={() => setIsOpen(!isOpen)}
         aria-label="View notifications"
         aria-expanded={isOpen}
-        className="relative w-9 h-9 rounded-xl border border-white/10 bg-[#151618] hover:border-flare/40 flex items-center justify-center text-floodlight-muted hover:text-flare transition-all active:scale-95"
+        className="relative w-9 h-9 rounded-xl border border-white/10 bg-[#282528] hover:border-flare/40 flex items-center justify-center text-floodlight-muted hover:text-flare transition-all active:scale-95"
       >
         <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
@@ -124,7 +124,7 @@ export const NotificationsPopover: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-white/15 bg-[#101113]/95 backdrop-blur-xl shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-white/15 bg-[#302C30]/95 backdrop-blur-xl shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <div className="flex items-center gap-2">
               <span className="font-display text-base font-bold text-floodlight">Notifications</span>
@@ -160,32 +160,21 @@ export const NotificationsPopover: React.FC = () => {
                   item.read ? 'opacity-70 hover:opacity-100' : 'bg-white/[0.03]'
                 }`}
               >
-                <div className="flex items-start gap-3">
-                  <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
-                      item.sport === 'PKL'
-                        ? 'border border-purple-500/30 bg-purple-500/15 text-purple-400'
-                        : 'border border-amber-500/30 bg-amber-500/15 text-amber-400'
-                    }`}
-                  >
-                    {item.sport === 'PKL' ? <Zap className="w-4 h-4" /> : <Trophy className="w-4 h-4" />}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <div className="text-xs font-bold text-floodlight truncate">{item.title}</div>
+                    <span className="text-[10px] text-floodlight-subtle shrink-0">{item.timestamp}</span>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <div className="text-xs font-bold text-floodlight truncate">{item.title}</div>
-                      <span className="text-[10px] text-floodlight-subtle shrink-0">{item.timestamp}</span>
-                    </div>
-                    <p className="text-[11px] text-floodlight-muted mt-0.5 leading-snug">{item.message}</p>
-                    {item.link && (
-                      <Link
-                        href={item.link}
-                        onClick={() => setIsOpen(false)}
-                        className="inline-block mt-1.5 text-[10px] font-bold text-flare hover:underline"
-                      >
-                        Enter Arena →
-                      </Link>
-                    )}
-                  </div>
+                  <p className="text-[11px] text-floodlight-muted mt-0.5 leading-snug">{item.message}</p>
+                  {item.link && (
+                    <Link
+                      href={item.link}
+                      onClick={() => setIsOpen(false)}
+                      className="inline-block mt-1.5 text-[10px] font-bold text-flare hover:underline"
+                    >
+                      Enter Arena
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
